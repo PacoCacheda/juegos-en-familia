@@ -2,6 +2,11 @@
 <carpeta>/<Familia>/<Nombre del personaje>.jpg  ->  <salida>/<id>.jpg e <salida>/indice.json"""
 import hashlib,json,os,sys,unicodedata
 from PIL import Image,ImageFilter,ImageOps
+def lados(m):
+    """Si los bordes que dan al hueco son de un color liso, devuelve ese color para seguir el fondo. Si no, None."""
+    w,h=m.size; b=[m.crop((0,0,3,h)),m.crop((w-3,0,w,h))] if w/h<4/3 else [m.crop((0,0,w,3)),m.crop((0,h-3,w,h))]
+    p=sorted((q for x in b for q in x.getdata()),key=sum); c=p[len(p)//2]
+    return c if sum(max(abs(i-j) for i,j in zip(q,c))<=22 for q in p)>=.93*len(p) else None
 def prepara(origen,salida):
     os.makedirs(salida,exist_ok=True); l=[]; mal=[]
     for d,_,fs in sorted(os.walk(origen)):
@@ -14,7 +19,9 @@ def prepara(origen,salida):
             except Exception as e: mal.append(f'{fam}/{f}'); continue
             b=Image.new('RGBA',im.size,'white'); b.alpha_composite(im); im=b.convert('RGB')
             fondo=ImageOps.fit(im,(300,225)).filter(ImageFilter.GaussianBlur(14)).point(lambda v:int(v*.6)).resize((1200,900)) # el hueco se rellena con la propia imagen
-            m=ImageOps.contain(im,(1200,900)); fondo.paste(m,((1200-m.width)//2,(900-m.height)//2))
+            m=ImageOps.contain(im,(1200,900)); liso=lados(m)
+            if liso: fondo=Image.new('RGB',(1200,900),liso)
+            fondo.paste(m,((1200-m.width)//2,(900-m.height)//2))
             n=unicodedata.normalize('NFC',nom).strip(); g=unicodedata.normalize('NFC',fam).strip(); i=hashlib.sha1(f'{g}/{n}'.encode()).hexdigest()[:12]
             if any(x['id']==i for x in l): continue
             fondo.save(f'{salida}/{i}.jpg',quality=84); l.append({'id':i,'nombre':n,'familia':g})
