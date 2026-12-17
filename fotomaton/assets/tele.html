@@ -1,0 +1,99 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fotomatón</title><link rel="stylesheet" href="/comun.css"><style>
+html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden}#m{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;overflow:hidden;background:var(--pino);transition:background .5s}
+.p{position:absolute;inset:0;display:flex}.am{color:var(--amarillo)}.qr{background:#fff;border-radius:28px}.qr svg{display:block;width:100%;height:100%}
+#tira{position:absolute;inset:0;overflow:hidden}#tira div{position:absolute;left:0;top:0;will-change:transform}#tira img{display:block;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+#num{width:210px;height:210px;border-radius:50%;background:var(--amarillo);color:var(--tinta);display:grid;place-items:center;font-size:150px;flex:none;padding-bottom:10px}
+</style></head><body><div id="marco"><div id="m"></div></div><script src="/este.js"></script><script src="/qrcode.js"></script><script src="/sello.js"></script><script src="/marcos.js"></script><script>
+(function () {
+  'use strict';
+  var M = document.getElementById('m'), v = -1, fotos = [], vista = '', ultima = null, tirada = 0, pend = [], libre = 0, rel = [], audio, mazo = [], wifi = null; qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+// Se mide un contenedor fijo: en algunas teles innerWidth no es lo que se ve.
+  function escala() { var c = document.getElementById('marco'); M.style.transform = 'scale(' + (Math.min(c.clientWidth / 1280, c.clientHeight / 720) || 1) + ')'; } addEventListener('resize', escala); escala();
+  function el(t, a) { var e = document.createElement(t), i; for (i in a || {}) e.setAttribute(i, a[i]); [].slice.call(arguments, 2).forEach(function m(h) { if (Array.isArray(h)) h.forEach(m); else if (h || h === 0) e.appendChild(h.nodeType ? h : document.createTextNode(h)); }); return e; }
+  function raya(w, c) { var d = el('div'); d.innerHTML = '<svg width="' + w + '" height="24" viewBox="0 0 400 24" preserveAspectRatio="none" style="display:block"><path d="M5 12C55 2 95 22 150 12S250 5 300 14S370 18 395 8" fill="none" stroke="' + (c || '#FF7A45') + '" stroke-width="8" stroke-linecap="round"/></svg>'; return d; }
+  function qr(t, m, texto) { var d = el('div', { 'class': 'qr', style: 'width:' + t + 'px;height:' + t + 'px;padding:' + m + 'px' }), q = qrcode(0, 'M'); q.addData(texto || URL_MOVIL); q.make(); d.innerHTML = q.createSvgTag({ scalable: true, margin: 0 }); return d; }
+  function luego(ms, f) { rel.push(setTimeout(f, ms)); }
+  function pon(n, fondo) { rel.forEach(clearTimeout); rel = []; vista = n; M.textContent = ''; M.style.background = fondo || '#0E3B34'; [].slice.call(arguments, 2).forEach(function (e) { M.appendChild(e); }); }
+  function suena(l, tipo) { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); var t = audio.currentTime + .02; l.forEach(function (k) { var o = audio.createOscillator(), g = audio.createGain(); o.type = tipo || 'triangle'; o.frequency.value = k[0]; g.gain.setValueAtTime(.0001, t + k[1]); g.gain.linearRampToValueAtTime(.2, t + k[1] + .008); g.gain.exponentialRampToValueAtTime(.0001, t + k[1] + k[2]); o.connect(g); g.connect(audio.destination); o.start(t + k[1]); o.stop(t + k[1] + k[2] + .05); }); } catch (_) {} }
+  function carga(u) { return new Promise(function (si) { var i = new Image(); i.onload = function () { (i.decode ? i.decode() : Promise.resolve()).then(function () { si(i); }, function () { si(i); }); }; i.onerror = function () { si(null); }; i.src = u; }); }
+
+  function qrWifi(t, m) { var e = function (s) { return s.replace(/([\\;,:"])/g, '\\$1'); }; return qr(t, m, 'WIFI:T:' + (wifi.clave ? 'WPA;S:' + e(wifi.red) + ';P:' + e(wifi.clave) : 'nopass;S:' + e(wifi.red)) + ';;'); }
+  function paso(n, t, t2, q) { return el('div', { style: 'width:400px;text-align:center' }, el('div', { style: 'display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:18px' }, el('span', { 'class': 't', style: 'flex:none;width:56px;height:56px;border-radius:50%;background:#FFC94A;color:#10302A;font-size:40px;display:grid;place-items:center;padding-bottom:4px' }, n), el('p', { style: 'font-size:32px' }, t)), el('div', { style: 'display:flex;justify-content:center' }, q), el('p', { style: 'font-size:24px;margin-top:16px;color:#BFD9CC;overflow-wrap:anywhere' }, t2)); }
+  function espera() {
+    if (wifi) return pon('espera', null, marca(), el('div', { 'class': 'p', style: 'padding:28px 72px 0;flex-direction:column;align-items:center' }, el('h1', { 'class': 'am', style: 'font-size:104px' }, 'Fotomatón'), raya(330)), el('div', { style: 'position:absolute;left:72px;right:72px;bottom:78px;display:flex;justify-content:space-between' }, paso(1, 'Entra en la wifi', wifi.red, qrWifi(296, 26)), paso(2, 'Haz la foto', URL_MOVIL.replace(/^http:\/\/|\/$/g, ''), qr(296, 26))));
+    pon('espera', null, marca(), el('div', { 'class': 'p', style: 'padding:0 96px;align-items:center;justify-content:space-between' }, el('div', { style: 'width:580px' }, el('h1', { 'class': 'am', style: 'font-size:158px' }, 'Fotomatón'), raya(440), el('p', { style: 'font-size:36px;line-height:1.35;margin-top:22px' }, 'Haz la foto con el móvil y aparece aquí con su marco.')), el('div', { style: 'text-align:center' }, qr(374, 32), el('p', { style: 'font-size:28px;margin-top:18px' }, 'Apunta con la cámara'), el('p', { style: 'font-size:22px;margin-top:6px;color:#BFD9CC' }, URL_MOVIL.replace(/^http:\/\/|\/$/g, '')))));
+  }
+  function marca() { var s = sello('28px', '#BFD9CC', '#6BC670', '#0E3B34'); s.style.cssText = 'position:absolute;left:64px;bottom:36px'; return s; }
+  function reposo() { if (pend.length) return ensena(); if (!fotos.length) return espera(); pase(); }
+
+  // Pase: las fotos cruzan la pantalla desordenadas, de derecha a izquierda.
+  var paseN = 0;
+  function pase() {
+    var t = el('div', { id: 'tira' }), n = fotos.length, yo = ++paseN; pon('pase', null, t, wifi ? el('div', { style: 'position:absolute;left:64px;right:64px;bottom:30px;display:flex;align-items:center;justify-content:space-between' }, el('div', { style: 'display:flex;align-items:center;gap:20px;width:400px' }, qrWifi(152, 14), el('p', { style: 'font-size:26px;line-height:1.3' }, '1. Entra', el('br'), 'en la wifi')), el('p', { 'class': 't am', id: 'cuantas', style: 'font-size:60px' }, n + (n === 1 ? ' foto' : ' fotos')), el('div', { style: 'display:flex;align-items:center;justify-content:flex-end;gap:20px;width:400px' }, el('p', { style: 'font-size:26px;text-align:right;line-height:1.3' }, '2. Haz', el('br'), 'tu foto'), qr(152, 14))) : el('div', { style: 'position:absolute;left:64px;right:64px;bottom:34px;display:flex;align-items:center;justify-content:space-between' }, el('p', { 'class': 't am', id: 'cuantas', style: 'font-size:66px' }, n + (n === 1 ? ' foto' : ' fotos')), el('div', { style: 'display:flex;align-items:center;gap:22px' }, el('p', { style: 'font-size:28px;text-align:right;line-height:1.3' }, 'Haz la tuya,', el('br'), 'apunta con la cámara'), qr(128, 12))));
+    var k = 0; (function otra() {
+      if (vista !== 'pase' || yo !== paseN) return; if (!mazo.length) { mazo = fotos.slice().sort(function () { return Math.random() - .5; }); } var f = mazo.pop(); if (!f) return;
+      carga('/f/mini/' + f.id + '.jpg').then(function (i) {
+        if (vista !== 'pase' || yo !== paseN) return; if (!i) return luego(1500, otra);
+        var h = f.v ? 470 : 400, w = h * i.naturalWidth / i.naturalHeight, y = (k++ % 2 ? 78 : 26) + (f.v ? -14 : 0), g = (k % 2 ? -1 : 1) * (1 + Math.random() * 2), d = el('div', {}, i); i.style.height = h + 'px'; i.style.width = w + 'px'; t.appendChild(d);
+        var largo = 1280 + w + 80, a = d.animate([{ transform: 'translate3d(1320px,' + y + 'px,0) rotate(' + g + 'deg)' }, { transform: 'translate3d(' + (1320 - largo) + 'px,' + y + 'px,0) rotate(' + g + 'deg)' }], { duration: largo * 14, fill: 'both' }); a.onfinish = function () { d.remove(); };
+        luego((w + 56) * 14, otra);
+      });
+    })();
+  }
+
+  // Una foto recién llegada, en grande.
+  var PIROPOS = ['¡Qué guapos!', '¡Menudo arte!', '¡Para enmarcar!', '¡De portada!', '¡Esta va al álbum!', '¡Vaya fotón!'], pir = 0;
+  function ensena() {
+    var f = pend.shift(); vista = 'cargando'; libre = Date.now() + 8000;
+    carga('/f/con/' + f.id + '.jpg').then(function (i) {
+      if (!i) return reposo(); var h = 692, w = h * i.naturalWidth / i.naturalHeight, k = marcoDe(f.marco); i.style.cssText = 'display:block;flex:none;height:' + h + 'px;width:' + w + 'px;box-shadow:0 12px 34px rgba(0,0,0,.45)';
+      var n = f.reto || PIROPOS[pir++ % PIROPOS.length], l = el('div', { style: 'flex:1;min-width:0' }, f.reto && el('p', { style: 'font-size:28px;margin-bottom:14px;opacity:.88' }, 'El reto era'), el('h1', { style: 'font-size:' + (f.v ? 104 : n.length > 24 ? 58 : 68) + 'px;margin-bottom:16px;text-wrap:balance' }, n), raya(f.v ? 340 : 220, k.r));
+      pon('foto', k.f, el('div', { 'class': 'p', style: 'padding:14px 36px 14px ' + (f.v ? 120 : 20) + 'px;align-items:center;gap:' + (f.v ? 80 : 36) + 'px' }, i, l));
+      i.animate([{ transform: 'scale(.82) rotate(-4deg)', opacity: 0 }, { transform: 'scale(1.02) rotate(.6deg)', opacity: 1, offset: .75 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'ease-out' }); suena([[2400, 0, .03], [1500, .07, .04], [659, .25, .14], [784, .36, .14], [1047, .47, .35]]);
+      libre = Date.now() + 6000; luego(6000, function () { if (pend.length) ensena(); }); luego(14000, reposo);
+    });
+  }
+
+  // Ruleta de retos.
+  var GIRO = 5500, VER = 8300, LEER = 3500; // gira, se ve lo que ha salido, se lee el reto y entonces empieza la cuenta
+  var C = ['#FF7A45', '#FFC94A', '#BFD9CC', '#B79BE8'];
+  function ruleta(r, hace) {
+    if (hace > VER) return cuenta(r, hace - VER); var n = r.opciones.length, g = 360 / n, s = '', R = 330;
+    r.opciones.forEach(function (o, k) { var a = (k - .5) * g * Math.PI / 180, z = (k + .5) * g * Math.PI / 180, t = document.createElement('i'); t.textContent = o; s += '<path d="M0 0L' + R * Math.cos(a) + ' ' + R * Math.sin(a) + 'A' + R + ' ' + R + ' 0 0 1 ' + R * Math.cos(z) + ' ' + R * Math.sin(z) + 'Z" fill="' + C[k % 4] + '" stroke="#0E3B34" stroke-width="6"/><text x="306" y="9" transform="rotate(' + k * g + ')" text-anchor="end" font-family="Texto" font-weight="600" font-size="' + (o.length > 16 ? 21 : 25) + '" fill="#10302A">' + t.innerHTML + '</text>'; });
+    var c = el('div', { style: 'position:relative;width:720px;height:720px;flex:none;margin-left:-10px' }), d = el('div', { style: 'position:absolute;inset:0;will-change:transform' }), e = el('div', { style: 'position:absolute;inset:0' });
+    d.innerHTML = '<svg width="720" height="720" viewBox="-360 -360 720 720">' + s + '</svg>'; e.innerHTML = '<svg width="720" height="720" viewBox="-360 -360 720 720"><circle r="44" fill="#0E3B34"/><circle r="30" fill="#fff"/><path d="M312 0L352 -30V30Z" fill="#E0403A" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>'; c.appendChild(d); c.appendChild(e);
+    pon('ruleta', null, el('div', { 'class': 'p', style: 'align-items:center;gap:60px' }, c, el('div', { style: 'width:440px' }, el('h1', { 'class': 'am', id: 'que', style: 'font-size:104px;text-wrap:balance' }, '¿Qué os toca?'), raya(330), el('p', { id: 'sub', style: 'font-size:34px;margin-top:20px' }, 'Id cogiendo los accesorios.'))));
+    var fin = 360 * 6 - r.gana * g + (Math.random() - .5) * g * .6, dur = GIRO, an = d.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(' + fin + 'deg)' }], { duration: dur, easing: 'cubic-bezier(.12,.7,.16,1)', fill: 'forwards' }); an.currentTime = Math.min(hace, dur);
+    for (var q = 0, t = 0; t < 5.2; q++) { t += .05 + .012 * q; if (t * 1000 > hace) suena([[1250, t - hace / 1000, .03]], 'square'); }
+    luego(Math.max(0, GIRO - hace), function () { // parada: se apagan las demás y sale el nombre en grande
+      [].forEach.call(d.querySelectorAll('path'), function (p, k) { if (k !== r.gana) p.style.opacity = .22; }); [].forEach.call(d.querySelectorAll('text'), function (p, k) { if (k !== r.gana) p.style.opacity = .3; });
+      var h = document.getElementById('que'), o = r.opciones[r.gana]; h.textContent = o; h.style.fontSize = (o.length > 14 ? 92 : 112) + 'px'; document.getElementById('sub').textContent = '¡Ha salido!'; h.animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.08)', offset: .7 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+      if (hace < GIRO) suena([[523, 0, .12], [659, .12, .12], [784, .24, .4]]);
+    });
+    luego(VER - hace, function () { cuenta(r, 0); });
+  }
+  function cuenta(r, hace) {
+    var num = el('div', { id: 'num', 'class': 't' }, '10'), q = Math.max(0, 10 - Math.floor(Math.max(0, hace - LEER) / 1000)), txt = el('p', { style: 'font-size:42px;line-height:1.35' }, 'Accesorios, postura', el('br'), 'y mirad al móvil.'); num.style.visibility = txt.style.visibility = 'hidden';
+    pon('reto', null, el('div', { 'class': 'p', style: 'flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 70px;text-align:center' }, el('p', { style: 'font-size:34px' }, 'Vuestro reto'), el('h1', { 'class': 'am', style: 'font-size:' + (r.reto.length > 27 ? 108 : 132) + 'px;text-wrap:balance' }, r.reto), raya(620), el('div', { style: 'display:flex;align-items:center;gap:44px;margin-top:18px;text-align:left' }, num, txt)));
+    if (!hace) suena([[523, 0, .14], [784, .13, .3]]);
+    luego(Math.max(0, LEER - hace), function baja() { if (vista !== 'reto') return; num.style.visibility = txt.style.visibility = ''; if (q > 0) { num.textContent = q; if (q <= 3) suena([[880, 0, .09]]); q--; luego(1000, baja); } else { num.style.width = 'auto'; num.style.borderRadius = '60px'; num.style.padding = '0 60px 10px'; num.textContent = '¡Foto!'; txt.textContent = '¡Quietos ahí!'; suena([[1047, 0, .4]]); luego(60000, reposo); } });
+  }
+
+  function mira() {
+    fetch('/estado').then(function (r) { return r.json(); }).then(function (e) {
+      if (e.v === v) return; var primera = v < 0; v = e.v;
+      return Promise.all([fetch('/fotos').then(function (r) { return r.json(); }), fetch('/wifi').then(function (r) { return r.json(); })]).then(function (x) {
+        var l = x[0], w = x[1].red ? x[1] : null, otra = JSON.stringify(w) !== JSON.stringify(wifi); wifi = w;
+        var antes = {}; fotos.forEach(function (f) { antes[f.id] = 1; }); var nuevas = primera ? [] : l.filter(function (f) { return !antes[f.id]; }).reverse(), menos = l.length < fotos.length + nuevas.length; fotos = l; mazo = mazo.filter(function (f) { return l.some(function (x) { return x.id === f.id; }); }); pend = pend.filter(function (f) { return l.some(function (x) { return x.id === f.id; }); });
+        if (e.tirada && e.tirada.id !== tirada && e.hace < 60000) { tirada = e.tirada.id; pend = pend.concat(nuevas); return ruleta(e.tirada, e.hace); }
+        pend = pend.concat(nuevas);
+        if (primera) return reposo();
+        if (pend.length) { if (vista !== 'ruleta' && !(vista === 'reto' && e.tirada) && vista !== 'cargando' && (vista !== 'foto' || Date.now() > libre)) ensena(); return; }
+        if (!e.tirada && (vista === 'ruleta' || vista === 'reto')) return reposo();
+        if ((otra && (vista === 'espera' || vista === 'pase')) || menos && (vista === 'pase' || vista === 'foto')) return reposo(); var c = document.getElementById('cuantas'); if (c) c.textContent = l.length + (l.length === 1 ? ' foto' : ' fotos');
+      });
+    }).catch(function () {}).then(function () { setTimeout(mira, 500); });
+  }
+  mira();
+})();
+</script></body></html>

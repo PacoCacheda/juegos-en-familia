@@ -1,0 +1,103 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Fotomatón</title><link rel="stylesheet" href="/comun.css"><style>
+body{background:var(--palido);color:var(--tinta);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#v{min-height:100dvh;max-width:520px;margin:auto;padding:max(28px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+h1{font-size:60px}.gr{font-size:20px;line-height:1.4}
+button,.b{font:inherit;color:inherit;border:0;border-radius:20px;background:#fff;min-height:60px;padding:8px 20px;font-size:20px;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
+.b:has(input:focus-visible),button:focus-visible{outline:4px solid var(--pino);outline-offset:3px}
+.pri{background:var(--naranja)}.ama{background:var(--amarillo)}.gig{min-height:124px;font-size:30px}.enl{background:none;min-height:48px;text-decoration:underline;text-underline-offset:4px}.pel{width:auto;min-height:52px;font-size:18px;border-radius:14px}
+button:disabled{opacity:.5}button:active,.b:active{filter:brightness(.94)}.b input{position:absolute;opacity:0;width:1px;height:1px}
+.fila{display:flex;gap:12px}.hueco{flex:1}.abajo{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.tira{display:flex;gap:10px;overflow-x:auto;margin:12px -22px 0;padding:0 22px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tira::-webkit-scrollbar{display:none}.mc{flex:none;width:136px;flex-direction:column;gap:6px;padding:7px 7px 8px;border:5px solid transparent;font-size:16px;border-radius:18px}.mc[aria-pressed=true]{border-color:var(--naranja)}.mc img{width:100%;display:block;border-radius:6px}.gig2{min-height:84px;font-size:27px}
+#prev{text-align:center}#prev img{display:inline-block;max-width:100%;max-height:44dvh;border-radius:10px;box-shadow:0 6px 22px rgba(16,48,42,.25);vertical-align:top}
+.red{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.red button{padding:8px;min-height:0;border-radius:16px;background:#D3E3DB;border:5px solid transparent;aspect-ratio:1/1}.red img{width:100%;height:100%;object-fit:contain;display:block}.red [aria-pressed=true]{border-color:var(--naranja);background:#FFE9B5}
+#aviso{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));background:var(--tinta);color:#fff;border-radius:16px;padding:16px 18px;font-size:18px;text-align:center;z-index:5}#aviso:empty{display:none}
+.seg{display:flex;background:#fff;border-radius:16px;padding:5px}.seg button{min-height:48px;font-size:16px;padding:4px;border-radius:12px}.seg [aria-pressed=true]{background:var(--tinta);color:#fff}
+.pie{position:sticky;bottom:0;background:var(--palido);padding:12px 0 4px;display:flex;flex-direction:column;gap:10px}
+.campo{display:block;font-size:18px}.campo input{display:block;box-sizing:border-box;width:100%;margin-top:8px;min-height:60px;padding:8px 18px;border:3px solid #9DB9AC;border-radius:16px;background:#fff;color:inherit;font:inherit;font-size:20px}.campo input:focus{outline:0;border-color:var(--pino)}
+#cola{background:#FFE9B5;border-radius:14px;padding:12px 16px;font-size:17px;line-height:1.35}
+</style></head><body><main id="v"></main><div id="aviso" role="status"></div><script src="/marcos.js"></script><script src="/sello.js"></script><script src="/componer.js"></script><script>
+(function () {
+  'use strict';
+  var V = document.getElementById('v'), pant = 'inicio', marco = marcoDe(lee('marco') || hoy()).id, cat = marcoDe(marco).c, reto = null, foto = null, url = null, fotos = [], sel = {}, que = lee('que') || 'con', cola = [], mandando = false, reloj, red = '', yo = Math.random().toString(36).slice(2, 12);
+function hoy() { var d = new Date(), x = (d.getMonth() + 1) * 100 + d.getDate(); return x >= 1227 || x <= 102 ? 'ano' : x >= 1201 ? 'navidad' : x <= 106 ? 'reyes' : 'fiesta'; } // el marco que toca por la fecha
+  // Elegir marco: categorías arriba y una fila que se desliza.
+  function elector(alElegir) {
+    var caja = el('div', { 'class': 'elector' }), tira = el('div', { 'class': 'tira' });
+    function dibuja(mueve) {
+      caja.textContent = ''; tira.textContent = ''; caja.appendChild(el('div', { 'class': 'seg', role: 'group', 'aria-label': 'Tipo de marco' }, Object.keys(MARCOS).map(function (c) { return b(c, function () { cat = c; dibuja(); tira.scrollLeft = 0; }, '', { 'aria-pressed': String(cat === c) }); })));
+      MARCOS[cat].forEach(function (m) { var x = b([el('img', { src: '/mini-' + m[0] + '.png', alt: '' }), m[1]], function () { elige(m[0]); [].forEach.call(tira.children, function (h) { h.setAttribute('aria-pressed', String(h === x)); }); Componer.precargar(m[0]); if (alElegir) alElegir(); }, 'mc', { 'aria-pressed': String(marco === m[0]) }); tira.appendChild(x); });
+      caja.appendChild(tira); if (mueve) requestAnimationFrame(function () { var s = tira.querySelector('[aria-pressed=true]'); if (s) tira.scrollLeft = s.offsetLeft - tira.offsetLeft - 60; });
+    }
+    dibuja(true); return caja;
+  }
+  function lee(k) { try { return localStorage.getItem('foto.' + k); } catch (e) { return null; } }
+  function pon(k, x) { try { localStorage.setItem('foto.' + k, x); } catch (e) {} }
+  function el(t, a) { var e = document.createElement(t), i; for (i in a || {}) if (i === 'on') for (var q in a.on) e.addEventListener(q, a.on[q]); else if (a[i] !== false && a[i] !== null) e.setAttribute(i, a[i] === true ? '' : a[i]); [].slice.call(arguments, 2).forEach(function m(h) { if (Array.isArray(h)) h.forEach(m); else if (h || h === 0) e.appendChild(h.nodeType ? h : document.createTextNode(h)); }); return e; }
+  function b(t, f, c, a) { a = a || {}; a.type = 'button'; a['class'] = c || ''; a.on = { click: f }; return el('button', a, t); }
+  function aviso(t) { var a = document.getElementById('aviso'); a.textContent = t || ''; clearTimeout(reloj); if (t) reloj = setTimeout(function () { a.textContent = ''; }, 3500); }
+  function dos(t, t2, f, c) { var x = b(t, function () { if (x.ya) return f(); x.ya = true; x.textContent = t2; setTimeout(function () { x.ya = false; x.textContent = t; }, 3500); }, c); return x; }
+  function camara(t, c, galeria) { var i = el('input', { type: 'file', accept: 'image/*', capture: galeria ? false : 'environment', on: { change: function () { if (i.files[0]) recibe(i.files[0]); i.value = ''; } } }); return el('label', { 'class': 'b ' + c }, t, i); }
+  function ve(p) { pant = p; pintar(); scrollTo(0, 0); }
+
+  // La foto: se monta aquí y se puede cambiar de marco antes de mandarla.
+  function recibe(f) {
+    aviso('Preparando la foto…'); var u = URL.createObjectURL(f);
+    Componer.imagen(u).then(function (i) { foto = { archivo: f, img: i, u: u, d: new Date() }; return monta(); }).then(function () { aviso(); ve('revisar'); }).catch(function () { aviso('No he podido abrir esa foto. Prueba otra vez.'); });
+  }
+  function monta() { return Componer.montar(foto.img, marco).then(function (r) { foto.m = r; return Componer.jpg(r.lienzo, .91); }).then(function (x) { return Componer.conFecha(x, foto.d); }).then(function (x) { foto.con = x; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(x); }); }
+  function elige(m) { marco = m; pon('marco', m); }
+  function enviar() {
+    var f = foto, d = f.d, p = function (n) { return ('0' + n).slice(-2); }, id = '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '-' + Math.random().toString(36).slice(2, 7).replace(/[^a-z0-9]/g, '0').padEnd(5, '0');
+    var r = reto, m = marco; foto = null; reto = null; suyo(); ve('inicio');
+    Promise.all([Componer.limpia(f.archivo, f.img), Componer.mini(f.m.lienzo)]).then(function (x) {
+      URL.revokeObjectURL(f.u); var q = { id: id, sin: x[0], mini: x[1], con: f.con, v: f.m.v ? 'v' : 'h', marco: m, reto: r || '' }; cola.push(q); guarda(q); manda(true);
+    }).catch(function () { aviso('No he podido preparar la foto. Vuelve a hacerla.'); });
+  }
+
+  // Cola: si la tele tiene otro juego abierto, las fotos esperan en el móvil y se mandan solas después.
+  var bd = new Promise(function (si) { try { var r = indexedDB.open('fotomaton', 1); r.onupgradeneeded = function () { r.result.createObjectStore('cola', { keyPath: 'id' }); }; r.onsuccess = function () { si(r.result); }; r.onerror = function () { si(null); }; } catch (e) { si(null); } });
+  function guarda(q) { bd.then(function (d) { if (d) try { d.transaction('cola', 'readwrite').objectStore('cola').put(q); } catch (e) {} }); }
+  function quita(id) { bd.then(function (d) { if (d) try { d.transaction('cola', 'readwrite').objectStore('cola').delete(id); } catch (e) {} }); }
+  bd.then(function (d) { if (!d) return; var r = d.transaction('cola').objectStore('cola').getAll(); r.onsuccess = function () { r.result.forEach(function (q) { if (!cola.some(function (x) { return x.id === q.id; })) cola.push(q); }); if (cola.length) { barra(); manda(); } }; });
+  function sube(k, q, mas) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 60000); return fetch('/foto/' + k + '/' + q.id + (mas || ''), { method: 'POST', body: q[k], signal: c.signal }).then(function (r) { clearTimeout(t); if (!r.ok) throw r; }, function (e) { clearTimeout(t); throw e; }); }
+  function manda(reciente) {
+    if (mandando || !cola.length) return; mandando = true; var q = cola[0]; barra();
+    sube('sin', q).then(function () { return sube('mini', q); }).then(function () { return sube('con', q, '?v=' + q.v + '&marco=' + q.marco + '&reto=' + encodeURIComponent(q.reto)); })
+      .then(function () { cola = cola.filter(function (x) { return x !== q; }); quita(q.id); mandando = false; if (!cola.length) aviso('¡Mirad la tele!'); cuenta(); barra(); manda(reciente); }, function () { mandando = false; barra(true); });
+  }
+  setInterval(function () { if (!document.hidden) manda(); }, 4000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { manda(); cuenta(); } });
+  function barra(espera) { var c = document.getElementById('cola'); if (!c) return; if (espera !== undefined) c.espera = espera; c.hidden = !cola.length; var n = cola.length + (cola.length === 1 ? ' foto' : ' fotos'); c.textContent = c.espera && cola.length ? n + ' a salvo en este móvil. ' + (cola.length === 1 ? 'Saldrá' : 'Saldrán') + ' al abrir el Fotomatón en la tele.' : 'Enviando ' + n + '…'; }
+  function cuenta() { return fetch('/fotos').then(function (r) { return r.json(); }).then(function (l) { var antes = fotos.length; fotos = l; var x = document.getElementById('ver'); if (x) { x.textContent = textoVer(); x.disabled = !l.length; } if (pant === 'fotos' && antes !== l.length) pintar(); }).catch(function () {}); }
+  function textoVer() { return fotos.length === 1 ? 'Ver la foto' : fotos.length ? 'Ver las ' + fotos.length + ' fotos' : 'Todavía no hay fotos'; }
+
+  function girar() { aviso('Girando…'); fetch('/ruleta?de=' + yo, { method: 'POST' }).then(function (r) { if (r.status === 409) throw 409; return r.json(); }).then(function (r) { reto = r.reto; suyo(r.marco); aviso(); ve('girando'); setTimeout(function () { if (pant === 'girando') ve('reto'); }, 8600); }).catch(function (e) { aviso(e === 409 ? 'Otro móvil tiene la ruleta. Espera a que hagan su foto.' : 'La tele no responde. Abre allí el Fotomatón.'); }); }
+  function suyo(m) { marco = marcoDe(m || lee('marco') || hoy()).id; cat = marcoDe(marco).c; Componer.precargar(marco); } // algún reto trae su marco; al acabar vuelve el que había
+  function volver() { reto = null; suyo(); fetch('/ruleta/no?de=' + yo, { method: 'POST' }).catch(function () {}); ve('inicio'); }
+  var pantallas = {
+    inicio: function () { return [el('h1', {}, 'Fotomatón'), elector(),
+      camara('Hacer una foto', 'pri gig'), b('Girar la ruleta', girar, 'ama gig'), el('p', { id: 'cola', hidden: true }), el('div', { 'class': 'abajo' }, b(textoVer(), function () { sel = {}; ve('fotos'); cuenta(); }, '', { id: 'ver', disabled: !fotos.length }), camara('Usar una foto de la galería', 'enl', true), b('QR de la wifi', function () { fetch('/wifi').then(function (r) { return r.json(); }).then(function (r) { red = r.red; ve('wifi'); }).catch(function () { aviso('La tele no responde. Abre allí el Fotomatón.'); }); }, 'enl'), (function () { var s = sello('20px', '#3F5F56', '#1E6626', '#E6F0EA'); s.style.cssText = 'padding-top:10px'; return s; })())]; },
+    wifi: function () {
+      var r = el('input', { type: 'text', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', maxlength: 32, value: red }), k = el('input', { type: 'password', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', maxlength: 63 }), o = b('Ver la contraseña', function () { k.type = k.type === 'password' ? 'text' : 'password'; o.textContent = k.type === 'password' ? 'Ver la contraseña' : 'Ocultarla'; }, 'enl');
+      function manda(t, ya) { fetch('/wifi', { method: 'POST', body: t }).then(function (x) { if (!x.ok) throw 0; aviso(ya); ve('inicio'); }).catch(function () { aviso('La tele no responde. Abre allí el Fotomatón.'); }); }
+      return [el('h1', { style: 'font-size:50px' }, 'QR de la wifi'), el('p', { 'class': 'gr' }, 'La tele enseñará un código para que los invitados entren en tu wifi. Quien lo escanee podrá ver la contraseña.'), el('label', { 'class': 'campo' }, 'Nombre de la wifi', r), el('label', { 'class': 'campo' }, 'Contraseña', k), o,
+        el('div', { 'class': 'abajo' }, b('Ponerlo en la tele', function () { if (!r.value.trim()) return aviso('Falta el nombre de la wifi.'); if (k.value && k.value.length < 8) return aviso('La contraseña tiene al menos 8 letras o números.'); if (!k.value && !o.sin) { o.sin = 1; return aviso('¿Sin contraseña? Si es así, toca otra vez.'); } manda(r.value.trim() + '\n' + k.value, 'Ya está en la tele.'); }, 'pri'), red && b('Quitarlo de la tele', function () { manda('', 'Quitado de la tele.'); }), b('Volver', function () { ve('inicio'); }, 'enl'))];
+    },
+    girando: function () { return [el('div', { style: 'margin:auto;text-align:center' }, el('h1', { style: 'font-size:72px' }, 'Mirad la tele…'), el('p', { 'class': 'gr', style: 'margin-top:16px' }, 'Id cogiendo los accesorios.'))]; },
+    reto: function () { return [el('p', { 'class': 'gr' }, 'El reto es'), el('h1', { style: 'font-size:62px' }, reto), el('p', { 'class': 'gr' }, 'Dales diez segundos para prepararse. La cuenta atrás sale en la tele.'), el('div', { 'class': 'abajo' }, camara('Hacer la foto', 'pri gig'), b('Otro reto', girar), b('Volver', volver, 'enl'))]; },
+revisar: function () { cat = marcoDe(marco).c; var i = el('img', { src: url, alt: 'La foto con su marco' }), n = 0; return [el('div', { id: 'prev' }, i), elector(function () { var y = ++n; monta().then(function () { if (y === n) i.src = url; }).catch(function () { aviso('No he podido poner ese marco.'); }); }), el('div', { 'class': 'abajo' }, b('Enviar a la tele', enviar, 'pri gig2'), el('div', { 'class': 'fila' }, camara('Repetirla', ''), b('Descartar', function () { foto = null; ve(reto ? 'reto' : 'inicio'); })))]; },
+    fotos: function () {
+      var n = Object.keys(sel).length, pie = el('div', { 'class': 'pie' });
+      function segun() { n = Object.keys(sel).length; pie.textContent = ''; pie.appendChild(el('div', { 'class': 'seg', role: 'group', 'aria-label': 'Qué descargar' }, [['con', 'Con marco'], ['sin', 'Sin marco'], ['ambas', 'Las dos']].map(function (q) { return b(q[1], function () { que = q[0]; pon('que', que); segun(); }, '', { 'aria-pressed': String(que === q[0]) }); })));
+        pie.appendChild(b(n ? 'Descargar ' + (n === 1 ? 'la elegida' : 'las ' + n + ' elegidas') : 'Descargar todas', function () { aviso('Preparando el archivo. Luego ábrelo en Descargas.'); location.href = '/fotomaton.zip?que=' + que + (n && n < fotos.length ? '&ids=' + Object.keys(sel).join(',') : ''); }, 'pri'));
+        if (n === 1) pie.appendChild(b('Ver en grande', function () { open('/f/' + (que === 'sin' ? 'sin' : 'con') + '/' + Object.keys(sel)[0] + '.jpg', '_blank'); }));
+        if (n) pie.appendChild(dos('Borrar ' + (n === 1 ? 'la elegida' : 'las ' + n + ' elegidas'), '¿Seguro? Se borran para siempre', function () { fetch('/borrar', { method: 'POST', body: Object.keys(sel).join(',') }).then(function () { sel = {}; return cuenta(); }).then(function () { fotos.length ? pintar() : ve('inicio'); }).catch(function () { aviso('La tele no responde.'); }); }, 'enl')); }
+      segun();
+      return [el('div', { 'class': 'fila', style: 'align-items:center;justify-content:space-between' }, el('h1', { style: 'font-size:50px' }, fotos.length + (fotos.length === 1 ? ' foto' : ' fotos')), b('Volver', function () { ve('inicio'); }, 'pel')), el('p', { 'class': 'gr', style: 'font-size:17px' }, 'Toca para elegir. Sin elegir ninguna, descargas todas.'),
+        el('div', { 'class': 'red' }, fotos.map(function (f) { var x = b(el('img', { src: '/f/mini/' + f.id + '.jpg', alt: f.reto || 'Foto', loading: 'lazy' }), function () { if (sel[f.id]) delete sel[f.id]; else sel[f.id] = 1; x.setAttribute('aria-pressed', String(!!sel[f.id])); segun(); }, '', { 'aria-pressed': String(!!sel[f.id]) }); return x; })), pie];
+    }
+  };
+  function pintar() { V.textContent = ''; pantallas[pant]().forEach(function (e) { V.appendChild(e); }); barra(); }
+  pintar(); cuenta(); Componer.precargar(marco);
+})();
+</script></body></html>

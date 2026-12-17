@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="nombre">Fotomatón</string>
+  <string name="descripcion">Haz la foto con el móvil y sale en la tele con su marco.</string>
+</resources>

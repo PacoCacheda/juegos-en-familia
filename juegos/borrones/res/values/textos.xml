@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="nombre">Borrones</string>
+  <string name="descripcion">Un personaje aparece poco a poco. ¿Quién lo reconoce antes?</string>
+</resources>

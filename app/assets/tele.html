@@ -1,0 +1,158 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Garabatos, tele</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/comun.css"><style>
+body{background:var(--pino);color:#fff}#marco{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden}
+#todo{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.p{position:absolute;left:0;top:0;width:1280px;height:720px}.cen{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.lamina{position:absolute;left:0;width:348px;background:#fff;color:var(--tinta);border-radius:10px;padding:12px 12px 10px;text-align:center;will-change:transform}.lamina .t{font-size:40px;white-space:nowrap;margin-top:2px}.quien{font-size:21px;line-height:1.2;white-space:nowrap}.lamina canvas{border-bottom:2px solid var(--palido)}
+.am{color:var(--amarillo)}.me{color:var(--menta)}.svg{display:block;line-height:0}
+#papel{position:absolute;background:#fff;border-radius:20px}
+#lado{position:absolute;left:944px;top:42px;width:280px;height:636px;display:flex;flex-direction:column;justify-content:space-between}
+#reloj{background:var(--amarillo);color:var(--tinta);border-radius:20px;padding:12px 16px 16px;text-align:center;font-size:26px;line-height:1.2}#reloj .t{font-size:136px;line-height:.95}#reloj.parado,#reloj.prisa{background:var(--naranja)}
+.tabla div{display:flex;justify-content:space-between;padding:.27em .6em;border-radius:12px;line-height:1.2}.tabla .si{background:var(--amarillo);color:var(--tinta)}
+.caja{background:var(--pino2);border-radius:24px;padding:28px 24px;position:absolute}.caja h2{font-size:56px;padding-left:18px}
+.qr{background:#fff;border-radius:24px;padding:28px;width:340px;height:340px}.qr svg{width:100%;height:100%;display:block}
+.nombres{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:1080px}.nombres .t{font-size:62px;line-height:1.1;padding:12px 30px;border-radius:20px;background:var(--pino2)}
+#aviso{position:absolute;right:40px;bottom:32px;background:#fff;color:var(--tinta);border-radius:24px;padding:22px;width:264px;text-align:center;font-size:24px;line-height:1.25;box-shadow:0 0 0 12px var(--pino)}#aviso .qr{width:220px;height:220px;padding:6px;border-radius:0;margin-bottom:10px}
+</style></head><body><div id="marco"><div id="todo"><div id="vista"></div><canvas id="papel" width="1200" height="900" hidden role="img" aria-label="Dibujo"></canvas><div id="aviso" hidden><div class="qr"></div>El iPad se ha desconectado. Ábrelo o escanea el código.</div></div></div>
+<script src="/qrcode.js"></script><script src="/comun.js"></script><script src="/sello.js"></script><script src="/juego.js"></script><script src="/este.js"></script><script src="/espaldas.js"></script><script src="/borrones.js"></script><script src="/aparecer.js"></script><script>
+(function () {
+  var S = null, hay = 0, llego = 0, url = null, lienzo = new Lienzo($('papel')), cola = [], pedido = false, tic = 0, girar = 0, caido = 0, album = {}, desfile = false, cambio = 0, visto = false;
+  function dibujos() { return Object.keys(album).map(Number).sort(function (a, b) { return a - b; }).map(function (i) { return album[i]; }).filter(function (d) { return d.trazos.length || d.img; }); }
+  var fotos = {}; // imágenes ya descargadas
+  function foto(id, f) { var i = fotos[id]; if (!i) { i = fotos[id] = new Image(); i.src = '/img/' + id + '.jpg'; } if (i.complete && i.width) f && f(i); else if (f) i.addEventListener('load', function () { f(i); }); return i; }
+  function escala() { $('todo').style.transform = 'scale(' + (Math.min($('marco').clientWidth / 1280, $('marco').clientHeight / 720) || 1) + ')'; }
+  escala(); addEventListener('resize', escala);
+  function raya(w) { return svg('0 0 400 26', w, 26, '#FF7A45', '<path stroke-width="6" d="M4 16C50 2 80 24 126 13S200 4 246 14S330 22 396 8"/>'); }
+  function ponQr() { if (!url) return; var q = qrcode(0, 'M'); q.addData(url); q.make(); [].forEach.call(document.querySelectorAll('.qr'), function (d) { d.innerHTML = q.createSvgTag({ scalable: true, margin: 0 }); }); }
+  function info() { fetch('/info').then(function (r) { return r.json(); }).then(function (j) { if (j.url !== url) { url = j.url; pintar(); ponQr(); } setTimeout(info, url ? 15000 : 2000); }).catch(function () { setTimeout(info, 3000); }); }
+  function tabla(lista, si, px) { return el('div', { class: 'tabla', style: 'font-size:' + px + 'px' }, lista.map(function (j) { return el('div', { class: si.indexOf(j.i) >= 0 ? 'si' : '' }, el('span', {}, j.nombre), el('b', {}, j.puntos)); })); }
+  function pts(n) { return n + (n === 1 ? ' punto' : ' puntos'); }
+  function papel(modo) { var c = $('papel'); c.hidden = !modo; if (modo) c.style.cssText = modo === 'grande' ? 'left:56px;top:42px;width:848px;height:636px' : 'left:72px;top:238px;width:400px;height:300px'; }
+  function quedan() { return Math.max(0, S.quedan - (S.fase === 'dibujar' || S.fase === 'aparece' || S.fase === 'adivinar' ? Date.now() - llego : 0)); }
+
+  var YO = { garabatos: ['Garabatos', 'Uno dibuja, los demás gritan.', 'Quien acierta se lleva los puntos.'], borrones: ['Borrones', 'Un personaje aparece poco a poco.', '¿Quién lo reconoce antes?'], espaldas: ['De espaldas', 'Todos ven la palabra menos tú.', 'Adivínala con sus pistas.'] }[ESTE];
+  var pantallas = {
+    conectar: function () { papel(); return el('div', { class: 'p', style: 'display:flex;align-items:center;justify-content:space-between;padding:56px 88px' },
+      el('div', {}, el('h1', { class: 'am', style: 'font-size:168px' }, YO[0]), raya(600), el('p', { style: 'font-size:38px;line-height:1.3;margin-top:24px' }, YO[1], el('br'), YO[2])),
+      el('div', { style: 'width:360px;text-align:center' }, el('div', { class: 'qr', style: 'margin:0 auto 22px' }), el('p', { style: 'font-size:30px;line-height:1.25' }, url ? 'Escanéalo con la cámara del iPad' : 'Buscando la wifi'), url && el('p', { class: 'me', style: 'font-size:24px;margin-top:10px' }, url.replace(/^http:\/\/|\/$/g, ''))), marca()); },
+    probar: function () { papel(); return el('div', { class: 'p cen' }, el('h1', { class: 'am', style: 'font-size:190px' }, YO[0]), el('div', { style: 'margin-top:34px' }, raya(620)), marca()); },
+    pizarra: function () { papel('grande'); return el('div', { class: 'p' }, el('div', { id: 'lado', style: 'justify-content:center;gap:24px;text-align:center' }, el('h1', { class: 'am', style: 'font-size:84px' }, 'Pizarra libre'), el('p', { style: 'font-size:32px;line-height:1.3' }, 'Sin prisa y sin puntos'))); },
+    jugadores: function () { papel(); if (S.eleccion) return el('div', { class: 'p cen', style: 'gap:36px;padding:40px 80px' }, el('p', { class: 'me', style: 'font-size:36px' }, 'Borrones'), el('h1', { class: 'am', style: 'font-size:124px' }, '¿A quién vais a ver?'), el('div', { class: 'nombres' }, S.eleccion.familias.map(function (f) { return el('div', { class: 't' }, f); })), el('p', { style: 'font-size:34px' }, S.eleccion.n + ' imágenes en juego')); return el('div', { class: 'p cen' }, el('p', { class: 'me', style: 'font-size:36px;margin-bottom:14px' }, YO[0]), el('h1', { class: 'am', style: 'font-size:150px' }, '¿Quién juega?'), el('div', { style: 'margin-top:34px' }, raya(560)), el('p', { style: 'font-size:38px;margin-top:26px' }, 'Escribid los nombres en el iPad')); },
+    pasar: function () { papel(); var n = S.jugadores.length; return el('div', { class: 'p cen' }, el('p', { class: 'me', style: 'font-size:34px' }, 'Ronda ' + S.ronda + ' de ' + S.rondas + ', turno ' + S.orden + ' de ' + n), el('p', { style: 'font-size:48px;margin:18px 0' }, Juego.tipo(S, S.dibuja) === 'artista' ? 'Ahora pinta nuestro artista' : 'Le toca dibujar a'), el('h1', { class: 'am ancho', style: 'font-size:230px;white-space:nowrap' }, S.jugadores[S.dibuja]), raya(530), el('p', { style: 'font-size:34px;margin-top:38px' }, 'Pásale el iPad')); },
+    palabra: function () { papel(); return el('div', { class: 'p cen', style: 'gap:26px' }, svg('0 0 330 140', 330, 140, '#FFC94A', '<path stroke-width="9" d="M14 32C40 82 110 88 140 34M190 34C220 88 290 82 316 32M34 64L20 86M76 76L74 102M118 64L132 86M212 64L198 86M254 76L256 102M296 64L310 86"/>'), el('h1', { style: 'font-size:128px' }, '¡No miréis el iPad!'), el('p', { style: 'font-size:38px' }, S.jugadores[S.dibuja] + (S.nivel === 'peque' ? ' está mirando su dibujo' : ' está leyendo una palabra ' + Juego.NIVEL[S.nivel]) + ': ', el('span', { class: 'am' }, pts(Juego.PUNTOS[S.nivel]))), S.familia && el('p', { class: 'me', style: 'font-size:34px' }, 'Pista: ' + S.familia)); },
+    dibujar: function () { papel('grande'); var n = Juego.clasificacion(S).length, art = S.nivel === 'artista', par = S.fase !== 'dibujar'; return el('div', { class: 'p' }, el('div', { id: 'lado' }, el('div', { id: 'reloj', class: par ? 'parado' : '' }, el('div', { class: 't', id: 'seg' }, Math.ceil(quedan() / 1000)), par ? (art ? '¡Terminado!' : S.quedan ? '¡Tiempo parado!' : '¡Se acabó!') : 'segundos'),
+      el('p', { style: 'font-size:' + (n > 7 ? 26 : 30) + 'px;line-height:1.2;text-align:center' }, art ? 'Pinta ' : 'Dibuja ', el('b', { class: 'am' }, S.jugadores[S.dibuja]), el('br'), art ? (par ? 'Ponedle título entre todos' : '¿Qué será?') : 'Vale ' + pts(Juego.PUNTOS[S.nivel]), !art && S.familia && el('span', { style: 'display:block;margin:10px auto 0;width:fit-content;max-width:280px;background:var(--pino2);border-radius:12px;padding:6px 14px;font-size:' + (n > 7 ? 21 : 25) + 'px' }, S.familia)), tabla(Juego.clasificacion(S), [], n <= 6 ? 30 : n <= 8 ? 24 : 20))); },
+    puntos: function () { papel('mini'); var u = S.ultimo, art = u.nivel === 'artista', n = Juego.clasificacion(S).length, d = S.jugadores[u.dibuja]; return el('div', { class: 'p' }, el('p', { style: 'position:absolute;left:72px;top:54px;font-size:36px' }, art ? 'La obra de ' + d : 'Era'), el('h1', { class: 'am ancho2', style: 'position:absolute;left:72px;top:102px;font-size:108px;white-space:nowrap' }, u.palabra.charAt(0).toUpperCase() + u.palabra.slice(1)),
+      el('p', { style: 'position:absolute;left:72px;top:566px;width:690px;font-size:34px;line-height:1.3' }, art ? '¡Un aplauso para ' + d + '!' : u.acierta === null ? 'Nadie lo ha adivinado. Esta vez no hay puntos.' : pts(u.puntos) + ' para ' + S.jugadores[u.acierta] + ', que ha acertado, y ' + (u.puntos === 1 ? 'otro' : 'otros ' + u.puntos) + ' para ' + d + ', que dibujaba.'),
+      el('div', { class: 'caja', style: 'right:72px;width:400px;top:50%;transform:translateY(-50%)' }, el('h2', {}, 'Marcador'), el('p', { class: 'me', style: 'font-size:28px;margin:8px 18px 14px' }, 'Ronda ' + u.ronda + ' de ' + S.rondas), tabla(Juego.clasificacion(S), u.acierta === null ? [] : [u.acierta, u.dibuja], n <= 6 ? 36 : n <= 8 ? 30 : 25))); },
+    album: function () { papel(); return el('div', { class: 'p', id: 'desfile' }); },
+    final: function () { papel(); var g = Juego.ganadores(S), n = Juego.clasificacion(S).length, uno = g.length === 1, t = g.length ? g.map(function (x) { return x.nombre; }).join(g.length > 2 ? ', ' : ' y ') : 'Nadie';
+      return el('div', { class: 'p' }, el('div', { class: 'cen', style: 'position:absolute;left:72px;top:0;width:590px;height:720px' }, svg('0 0 300 190', 300, 190, '#FFC94A', '<path stroke-width="10" d="M40 160L22 58L92 108L148 28L206 106L278 54L262 160C190 150 112 150 40 160Z"/><path stroke="#FF7A45" stroke-width="10" d="M44 180C114 170 190 170 258 180"/><path stroke="#FF7A45" stroke-width="16" d="M148 8v2M18 36v2M284 32v2"/>'),
+        el('p', { style: 'font-size:44px;margin:14px 0' }, !g.length ? 'Partida sin puntos' : uno ? '¡Ha ganado!' : '¡Empate! Han ganado'), el('h1', { class: 'am' + (uno ? ' ancho3' : ''), style: 'font-size:' + (uno ? 220 : 96) + 'px;' + (uno ? 'white-space:nowrap' : '') }, t)),
+        el('div', { class: 'caja', style: 'right:72px;width:480px;top:50%;transform:translateY(-50%)' }, el('h2', { style: 'margin-bottom:14px' }, 'Así ha quedado'), tabla(Juego.clasificacion(S), g.map(function (x) { return x.i; }), n <= 6 ? 38 : n <= 8 ? 32 : 27))); }
+  };
+  // Pantallas de Borrones
+  var pintor = null;
+  function revela() { if (pintor && S && S.img) foto(S.img.id, function (i) { if (pintor && S.img) pintor.pinta(i, S.img.forma, S.img.semilla, .97 * (1 - quedan() / (S.tiempo * 1000))); }); }
+  var borrones = {
+    pasar: function () { papel(); if (S.img) foto(S.img.id); return el('div', { class: 'p cen' }, el('p', { class: 'me', style: 'font-size:34px' }, 'Ronda ' + S.ronda + ' de ' + S.rondas + ', imagen ' + S.orden + ' de ' + S.jugadores.length), el('p', { style: 'font-size:46px;margin:14px 0' }, 'Presenta'), el('h1', { class: 'am ancho', style: 'font-size:210px;white-space:nowrap' }, S.jugadores[S.dibuja]), raya(500), el('p', { style: 'font-size:38px;margin-top:34px' }, 'El personaje es de ', el('span', { class: 'am' }, S.img.familia)), el('p', { style: 'font-size:34px;margin-top:12px' }, '¡Preparados para gritar!')); },
+    aparece: function () {
+      papel(); var c = el('canvas', { width: 1200, height: 900, style: 'position:absolute;left:56px;top:42px;width:848px;height:636px;border-radius:20px;background:var(--pino2)' }), par = S.fase === 'quien', v = Borrones.valor(quedan(), S.tiempo), n = S.jugadores.length;
+      pintor = new Aparecer(c); setTimeout(revela, 0);
+      return el('div', { class: 'p' }, c, el('div', { id: 'lado' }, el('div', { id: 'reloj', class: par ? 'parado' : '' }, el('div', { class: 't', id: 'seg' }, Math.ceil(quedan() / 1000)), par ? (S.quedan ? '¡Parado!' : '¡Se acabó!') : 'segundos'),
+        el('div', { style: 'background:var(--pino2);border-radius:20px;padding:16px;text-align:center;font-size:26px' }, par ? 'Acertar valía' : 'Acertar ahora vale', el('div', { class: 't am', id: 'vale', style: 'font-size:76px' }, pts(v))), el('p', { style: 'background:var(--pino2);border-radius:14px;padding:10px 16px;font-size:28px;text-align:center' }, par ? '¿Quién ha sido?' : S.img.familia)));
+    },
+    puntos: function () {
+      papel(); var u = S.ultimo, p = u.personaje, n = S.jugadores.length, c = el('canvas', { width: 1120, height: 840, style: 'border-radius:20px;width:560px;height:420px;display:block;background:var(--pino2)' }); foto(p.id, function (i) { new Aparecer(c).pinta(i, '', 0, 1); });
+      return el('div', { class: 'p' }, el('div', { style: 'position:absolute;left:72px;top:40px;width:690px' }, c, el('h1', { class: 'am ancho2', style: 'font-size:96px;white-space:nowrap;margin:18px 0 10px' }, '¡' + p.nombre + '!'), el('p', { style: 'font-size:32px' }, u.acierta === null ? 'Nadie lo ha adivinado. Sin puntos.' : pts(u.puntos) + ' para ' + S.jugadores[u.acierta])),
+        el('div', { class: 'caja', style: 'right:72px;width:400px;top:50%;transform:translateY(-50%)' }, el('h2', {}, 'Marcador'), el('p', { class: 'me', style: 'font-size:28px;margin:8px 18px 14px' }, 'Ronda ' + u.ronda + ' de ' + S.rondas), tabla(Juego.clasificacion(S), u.acierta === null ? [] : [u.acierta], n <= 6 ? 36 : n <= 8 ? 30 : 25)));
+    }
+  };
+  // Pantallas de De espaldas
+  function lista(l, px) { return el('div', { style: 'display:flex;flex-wrap:wrap;gap:12px;justify-content:center' }, l.map(function (x) { return el('span', { style: 'font-size:' + px + 'px;padding:8px 20px;border-radius:14px;line-height:1.2;' + (x.ok ? 'background:var(--amarillo);color:var(--tinta)' : 'background:var(--pino2);color:var(--menta);text-decoration:line-through') }, x.p); })); }
+  var espaldas = {
+    pasar: function () { papel(); return el('div', { class: 'p cen' }, el('p', { class: 'me', style: 'font-size:34px' }, 'Ronda ' + S.ronda + ' de ' + S.rondas + ', turno ' + S.orden + ' de ' + S.jugadores.length), el('p', { style: 'font-size:48px;margin:18px 0' }, 'Le toca adivinar a'), el('h1', { class: 'am ancho', style: 'font-size:230px;white-space:nowrap' }, S.jugadores[S.dibuja]), raya(530), el('p', { style: 'font-size:34px;margin-top:38px' }, 'Siéntate de espaldas a la tele. El iPad lo lleva otro.')); },
+    listo: function () { papel(); return el('div', { class: 'p cen', style: 'gap:30px' }, el('h1', { class: 'ancho', style: 'font-size:150px;white-space:nowrap' }, '¿' + S.jugadores[S.dibuja] + ' no mira?'), el('p', { style: 'font-size:40px;line-height:1.35' }, 'Vais a ver una palabra. Descríbesela sin decirla.', el('br'), 'Palabras ' + ({ peque: 'con dibujo', facil: 'fáciles', media: 'medias', dificil: 'difíciles' })[S.nivel] + ': ', el('span', { class: 'am' }, pts(Juego.PUNTOS[S.nivel]) + ' cada una'))); },
+    adivinar: function () { papel(); var n = S.palabras.filter(function (x) { return x.ok; }).length, l = S.palabra.length;
+      return el('div', { class: 'p' }, el('div', { id: 'reloj', style: 'position:absolute;right:56px;top:36px;width:190px;padding:6px 10px 12px;font-size:22px' }, el('div', { class: 't', id: 'seg', style: 'font-size:104px' }, Math.ceil(quedan() / 1000)), 'segundos'),
+        S.familia && el('p', { style: 'position:absolute;left:56px;top:48px;font-size:32px;background:var(--pino2);border-radius:14px;padding:10px 22px' }, S.familia),
+        el('div', { class: 'cen', style: 'position:absolute;left:60px;right:60px;top:190px;height:400px' }, S.imagen && el('div', { style: 'font-size:150px;line-height:1.15', 'aria-hidden': 'true' }, S.imagen), el('h1', { class: 'am' + (l <= 16 ? ' ancho' : ''), style: 'text-wrap:balance;font-size:' + (l <= 16 ? (S.imagen ? 170 : 220) : S.imagen ? 110 : 136) + 'px' + (l <= 16 ? ';white-space:nowrap' : '') }, may(S.palabra))),
+        el('p', { style: 'position:absolute;left:56px;right:56px;bottom:44px;font-size:34px;text-align:center' }, el('b', { class: 'am' }, S.jugadores[S.dibuja]), ' lleva ' + n + (n === 1 ? ' acierto' : ' aciertos'))); },
+    repaso: function () { papel(); var n = S.palabras.filter(function (x) { return x.ok; }).length; return el('div', { class: 'p cen', style: 'padding:40px 80px;gap:30px' }, el('p', { style: 'font-size:40px' }, '¡Tiempo! Ya puedes mirar, ' + S.jugadores[S.dibuja]), el('h1', { class: 'am', style: 'font-size:130px' }, n + (n === 1 ? ' acierto' : ' aciertos')), lista(S.palabras, S.palabras.length > 14 ? 25 : 32)); },
+    puntos: function () { papel(); var u = S.ultimo, n = S.jugadores.length; return el('div', { class: 'p' }, el('div', { style: 'position:absolute;left:72px;top:0;width:690px;height:720px;display:flex;flex-direction:column;justify-content:center;gap:22px' }, el('p', { style: 'font-size:40px' }, S.jugadores[u.juega] + (u.aciertos ? ' ha adivinado' : ' no ha tenido suerte')), el('h1', { class: 'am', style: 'font-size:112px' }, u.aciertos ? u.aciertos + (u.aciertos === 1 ? ' palabra' : ' palabras') : 'Otra vez será'), el('p', { style: 'font-size:36px' }, u.puntos ? 'Suma ' + pts(u.puntos) : 'Esta vez no suma')),
+      el('div', { class: 'caja', style: 'right:72px;width:400px;top:50%;transform:translateY(-50%)' }, el('h2', {}, 'Marcador'), el('p', { class: 'me', style: 'font-size:28px;margin:8px 18px 14px' }, 'Ronda ' + u.ronda + ' de ' + S.rondas), tabla(Juego.clasificacion(S), [u.juega], n <= 6 ? 36 : n <= 8 ? 30 : 25))); }
+  };
+  function marca() { return (function () { var s = sello('28px', '#BFD9CC', '#6BC670', '#0E3B34'); s.style.cssText = 'position:absolute;left:64px;bottom:36px'; return s; })(); }
+  function may(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function cual() {
+    if (!S || S.fase === 'inicio') return hay ? 'probar' : 'conectar';
+    if (S.fase === 'quien') return 'aparece';
+    if (S.fase === 'acertado' || S.fase === 'titulo') return 'dibujar';
+    if (S.fase === 'pasar') return S.ultimo && Date.now() - llego < 8000 ? 'puntos' : 'pasar';
+    if (S.fase === 'final') return S.ultimo && S.turnoFinal && Date.now() - llego < 6000 ? 'puntos' : desfile && dibujos().length ? 'album' : 'final';
+    return S.fase;
+  }
+  // Desfile final: las láminas entran por la derecha y salen por la izquierda, con tres o cuatro a la vista.
+  // La velocidad se adapta para que, aun con muchos dibujos, dure alrededor de medio minuto.
+  function desfila() {
+    var l = dibujos(), zona = $('desfile'), PASO = 360, ANCHO = 348, largo = 1400 + ANCHO, total = largo + (l.length - 1) * PASO, v = Math.min(330, Math.max(220, total / 30)) / 1000, GIRO = [-3, 2.5, -1.5, 3.5, -2.5, 1.5, 3], ALTO = [34, 352, 62, 336, 22, 364, 48, 344];
+    function lanza(i) {
+      if (zona !== $('desfile')) return; // ya se ha pasado a otra pantalla
+      var d = l[i], c = el('canvas', { width: 486, height: 364, style: 'display:block;width:324px;height:243px' }), z = new Lienzo(c);
+      if (d.img) foto(d.img, function (im) { new Aparecer(c).pinta(im, '', 0, 1); }); if (l[i + 1] && l[i + 1].img) foto(l[i + 1].img);
+      d.trazos.forEach(function (t, k) { z.trazo({ s: k, c: t.c, w: t.w, p: t.p, f: 1 }); });
+      var e = el('div', { class: 'lamina', style: 'top:' + ALTO[i % ALTO.length] + 'px' }, c, el('div', { class: 't pie' }, d.palabra.charAt(0).toUpperCase() + d.palabra.slice(1)), el('div', { class: 'pie quien' }, d.img ? (d.acierta === null ? 'Nadie lo reconoció' : 'Lo reconoció ' + d.acierta) : d.artista ? 'Obra de ' + d.dibuja : d.dibuja + (d.acierta === null ? ', sin acertar' : ', acertó ' + d.acierta)));
+      zona.appendChild(e); [].forEach.call(e.querySelectorAll('.pie'), function (x) { encaja(x, 316); });
+      var g = ' rotate(' + GIRO[i % GIRO.length] + 'deg)';
+      e.animate([{ transform: 'translate3d(1340px,0,0)' + g }, { transform: 'translate3d(' + (1340 - largo) + 'px,0,0)' + g }], { duration: largo / v, easing: 'linear', fill: 'both' }).onfinish = function () {
+        e.remove(); if (i === l.length - 1 && zona === $('desfile')) { enlace.enviar({ t: 'm', desfile: l.length, ms: Math.round(performance.now() - t0), cuadros: cuadros }); desfile = false; visto = true; pintar(); } };
+      if (i + 1 < l.length) cambio = setTimeout(function () { lanza(i + 1); }, PASO / v);
+    }
+    var t0 = performance.now(), cuadros = 0; (function cuenta() { if (zona !== $('desfile')) return; cuadros++; requestAnimationFrame(cuenta); })();
+    lanza(0);
+  }
+  var ultima = '';
+  function pintar() {
+    var p = cual(), v = $('vista'); clearTimeout(girar); clearTimeout(cambio); pintor = null;
+    if (p === 'final' && !visto) cambio = setTimeout(function () { if (dibujos().length) { desfile = true; pintar(); } }, 8000);
+    if (p === 'puntos') girar = setTimeout(function () { pintar(); }, (S.fase === 'final' ? 6000 : 8000) - (Date.now() - llego) + 30);
+    v.textContent = ''; v.appendChild((S && S.juego === 'espaldas' && espaldas[p] || S && S.juego === 'borrones' && borrones[p] || pantallas[p])());
+    [['.ancho', 1140], ['.ancho2', 690], ['.ancho3', 580], ['.ancho4', 1136]].forEach(function (q) { var e = v.querySelector(q[0]); if (e) encaja(e, q[1]); });
+    if (p === 'conectar') ponQr(); if (p === 'album') desfila();
+    if (p === 'final' && ultima !== 'final' && ultima !== 'album') suena('final'); ultima = p; avisar();
+  }
+  function avisar() { var m = !hay && S && S.fase !== 'inicio' && caido && Date.now() - caido > 3500; if ($('aviso').hidden === m) { $('aviso').hidden = !m; if (m) ponQr(); } }
+  setInterval(function () {
+    avisar(); if (!S || S.fase !== 'dibujar' && S.fase !== 'aparece' && S.fase !== 'adivinar' || !$('seg')) return;
+    var s = Math.ceil(quedan() / 1000); if (String(s) === $('seg').textContent) return; $('seg').textContent = s;
+    $('reloj').className = s <= 10 ? 'prisa' : ''; if (s <= 5 && s > 0 && s !== tic) { tic = s; suena('tic'); }
+  }, 100);
+
+  // La imagen avanza unas 20 veces por segundo: se ve continua y al Mi Box le sobra tiempo.
+  setInterval(function () { if (!pintor || !S || S.fase !== 'aparece') return; revela(); var v = pts(Borrones.valor(quedan(), S.tiempo)); if ($('vale') && $('vale').textContent !== v) $('vale').textContent = v; }, 50);
+  var audio; // sonidos hechos al momento, sin archivos
+  function suena(q) {
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume();
+      var n = { tic: [[880, 0, .06]], acierto: [[659, 0, .12], [784, .1, .12], [1047, .2, .3]], fin: [[220, 0, .45]], final: [[523, 0, .15], [659, .14, .15], [784, .28, .15], [1047, .42, .5]] }[q], t = audio.currentTime + .02;
+      n.forEach(function (k) { var o = audio.createOscillator(), g = audio.createGain(); o.type = 'triangle'; o.frequency.value = k[0]; g.gain.setValueAtTime(.0001, t + k[1]); g.gain.linearRampToValueAtTime(.22, t + k[1] + .01); g.gain.exponentialRampToValueAtTime(.0001, t + k[1] + k[2]); o.connect(g); g.connect(audio.destination); o.start(t + k[1]); o.stop(t + k[1] + k[2] + .02); });
+    } catch (_) {}
+  }
+  function trazos() { pedido = false; var q = cola, n = 0; cola = []; q.forEach(function (m) { if (m.t === 'b') lienzo.limpiar(); else lienzo.trazo(m); if (m.n) n = m.n; }); if (n) requestAnimationFrame(function () { enlace.enviar({ t: 'a', n: n }); }); }
+  var enlace = new Enlace('/ws/tele', function (m) {
+    if (m.t === 'hola') { cola = [{ t: 'b' }]; album = {}; }
+    else if (m.t === 'd') { album[m.n] = m.d; return; }
+    else if (m.t === 'r') { album = {}; return; }
+    else if (m.t === 'c') { if (S && S.fase === 'final' && dibujos().length) { S.turnoFinal = false; desfile = true; pintar(); } return; }
+    else if (m.t === 'n') { var a = hay; hay = m.ipad; caido = hay ? 0 : caido || Date.now(); if (!!a !== !!hay && (!S || S.fase === 'inicio')) pintar(); avisar(); return; }
+    else if (m.t === 'e') {
+      var antes = S && S.fase, hechas = antes === 'adivinar' ? S.palabras.length : 0; S = m.d; llego = Date.now() - m.hace; S.turnoFinal = antes === 'acertado' || antes === 'quien' || antes === 'repaso' || antes === 'titulo' || m.hace > 0 && m.hace < 6000;
+      if (m.hace < 1500 && S.juego === 'espaldas') { if (S.fase === 'adivinar' && S.palabras.length > hechas) suena(S.palabras[S.palabras.length - 1].ok ? 'acierto' : 'tic'); if (S.fase === 'repaso' && antes === 'adivinar') suena('fin'); }
+      else if (m.hace < 1500 && S.juego === 'borrones') { if (S.fase === 'quien' && antes === 'aparece') suena(S.quedan ? 'tic' : 'fin'); if (antes === 'quien' && S.ultimo && (S.fase === 'pasar' || S.fase === 'final') && S.ultimo.acierta !== null) suena('acierto'); }
+      else if (m.hace < 1500) { if (S.fase === 'acertado' && antes === 'dibujar') suena(S.quedan ? 'tic' : 'fin'); if ((antes === 'acertado' || antes === 'titulo') && S.ultimo && (S.fase === 'pasar' || S.fase === 'final') && (S.ultimo.acierta !== null || S.ultimo.nivel === 'artista')) suena('acierto'); }
+      if (S.fase !== 'adivinar' || antes !== 'adivinar') tic = 0; if (S.fase !== 'final' || antes !== 'final') desfile = visto = false; else if (desfile) return; pintar(); return;
+    } else if (m.t === 'b' || m.t === 'p') cola.push(m); else return;
+    if (!pedido) { pedido = true; requestAnimationFrame(trazos); }
+  }, function () {});
+  pintar(); info();
+})();
+</script></body></html>

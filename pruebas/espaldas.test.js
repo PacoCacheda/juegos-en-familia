@@ -1,0 +1,10 @@
+const test=require('node:test'),a=require('node:assert'),J=require('../app/assets/juego.js'),E=require('../app/assets/espaldas.js');
+const ini=()=>[{t:'preparar',juego:'espaldas'},{t:'empezar',jugadores:['Ana','Leo','Peque'],tipos:['mayor','artista','peque'],tiempo:60,rondas:1,listas:['mezcla']}].reduce(E.paso,J.nueva());
+const p=x=>({palabra:x,familia:'Animales'});
+const turno=(S,n)=>[{t:'nivel',nivel:n},{t:'ya',...p('gato')},{t:'acierto',quedan:50000,...p('perro')},{t:'pasa',quedan:40000,...p('pez')},{t:'acierto',quedan:30000,...p('vaca')},{t:'fin'}].reduce(E.paso,S);
+test('quien solo mira no tiene turno',()=>a.deepEqual(ini().jugadores,['Ana','Peque']));
+test('puntúa solo quien adivina, según el nivel',()=>{let S=turno(ini(),'dificil');a.equal(S.fase,'repaso');a.deepEqual(S.palabras.map(x=>x.ok),[true,false,true,false]);S=E.paso(S,{t:'guardar'});a.deepEqual(S.puntos,[6,0]);a.equal(S.fase,'pasar')});
+test('en el repaso se corrige una palabra y después también',()=>{let S=E.paso(turno(ini(),'media'),{t:'cambiar',i:1});S=E.paso(S,{t:'guardar'});a.deepEqual(S.puntos,[6,0]);S=E.paso(S,{t:'corregir'});a.equal(S.fase,'repaso');S=[{t:'cambiar',i:0},{t:'guardar'}].reduce(E.paso,S);a.deepEqual(S.puntos,[4,0])});
+test('el peque lleva palabras con dibujo y más tiempo',()=>{let S=E.paso(turno(ini(),'facil'),{t:'guardar'});a.equal(E.paso(S,{t:'nivel',nivel:'facil'}),S);S=[{t:'nivel',nivel:'peque'},{t:'ya',...p('sol')}].reduce(E.paso,S);a.equal(S.quedan,90000)});
+test('la palabra solo sale en la tele mientras se adivina',()=>{let S=E.paso(ini(),{t:'nivel',nivel:'facil'});a.equal(E.publico(S).palabra,undefined);a.equal(E.publico(E.paso(S,{t:'ya',...p('gato')})).palabra,'gato')});
+test('acaba tras la última ronda y vuelve al menú',()=>{let S=E.paso(turno(ini(),'facil'),{t:'guardar'});S=E.paso(turno(S,'peque'),{t:'guardar'});a.equal(S.fase,'final');a.equal(J.ganadores(S).length,2);a.equal(E.paso(S,{t:'menu'}).fase,'inicio')});

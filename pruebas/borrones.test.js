@@ -1,0 +1,12 @@
+const test=require('node:test'),a=require('node:assert'),J=require('../app/assets/juego.js'),B=require('../app/assets/borrones.js');
+const P=n=>({id:'x'+n,nombre:'Secreto'+n,familia:'Cuentos',forma:'piezas',semilla:n});
+const ini=(r=1)=>[{t:'preparar',juego:'borrones'},{t:'empezar',jugadores:['Ana','Leo','Peque','Juan'],tipos:['mayor','artista','peque','mayor'],tiempo:30,rondas:r,listas:['Cuentos'],personaje:P(1)}].reduce(B.paso,J.nueva());
+const turno=(S,q,ms)=>[{t:'aparecer'},{t:'acertado',quedan:ms},{t:'resolver',quien:q,personaje:P(S.turno+2)}].reduce(B.paso,S);
+test('3, 2 o 1 puntos según el momento',()=>{a.deepEqual([30000,20001,20000,10001,10000,0].map(x=>B.valor(x,30)),[3,3,2,2,1,1])});
+test('puntúa solo quien acierta, nunca quien presenta',()=>{const S=turno(ini(),2,15000);a.deepEqual(S.puntos,[0,0,2]);a.equal(S.fase,'pasar')});
+test('el peque suma uno más',()=>a.deepEqual(turno(ini(),1,25000).puntos,[0,4,0]));
+test('quien presenta no puede acertar y nadie son cero puntos',()=>{let S=[{t:'aparecer'},{t:'acertado',quedan:0}].reduce(B.paso,ini());a.equal(B.paso(S,{t:'resolver',quien:0,personaje:P(2)}),S);a.equal(B.paso(S,{t:'seguir'}),S);S=B.paso(S,{t:'resolver',quien:null,personaje:P(2)});a.deepEqual(S.puntos,[0,0,0])});
+test('la tele no recibe el nombre hasta que se resuelve',()=>{let S=ini();for(const x of [{t:'otro',personaje:P(5)},{t:'aparecer'},{t:'acertado',quedan:9000}]){S=B.paso(S,x);a.ok(!JSON.stringify(B.publico(S)).includes('Secreto'));a.equal(B.publico(S).img.id,'x5')}S=B.paso(S,{t:'resolver',quien:1,personaje:P(6)});a.ok(JSON.stringify(B.publico(S)).includes('Secreto5'));a.ok(!JSON.stringify(B.publico(S)).includes('Secreto6'))});
+test('falsa alarma sigue con el mismo tiempo y corregir recupera el personaje',()=>{let S=[{t:'aparecer'},{t:'acertado',quedan:17000},{t:'seguir'}].reduce(B.paso,ini());a.equal(S.fase,'aparece');a.equal(S.quedan,17000);S=turno(ini(),1,15000);S=B.paso(S,{t:'corregir'});a.equal(S.personaje.nombre,'Secreto1');a.deepEqual(S.puntos,[0,0,0])});
+test('una ronda es que todos presenten una vez',()=>{let S=ini();for(const q of [1,2,0])S=turno(S,q,5000);a.equal(S.fase,'final');a.equal(B.paso(S,{t:'menu'}).fase,'inicio')});
+test('cada tres imágenes salen las tres formas y nunca dos iguales seguidas',()=>{const p=[];let u=null;const l=[];for(let i=0;i<3000;i++){u=B.reparte(p,u);l.push(u)}for(let i=0;i<3000;i+=3)a.equal(new Set(l.slice(i,i+3)).size,3);for(let i=1;i<3000;i++)a.notEqual(l[i],l[i-1]);a.ok(new Set(Array.from({length:1000},(_,i)=>l.slice(i*3,i*3+3).join())).size>=4)});
