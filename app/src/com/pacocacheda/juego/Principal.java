@@ -3,6 +3,7 @@ package com.pacocacheda.juego;
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
@@ -13,7 +14,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public class Principal extends Activity {
-    private Servidor servidor; private WebView web;
+    private Servidor servidor; private WebView web; private final Handler reloj = new Handler();
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -39,15 +40,20 @@ public class Principal extends Activity {
         }, new Servidor.Salida() {
             public void cerrar() { runOnUiThread(new Runnable() { public void run() { finishAndRemoveTask(); } }); }
         }, getExternalFilesDir("borrones"));
+        abrir(0);
+    }
+    /** El juego que estaba abierto suelta el puerto unos segundos despues de salir. Se espera sin bloquear la pantalla, porque si no Android no lo cierra. */
+    private void abrir(final int vez) {
         try {
-            int p = servidor.arrancar(8080);
+            int p = servidor.arrancar(8080, vez >= 40);
             Log.i("Juego", "servidor en " + Servidor.ip() + ":" + p + " | " + web.getSettings().getUserAgentString());
             web.loadUrl("http://127.0.0.1:" + p + "/tele");
         } catch (IOException e) {
+            if (vez < 40) { reloj.postDelayed(new Runnable() { public void run() { abrir(vez + 1); } }, 300); return; }
             Log.e("Juego", "no arranca", e);
             web.loadData("<body style='background:#0E3B34;color:#fff;font:32px sans-serif;padding:60px'>No se ha podido abrir el puerto del juego.", "text/html", "utf-8");
         }
     }
-    @Override protected void onStop() { servidor.parar(); web.loadUrl("about:blank"); super.onStop(); }
+    @Override protected void onStop() { reloj.removeCallbacksAndMessages(null); servidor.parar(); web.loadUrl("about:blank"); super.onStop(); }
     @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
 }

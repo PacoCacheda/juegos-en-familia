@@ -12,7 +12,7 @@ import android.webkit.*;
 import java.io.*;
 
 public class Principal extends Activity {
-    private Servidor servidor; private WebView web; private boolean visible;
+    private Servidor servidor; private WebView web; private boolean visible; private final android.os.Handler reloj = new android.os.Handler();
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -28,13 +28,17 @@ public class Principal extends Activity {
     @Override protected void onStop() { visible = false; parar(); web.loadUrl("about:blank"); super.onStop(); }
     @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
 
-    private void parar() { if (servidor != null) servidor.parar(); servidor = null; }
+    private void parar() { reloj.removeCallbacksAndMessages(null); if (servidor != null) servidor.parar(); servidor = null; }
     private void arrancar() {
         // Pictures/Fotomaton no se borra al desinstalar la app. Sin permiso, se usa la carpeta de la app.
         File c = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Fotomaton");
         if (!permiso() || !(c.isDirectory() || c.mkdirs()) || !c.canWrite()) c = getExternalFilesDir("fotos");
         servidor = new Servidor(c, getFilesDir(), new Servidor.Recursos() { public InputStream abrir(String n) throws IOException { return getAssets().open(n); } }, new Servidor.Registro() { public void linea(String l) { Log.i("Fotomaton", l); } });
-        try { servidor.arrancar(8081); Log.i("Fotomaton", "servidor en " + Servidor.ip() + ":8081, fotos en " + c); web.loadUrl("http://127.0.0.1:8081/tele"); }
-        catch (IOException e) { Log.e("Fotomaton", "no arranca", e); web.loadData("<body style='background:#0E3B34;color:#fff;font:32px sans-serif;padding:60px'>No se ha podido abrir el puerto del Fotomatón.", "text/html; charset=utf-8", null); }
+        abrir(0);
+    }
+    /** Si otra app acaba de soltar el puerto, se espera sin bloquear la pantalla. */
+    private void abrir(final int vez) {
+        try { servidor.arrancar(8081); Log.i("Fotomaton", "servidor en " + Servidor.ip() + ":8081"); web.loadUrl("http://127.0.0.1:8081/tele"); }
+        catch (IOException e) { if (vez < 40) { reloj.postDelayed(new Runnable() { public void run() { abrir(vez + 1); } }, 300); return; } Log.e("Fotomaton", "no arranca", e); web.loadData("<body style='background:#0E3B34;color:#fff;font:32px sans-serif;padding:60px'>No se ha podido abrir el puerto del Fotomatón.", "text/html; charset=utf-8", null); }
     }
 }

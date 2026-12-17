@@ -33,12 +33,12 @@ public class Servidor {
     /** juego: cual de los juegos es esta app (garabatos, borrones...). Las pantallas lo leen en /este.js. */
     public Servidor(String cual, Recursos r, Registro g, Almacen a, Salida q, File carpetaDeImagenes) { juego = cual; salida = q; imagenes = carpetaDeImagenes; recursos = r; registro = g; almacen = a; ajustes = a.leer(); }
 
-    public int arrancar(int desde) throws IOException {
+    public int arrancar(int desde) throws IOException { return arrancar(desde, true); }
+    /** Sin «otro» solo vale ese puerto: si cambia, el iPad ya abierto no encontraria la tele. El siguiente (8081) es del Fotomaton y no se toca. */
+    public int arrancar(int desde, boolean otro) throws IOException {
         IOException ultimo = null;
-        // Insiste un segundo en el puerto de siempre: si cambia, el iPad ya abierto no encontraria la tele.
-        for (int i = 0; i < 15; i++) {
-            int p = i < 6 ? desde : desde + i - 5;
-            if (i > 0 && i < 6) try { Thread.sleep(200); } catch (InterruptedException ignored) { }
+        for (int i = 0; i < (otro ? 10 : 1); i++) {
+            int p = i == 0 ? desde : desde + 1 + i;
             ServerSocket s = new ServerSocket();
             try { s.setReuseAddress(true); s.bind(new InetSocketAddress(p)); ss = s; break; }
             catch (IOException e) { ultimo = e; s.close(); }

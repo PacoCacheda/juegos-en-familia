@@ -29,7 +29,7 @@ public class Servidor {
 
     public int arrancar(int puerto) throws IOException {
         puerta = new ServerSocket(); puerta.setReuseAddress(true);
-        for (int k = 0; ; k++) try { puerta.bind(new InetSocketAddress(puerto)); break; } catch (BindException e) { if (k > 15) throw e; try { Thread.sleep(60); } catch (InterruptedException x) { throw e; } }
+        for (int k = 0; ; k++) try { puerta.bind(new InetSocketAddress(puerto)); break; } catch (BindException e) { if (k > 2) throw e; try { Thread.sleep(60); } catch (InterruptedException x) { throw e; } }
         hilos.execute(new Runnable() { public void run() {
             while (!puerta.isClosed()) try { final Socket s = puerta.accept(); hilos.execute(new Runnable() { public void run() { atender(s); } }); } catch (IOException e) { if (puerta.isClosed()) return; } catch (RejectedExecutionException e) { return; }
         } });
