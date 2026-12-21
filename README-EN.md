@@ -5,10 +5,6 @@
 
 *[Versión en español](README.md)*
 
-![Garabatos, Borrones and Fotomatón on the TV](docs/pantallas.png)
-
-*Names, drawing and "photo" are made up. The games are in Spanish.*
-
 At Christmas 2025 we played a drawing game at home that came with a subscription. A year later we no longer had it, so I made
 our own.
 

@@ -8,10 +8,6 @@
 
 *[English version](README-EN.md)*
 
-![Garabatos, Borrones y Fotomatón en la tele](docs/pantallas.png)
-
-*Los nombres, el dibujo y la «foto» son inventados.*
-
 En la Navidad de 2025 jugamos en casa a un juego de dibujar que venía con una suscripción. Al año siguiente ya no la
 teníamos, así que hice los nuestros.
 
