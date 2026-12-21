@@ -24,6 +24,26 @@ teníamos, así que hice los nuestros.
 | **Fotomatón** | Fotos con el móvil que salen en la tele con marco. Hay una ruleta de retos. Sin puntos. |
 | **Juegos en familia** | La pantalla de la tele que los reúne. Si se instala otro juego, aparece solo. |
 
+## Cómo se juega
+
+Cada animación muestra la tele y el mando uno junto al otro. Los nombres, los dibujos y la «foto» son inventados.
+
+**Juegos en familia**: el menú de la tele; se elige con el mando y se abre con OK. *(Recreado a partir del código: es una pantalla nativa de Android que no se puede grabar desde fuera.)*
+
+![El menú Juegos en familia](docs/menu.gif)
+
+**Garabatos**: uno dibuja en el iPad, la tele lo enseña a la vez y los demás adivinan.
+
+![Una partida de Garabatos](docs/garabatos.gif)
+
+**Borrones**: la imagen aparece poco a poco; cuanto antes se acierta, más puntos.
+
+![Una partida de Borrones](docs/borrones.gif)
+
+**Fotomatón**: foto con el móvil, sale con marco en la tele, y una ruleta de retos.
+
+![El Fotomatón](docs/fotomaton.gif)
+
 ## Cómo funciona
 
 ```mermaid

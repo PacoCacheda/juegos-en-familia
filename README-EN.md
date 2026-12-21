@@ -19,6 +19,26 @@ our own.
 | **Fotomatón** | A photo booth: take photos with your phone and they show up framed on the TV. Includes a wheel of challenges. |
 | **Juegos en familia** | The TV screen that brings them together. Newly installed games show up on their own. |
 
+## How it plays
+
+Each animation shows the TV and the controller side by side. Names, drawings and the "photo" are made up; the games are in Spanish.
+
+**Juegos en familia**: the TV menu; pick with the remote, open with OK. *(Recreated from the code: it is a native Android screen that cannot be recorded from outside.)*
+
+![The Juegos en familia menu](docs/menu.gif)
+
+**Garabatos**: one person draws on the iPad, the TV shows it live and the rest guess.
+
+![A round of Garabatos](docs/garabatos.gif)
+
+**Borrones**: the picture appears little by little; the sooner you guess, the more points.
+
+![A round of Borrones](docs/borrones.gif)
+
+**Fotomatón**: take a photo with your phone, it shows up framed on the TV, plus a wheel of challenges.
+
+![The Fotomatón](docs/fotomaton.gif)
+
 ## How it works
 
 The TV app contains a small web server written without libraries. Nothing is installed on the phone: you scan a code and a
