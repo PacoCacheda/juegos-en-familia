@@ -1,7 +1,7 @@
 # Family Games (Juegos en familia)
 
 > Home-made TV games that use a phone or tablet as the controller.
-> No accounts, no ads, and nothing leaves your home Wi-Fi.
+> No accounts and no ads. Photos, names and scores stay on the TV.
 
 *[Versión en español](README.md)*
 
@@ -50,6 +50,17 @@ Each animation shows the TV and the controller side by side. Names, drawings and
 The TV app contains a small web server written without libraries. Nothing is installed on the phone: you scan a code and a
 page opens. Photos, names and custom words stay on the TV.
 
+## What leaves the house
+
+Almost everything stays on the home network: photos, names, scores, drawings and custom questions are kept on the TV. Three
+things go out:
+
+- **¿Qué suena?** asks Apple for the songs in each game (30-second previews and covers). Apple sees which songs are requested and
+  from which connection.
+- **Voice.** What you say into the TV remote is transcribed by the TV's Google speech recognition, and what you say to the iPad,
+  by Apple's. Each follows its own terms.
+- **Reading aloud** in ¿Quién sabe más? uses the TV's own voice (Google), which can work offline.
+
 ## Design decisions
 
 - **Rules first, then screens, then code.** Each game was agreed in writing and as a storyboard before it was programmed.
@@ -78,6 +89,7 @@ page opens. Photos, names and custom words stay on the TV.
 See the [Spanish README](README.md) for how to run and build it.
 
 Designed by Francisco López Cacheda and built with AI assistance (Claude). MIT licence; third-party fonts and the QR library
-keep their own.
+keep their own. Borrones' sample pictures (also seen in its animation) are [Noto Emoji](https://github.com/googlefonts/noto-emoji)
+by Google, Apache 2.0.
 
 <a href="https://pacocacheda.com/kchda.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/kchda-oscuro.svg"><img src="docs/kchda-claro.svg" alt="KCHDA" height="26"></picture></a>

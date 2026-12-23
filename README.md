@@ -1,7 +1,7 @@
 # Juegos en familia
 
 > Juegos para la tele, hechos en casa, con el móvil o la tableta como mando.
-> Sin cuentas, sin anuncios y sin que nada salga de la wifi de casa.
+> Sin cuentas y sin anuncios. Las fotos, los nombres y los marcadores se quedan en la tele.
 
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-6E5BE8?style=flat-square)](LICENSE)
 ![Android TV 9 y 12](https://img.shields.io/badge/Android_TV-9_y_12-3ECF8E?style=flat-square)
@@ -62,6 +62,16 @@ flowchart LR
 
 La app de la tele lleva dentro un servidor web pequeño, escrito sin librerías. En el móvil no se instala nada: se escanea
 un código y se abre una página.
+
+## Qué sale de casa
+
+Casi todo se queda en la red de casa: fotos, nombres, puntos, dibujos y preguntas propias se guardan en la tele. Salen tres cosas:
+
+- **¿Qué suena?** pide a Apple las canciones de la partida (trozos de 30 segundos y carátulas). Apple ve qué canciones se piden y
+  desde qué conexión.
+- **La voz.** Lo que se dice al mando de la tele lo transcribe el reconocimiento de voz de Google que trae la tele, y lo que se
+  dice al iPad, el de Apple. Se rigen por las condiciones de cada uno.
+- **La lectura en voz alta** de ¿Quién sabe más? usa la voz de la tele (Google), que puede funcionar sin conexión.
 
 ## Decisiones de diseño
 
@@ -140,6 +150,8 @@ instaladas. Los juegos solo se ven entre sí si van firmados con la misma clave.
 ## Autoría
 
 Diseñado por Francisco López Cacheda y construido con asistencia de IA (Claude). Las tipografías son Caveat Brush y Figtree
-(SIL OFL, en `LICENCIAS/`) y el código QR lo genera qrcode-generator, de Kazuhiko Arase (MIT).
+(SIL OFL, en `LICENCIAS/`) y el código QR lo genera qrcode-generator, de Kazuhiko Arase (MIT). Las imágenes de muestra de
+Borrones (y las que se ven en su animación) son de [Noto Emoji](https://github.com/googlefonts/noto-emoji), de Google, con
+licencia Apache 2.0.
 
 <a href="https://pacocacheda.com/kchda.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/kchda-oscuro.svg"><img src="docs/kchda-claro.svg" alt="KCHDA" height="26"></picture></a>
