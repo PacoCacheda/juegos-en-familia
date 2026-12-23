@@ -52,5 +52,23 @@
       c.appendChild(e); }
     return c;
   }
-  window.Fiesta = { sonar: sonar, confeti: confeti };
+  // Podio común: 2º · 1º · 3º. lista = [{ nombre, puntos }] ya ordenada de más a menos. Los empatados comparten puesto.
+  // o: { escala (1 = alto completo), color (fondo de los cajones), oro, tinta }
+  function podio(lista, o) {
+    o = o || {}; var k = o.escala || 1, d = document.createElement('div'), orden = [1, 0, 2], alto = [290, 200, 150], ancho = [250, 210, 210];
+    d.style.cssText = 'display:flex;align-items:flex-end;justify-content:center;gap:' + Math.round(22 * k) + 'px';
+    orden.forEach(function (i) {
+      var j = lista[i], c = document.createElement('div'); c.style.cssText = 'text-align:center;width:' + Math.round(ancho[i] * k) + 'px';
+      if (j) {
+        var puesto = 1 + lista.filter(function (x) { return x.puntos > j.puntos; }).length, oro = puesto === 1;
+        c.innerHTML = '<p style="font-size:' + Math.round((oro ? 42 : 32) * k) + 'px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></p>' +
+          '<p style="font-size:' + Math.round(26 * k) + 'px;color:#FFC94A">' + j.puntos + (j.puntos === 1 ? ' punto' : ' puntos') + '</p>' +
+          '<div style="margin-top:' + Math.round(10 * k) + 'px;height:' + Math.round(alto[i] * k) + 'px;border-radius:' + Math.round(18 * k) + 'px ' + Math.round(18 * k) + 'px 0 0;display:grid;place-items:center;font:400 ' + Math.round(90 * k) + 'px Titulo,cursive;background:' + (oro ? (o.oro || '#E8B020') : (o.color || '#17503F')) + ';color:' + (oro ? (o.tinta || '#10302A') : '#fff') + '">' + puesto + '</div>';
+        c.firstChild.textContent = j.nombre;
+      }
+      d.appendChild(c);
+    });
+    return d;
+  }
+  window.Fiesta = { sonar: sonar, confeti: confeti, podio: podio };
 })();

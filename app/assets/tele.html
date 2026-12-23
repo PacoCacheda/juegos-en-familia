@@ -47,8 +47,9 @@ body{background:var(--pino);color:#fff}#marco{position:fixed;left:0;top:0;right:
       el('div', { class: 'caja', style: 'right:72px;width:400px;top:50%;transform:translateY(-50%)' }, el('h2', {}, 'Marcador'), el('p', { class: 'me', style: 'font-size:28px;margin:8px 18px 14px' }, 'Ronda ' + u.ronda + ' de ' + S.rondas), tabla(Juego.clasificacion(S), u.acierta === null ? [] : [u.acierta, u.dibuja], n <= 6 ? 36 : n <= 8 ? 30 : 25))); },
     album: function () { papel(); return el('div', { class: 'p', id: 'desfile' }); },
     final: function () { papel(); var g = Juego.ganadores(S), n = Juego.clasificacion(S).length, uno = g.length === 1, t = g.length ? g.map(function (x) { return x.nombre; }).join(g.length > 2 ? ', ' : ' y ') : 'Nadie';
-      return el('div', { class: 'p' }, el('div', { class: 'cen', style: 'position:absolute;left:72px;top:0;width:590px;height:720px' }, svg('0 0 300 190', 300, 190, '#FFC94A', '<path stroke-width="10" d="M40 160L22 58L92 108L148 28L206 106L278 54L262 160C190 150 112 150 40 160Z"/><path stroke="#FF7A45" stroke-width="10" d="M44 180C114 170 190 170 258 180"/><path stroke="#FF7A45" stroke-width="16" d="M148 8v2M18 36v2M284 32v2"/>'),
-        el('p', { style: 'font-size:44px;margin:14px 0' }, !g.length ? 'Partida sin puntos' : uno ? '¡Ha ganado!' : '¡Empate! Han ganado'), el('h1', { class: 'am' + (uno ? ' ancho3' : ''), style: 'font-size:' + (uno ? 220 : 96) + 'px;' + (uno ? 'white-space:nowrap' : '') }, t)),
+      var cl = Juego.clasificacion(S);
+      return el('div', { class: 'p' }, el('h1', { class: 'am', style: 'position:absolute;left:72px;top:56px;width:600px;text-align:center;font-size:' + (uno ? 70 : 54) + 'px' }, !g.length ? 'Partida sin puntos' : uno ? '¡Ha ganado ' + t + '!' : '¡Empate! ' + t),
+        g.length ? el('div', { style: 'position:absolute;left:60px;top:200px;width:620px' }, Fiesta.podio(cl, { escala: .9 })) : null,
         el('div', { class: 'caja', style: 'right:72px;width:480px;top:50%;transform:translateY(-50%)' }, el('h2', { style: 'margin-bottom:14px' }, 'Así ha quedado'), tabla(Juego.clasificacion(S), g.map(function (x) { return x.i; }), n <= 6 ? 38 : n <= 8 ? 32 : 27)), g.length ? Fiesta.confeti() : null); }
   };
   // Pantallas de Borrones

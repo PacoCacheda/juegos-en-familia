@@ -11,6 +11,8 @@ import javax.net.ServerSocketFactory;
 /** Servidor de «¿Qué suena?», sin librerías. La tele lleva el juego; los móviles y el iPad mandan lo que pasa (pulsar, lo que se ha oído).
  *  Lo único que sale a internet es la descarga de cada trocito de canción y su carátula, una sola vez: después se guardan en la tele. */
 public class Servidor {
+    /** Cambia cada vez que arranca la app: si los móviles traen una página de antes (p. ej. tras actualizarla), se recargan. */
+    static final String ARRANQUE = Long.toString(System.currentTimeMillis(), 36);
     public interface Recursos { InputStream abrir(String nombre) throws IOException; }
     public interface Registro { void linea(String l); }
     private static final Pattern ID = Pattern.compile("[0-9]{3,12}");
@@ -88,7 +90,7 @@ public class Servidor {
         if (ruta.equals("/certificado")) { byte[] b; try (InputStream r = recursos.abrir("ca.crt")) { b = todo(r); } catch (IOException e) { responder(out, "404 Not Found", "text/plain", "no".getBytes()); return; }
             cabeza(out, "200 OK", "application/x-x509-ca-cert", b.length, "Content-Disposition: attachment; filename=\"Que suena.crt\"\r\n"); out.write(b); out.flush(); return; }
         if (ruta.equals("/hola")) { responder(out, "200 OK", "text/plain", "hola".getBytes(), "Access-Control-Allow-Origin: *\r\n"); return; }
-        if (ruta.equals("/este.js")) { String ip = ip(); responder(out, "200 OK", "text/javascript; charset=utf-8", ("var URL_MOVIL='http://" + ip + ":" + http + "/',URL_IPAD='" + (https > 0 ? "https://" + ip + ":" + https + "/ipad" : "") + "',URL_IPAD_HTTP='http://" + ip + ":" + http + "/ipad';").getBytes(StandardCharsets.UTF_8)); return; }
+        if (ruta.equals("/este.js")) { String ip = ip(); responder(out, "200 OK", "text/javascript; charset=utf-8", ("var URL_MOVIL='http://" + ip + ":" + http + "/',URL_IPAD='" + (https > 0 ? "https://" + ip + ":" + https + "/ipad" : "") + "',URL_IPAD_HTTP='http://" + ip + ":" + http + "/ipad';ARRANQUE='" + ARRANQUE + "';").getBytes(StandardCharsets.UTF_8)); return; }
         String f = ruta.equals("/") ? "movil.html" : ruta.equals("/tele") ? "tele.html" : ruta.equals("/ipad") ? "ipad.html" : ruta.substring(1);
         if (!f.matches("[a-z0-9-]+\\.(html|js|css|png|svg|woff2|json)")) { responder(out, "404 Not Found", "text/plain", "no".getBytes()); return; }
         byte[] b; try (InputStream r = recursos.abrir(f)) { b = todo(r); } catch (IOException e) { responder(out, "404 Not Found", "text/plain", "no".getBytes()); return; }

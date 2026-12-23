@@ -10,7 +10,7 @@ U='http://localhost:8082'
 def estado(): return json.load(urllib.request.urlopen(U+'/estado'))['e']
 L={c['id']:c for c in json.load(open('musica/assets/canciones.json'))['canciones']}
 # La app de Android: Tele.oir() dice que hay reconocedor; Tele.arma(turno) prepara el OK del mando
-TELE="window.armado=0;window.Tele={oir:()=>true,arma:s=>{window.armado=s},cerrar:()=>{window.cerrada=1}};"
+TELE="window.armado=0;window.escuchando=0;window.cortes=0;window.Tele={oir:()=>true,arma:s=>{window.armado=s},cerrar:()=>{window.cerrada=1}};"
 def ok_mando(tv,dice,parcial=True):  # pulsar OK en el mando y hablar
     s=tv.evaluate('window.armado'); assert s, 'el OK no estaba preparado'
     tv.evaluate(f'mandoEscucha({s})'); tv.wait_for_timeout(400)
@@ -34,8 +34,8 @@ try:
     ok('Terminar la partida' in m1.inner_text('body') and 'Terminar' not in m2.inner_text('body'),'solo Marta puede terminar')
     c=L[tv.evaluate("JSON.parse(localStorage.getItem('qs-usadas'))").pop()]
     m2.locator('.gordo').dispatch_event('pointerdown'); tv.wait_for_timeout(600); foto(2)
-    ok('Coge el mando y pulsa OK' in tv.inner_text('#m') and tv.evaluate('window.armado')==estado()['turno']['seq'],'tele: coge el mando y pulsa OK (OK preparado)')
-    ok('pulsa OK' in m2.inner_text('body') and 'Silencio' in m1.inner_text('body'),'móviles: a Luis le dice lo del mando; a Marta, silencio')
+    ok('Silencio' in tv.inner_text('#m') and 'coge el mando, pulsa OK' in tv.inner_text('#m') and tv.evaluate('window.armado')==estado()['turno']['seq'],'tele: coge el mando y pulsa OK (OK preparado)')
+    ok('pulsa OK' in m2.inner_text('body') and m2.locator('input').count()==0 and 'Silencio' in m1.inner_text('body'),'móviles: a Luis le dice lo del mando (sin casillas); a Marta, silencio')
     s=tv.evaluate('window.armado'); tv.evaluate(f'mandoEscucha({s})'); tv.wait_for_timeout(300); tv.evaluate(f'mandoParcial({s},{json.dumps(c["titulo"][:5])})'); tv.wait_for_timeout(300); foto(3)
     ok('Habla ahora' in tv.inner_text('#m') and c['titulo'][:5] in tv.inner_text('#m') and tv.evaluate('window.armado')==0,'al pulsar OK: ¡habla ahora!, se ve lo que va oyendo y el OK se suelta')
     tv.evaluate(f'mandoOido({s},{json.dumps(json.dumps([c["titulo"]+" de "+c["artista"]]))},"")')
@@ -44,15 +44,13 @@ try:
     # 2: no pulsa OK a tiempo → segundo intento → tampoco → fallo
     tv.wait_for_function("document.body.innerText.includes('Canción 2 de 5')",timeout=40000); tv.wait_for_timeout(1800)
     m1.locator('.gordo').dispatch_event('pointerdown'); tv.wait_for_timeout(500); s1=estado()['turno']['seq']
-    ok_mando(tv,''); tv.wait_for_timeout(500); e=estado()
+    s0=tv.evaluate('window.armado'); tv.evaluate(f'mandoEscucha({s0})'); tv.wait_for_timeout(300); tv.evaluate(f'mandoOido({s0},"[]","error 5")'); tv.wait_for_timeout(500); e=estado()
+    ok(not e['turno'].get('manual') and m1.locator('text=Listo').count()==0,'un error del reconocedor no pide apuntar nada en el móvil')
     ok(e['fase']=='respondiendo' and e['turno']['intento']==2 and tv.evaluate('window.armado')==e['turno']['seq']!=s1 and 'No te he entendido' in tv.inner_text('#m'),'no se le entiende: segundo intento con el OK otra vez preparado'); foto(4)
     ok_mando(tv,'ni idea'); tv.wait_for_timeout(500); ok(estado()['fase']=='fallo' and 'ni idea' in tv.inner_text('#m'),'falla con lo que ha dicho')
-    # 3: escribe en el móvil en vez de usar el mando
     tv.wait_for_timeout(3300); c2=L[tv.evaluate("JSON.parse(localStorage.getItem('qs-usadas'))").pop()]
-    m2.locator('.gordo').dispatch_event('pointerdown'); m2.wait_for_timeout(500); m2.get_by_label('Título', exact=True).click(); tv.wait_for_timeout(500)
-    ok('Escribiendo' in tv.inner_text('#m') and tv.evaluate('window.armado')==0,'al escribir, el mando deja de esperar')
-    m2.get_by_label('Título', exact=True).fill(c2['titulo']); m2.get_by_role('button',name='Enviar').click(); tv.wait_for_timeout(700)
-    ok(estado()['fase']=='resultado' and estado()['res']['titulo'],'escrito en el móvil: vale igual')
+    m2.locator('.gordo').dispatch_event('pointerdown'); tv.wait_for_timeout(500); ok(m2.locator('input').count()==0,'con el mando, el móvil no pide escribir'); ok_mando(tv,c2['titulo'])
+    tv.wait_for_function("document.body.innerText.includes('¡Bien, Luis!')",timeout=10000); m1.get_by_role('button',name='Siguiente canción ›').click()
     tv.wait_for_function("document.body.innerText.includes('Canción 3 de 5')",timeout=40000); tv.wait_for_timeout(1200)
     m1.get_by_role('button',name='Terminar la partida').click(); m1.wait_for_timeout(200); ok(estado()['fase']!='final','un toque no termina')
     m1.get_by_role('button',name='¿Seguro? Toca otra vez para terminar').click(); tv.wait_for_timeout(800); e=estado(); foto(5)

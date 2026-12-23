@@ -12,7 +12,7 @@ input{border:3px solid var(--tinta);user-select:text;-webkit-user-select:text}.p
 .cats{display:flex;flex-wrap:wrap;gap:8px}.cats button{width:auto;min-height:50px;font-size:18px;padding:6px 14px;border:3px solid var(--tinta);background:#fff}.cats button[aria-pressed=true]{background:var(--tinta);color:#fff}.cats button:disabled{opacity:.35}
 .num{display:flex;align-items:center;gap:12px;font-size:21px}.num button{width:60px;padding:0;font-size:30px}.num b{min-width:44px;text-align:center;font-size:30px}.sec{background:transparent;border:3px solid var(--tinta)}label{font-size:17px;font-weight:700;margin-bottom:-10px}.fila{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:8px 10px;font-size:17px}.fila button{width:50px;min-height:46px;padding:0;font-size:20px}
 .forma{font-size:120px;line-height:1}.lista div{display:flex;justify-content:space-between;font-size:22px;padding:8px 12px;border-radius:12px}.lista .yo{background:var(--amarillo)}
-</style></head><body><main id="v"></main><script>
+</style></head><body><main id="v"></main><script src="/este.js"></script><script>
 (function () {
   'use strict';
   var V = document.getElementById('v'), E = null, v = 0, id = localStorage.getItem('qsm-id'), nombre = localStorage.getItem('qsm-nombre') || localStorage.getItem('qs-nombre') || '', dibujado = '', mia = {}, elegidas = null, total = 15, seguro = false, cierra = false, editor = false, FAM = [], edit = -1;
@@ -99,7 +99,7 @@ input{border:3px solid var(--tinta);user-select:text;-webkit-user-select:text}.p
         jefe ? el('button', { 'class': 'pri', onclick: function () { elegidas = null; manda({ tipo: 'otra' }); } }, 'Otra partida') : el('p', { 'class': 'pe' }, 'Otra partida, desde el móvil de ' + ((E.jugadores.filter(function (x) { return x.id === E.anfitrion; })[0] || {}).nombre || 'quien empezó') + '.'), jefe ? cerrar() : null]); }
     pon('?' + f, [arriba()]);
   }
-  function sigue() { fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; pinta(); sigue(); }, function () { E = null; pinta(); setTimeout(sigue, 1500); }); }
+  function sigue() { fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; if (E && E.arr && window.ARRANQUE && E.arr !== window.ARRANQUE) return location.reload(); pinta(); sigue(); }, function () { E = null; pinta(); setTimeout(sigue, 1500); }); }
   // Que la pantalla no se apague mientras se juega: el «bloqueo de pantalla» del navegador solo existe en páginas seguras,
   // así que además se reproduce en bucle un vídeo negro de 2 segundos, mudo e invisible (lo mismo que hace NoSleep.js).
   var video = document.createElement('video'); video.setAttribute('playsinline', ''); video.setAttribute('muted', ''); video.muted = true; video.loop = true;

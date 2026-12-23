@@ -100,7 +100,7 @@ ol{text-align:left;font-size:22px;line-height:1.5;padding-left:30px;margin:0}ol 
     }, 300);
   }
   function sigue() {
-    fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; if (E && E.fase === 'respondiendo') turno(); if (!oyendo) pantalla(); sigue(); }, function () { setTimeout(sigue, 1500); });
+    fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; if (E && E.arr && window.ARRANQUE && E.arr !== window.ARRANQUE) return location.reload(); if (E && E.fase === 'respondiendo') turno(); if (!oyendo) pantalla(); sigue(); }, function () { setTimeout(sigue, 1500); });
   }
   pantalla(); sigue();
 })();

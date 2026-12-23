@@ -11,7 +11,7 @@ button{cursor:pointer}input{border:3px solid var(--tinta);user-select:text;-webk
 .gordo:active{transform:translateY(8px);box-shadow:0 4px 0 #C4532A}.gordo.gris{background:#C9D6D1;color:#5E726C;box-shadow:0 12px 0 #A9B8B2;font-size:34px;padding:30px}.gordo.ama{background:var(--amarillo);color:var(--tinta);box-shadow:0 12px 0 #C99A20}
 .arriba{display:flex;justify-content:space-between;font-size:18px}.abajo{margin-top:auto;display:flex;flex-direction:column;gap:12px}
 .fila{display:flex;gap:10px}.lista div{display:flex;justify-content:space-between;font-size:22px;padding:8px 12px;border-radius:12px}.lista .yo{background:var(--amarillo)}
-</style></head><body><main id="v"></main><script src="/sello.js"></script><script>
+</style></head><body><main id="v"></main><script src="/este.js"></script><script src="/sello.js"></script><script>
 (function () {
   'use strict';
   var V = document.getElementById('v'), E = null, v = 0, id = localStorage.getItem('qs-id'), nombre = localStorage.getItem('qs-nombre') || '', elegidas = null, total = 10, dibujado = '', pulsado = -1;
@@ -58,6 +58,8 @@ button{cursor:pointer}input{border:3px solid var(--tinta);user-select:text;-webk
     }
     if (f === 'respondiendo') {
       if (E.turno.id !== id) return pon('otro' + E.turno.seq + !!E.turno.oye, [arriba(), el('button', { 'class': 'gordo gris', disabled: '' }, (E.ipad || E.voz) && !E.turno.oye && !E.turno.manual ? '🤫 ¡Silencio!' : E.turno.nombre + ' responde…'), (E.ipad || E.voz) && !E.turno.manual ? el('p', { 'class': 'gr', style: 'text-align:center' }, E.voz ? E.turno.nombre + ' contesta con el mando de la tele.' : 'Que el iPad oiga bien a ' + E.turno.nombre + '.') : null]);
+      if (E.voz && !E.ipad && !E.turno.manual) return pon('mando' + E.turno.seq + !!E.turno.oye, [arriba(), el('div', { style: 'text-align:center;margin-top:60px' }, el('h1', null, E.turno.oye ? '🎤 ¡Habla!' : '¡Te toca!'),
+        el('p', { 'class': 'gr', style: 'font-size:22px' }, E.turno.oye ? 'Di el título o el cantante cerca del mando.' : '📺 Coge el mando de la tele, pulsa OK y di la canción.'))]); // con el mando, el móvil no hace nada más
       if ((E.ipad || E.voz) && !E.turno.manual) { // habla al iPad (o al mando de la tele)... o escríbelo aquí, por si el micro falla
         var est = E.turno.oye ? '🎤 ¡Habla ahora! O escríbelo aquí (lo que sepas):' : E.voz ? '📺 Coge el mando de la tele, pulsa OK y dilo. O escríbelo aquí:' : '🤫 Espera… o escríbelo aquí (lo que sepas):';
         if (dibujado === 'habla' + E.turno.seq) { var g = V.querySelector('.estado'); if (g) g.textContent = est; return; }
@@ -87,7 +89,7 @@ button{cursor:pointer}input{border:3px solid var(--tinta);user-select:text;-webk
     pon('?' + f, [arriba()]);
   }
   function sigue() {
-    fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; pinta(); sigue(); }, function () { E = null; pinta(); setTimeout(sigue, 1500); });
+    fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; if (E && E.arr && window.ARRANQUE && E.arr !== window.ARRANQUE) return location.reload(); pinta(); sigue(); }, function () { E = null; pinta(); setTimeout(sigue, 1500); });
   }
   setInterval(function () { if (nombre) manda({ tipo: 'hola', nombre: nombre }); }, 8000);
   // Que la pantalla no se apague mientras se juega: el «bloqueo de pantalla» del navegador solo existe en páginas seguras,

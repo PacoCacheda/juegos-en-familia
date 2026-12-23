@@ -93,7 +93,7 @@ ol{text-align:left;font-size:22px;line-height:1.5;padding-left:30px;margin:0}ol 
   function empezar() { di('Hola. Yo leeré las preguntas.'); listo = true; try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(function () {}); } catch (_) {} pantalla(); }
   document.addEventListener('visibilitychange', function () { if (!document.hidden && listo) try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(function () {}); } catch (_) {} });
   setInterval(function () { if (listo && !document.hidden) manda({ tipo: 'ipad' }); }, 2500);
-  function sigue() { fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; lee(); if (!editor) pantalla(); sigue(); }, function () { setTimeout(sigue, 1500); }); }
+  function sigue() { fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; if (E && E.arr && window.ARRANQUE && E.arr !== window.ARRANQUE) return location.reload(); lee(); if (!editor) pantalla(); sigue(); }, function () { setTimeout(sigue, 1500); }); }
   pantalla(); sigue();
 })();
 </script></body></html>

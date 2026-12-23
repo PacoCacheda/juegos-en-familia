@@ -33,7 +33,7 @@ public class Principal extends Activity {
         web.addJavascriptInterface(new Object() {
             @JavascriptInterface public void cerrar() { runOnUiThread(new Runnable() { public void run() { finish(); } }); }
             @JavascriptInterface public boolean oir() { return SpeechRecognizer.isRecognitionAvailable(Principal.this); }
-            @JavascriptInterface public void arma(int turno) { armado = turno; if (turno == 0) runOnUiThread(new Runnable() { public void run() { if (rec != null) rec.cancel(); } }); }
+            @JavascriptInterface public void arma(int turno) { armado = turno; } // solo prepara o suelta el OK: no corta una escucha que ya está en marcha
         }, "Tele");
         if (android.os.Build.VERSION.SDK_INT >= 23 && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != 0) requestPermissions(new String[] { android.Manifest.permission.RECORD_AUDIO }, 1);
         web.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
