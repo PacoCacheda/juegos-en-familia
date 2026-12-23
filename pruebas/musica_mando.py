@@ -39,7 +39,7 @@ try:
     s=tv.evaluate('window.armado'); tv.evaluate(f'mandoEscucha({s})'); tv.wait_for_timeout(300); tv.evaluate(f'mandoParcial({s},{json.dumps(c["titulo"][:5])})'); tv.wait_for_timeout(300); foto(3)
     ok('Habla ahora' in tv.inner_text('#m') and c['titulo'][:5] in tv.inner_text('#m') and tv.evaluate('window.armado')==0,'al pulsar OK: ¡habla ahora!, se ve lo que va oyendo y el OK se suelta')
     tv.evaluate(f'mandoOido({s},{json.dumps(json.dumps([c["titulo"]+" de "+c["artista"]]))},"")')
-    tv.wait_for_function("document.body.innerText.includes('¡Bien, Luis!')",timeout=10000); r=estado()['res']; ok(r['titulo'] and r['artista'] and r['puntos']>=2,'acierta los dos con el mando: '+str(r['puntos'])+' puntos')
+    tv.wait_for_function("document.body.innerText.includes('¡Bien, Luis!')",timeout=10000); tv.wait_for_timeout(600); tv.screenshot(path=f'{T}6t.png'); m2.screenshot(path=f'{T}6b.png'); ok(tv.evaluate("document.querySelector('img[src=\"/apple-music.svg\"]')?.naturalWidth||0")>0 and m2.locator('a[href*=\"music.apple.com\"]').count()==1,'distintivo de Apple Music en la tele y enlace en el móvil'); r=estado()['res']; ok(r['titulo'] and r['artista'] and r['puntos']>=2,'acierta los dos con el mando: '+str(r['puntos'])+' puntos')
     tv.wait_for_timeout(800); ok('Siguiente canción' in m1.inner_text('body'),'Marta puede pasar a la siguiente'); m1.get_by_role('button',name='Siguiente canción ›').click()
     # 2: no pulsa OK a tiempo → segundo intento → tampoco → fallo
     tv.wait_for_function("document.body.innerText.includes('Canción 2 de 5')",timeout=40000); tv.wait_for_timeout(1800)

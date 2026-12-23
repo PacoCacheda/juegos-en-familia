@@ -207,7 +207,10 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
     var l = J.jugadores.slice().sort(function (a, b) { return b.puntos - a.puntos; });
     return el('div', { 'class': 'marc' }, l.slice(0, 8).map(function (j, i) { return el('div', { 'class': (J.fase === 'final' && i === 0 ? 'yo' : '') + (J.bloqueados.indexOf(j.id) >= 0 || (J.desempate && J.desempate.indexOf(j.id) < 0) ? ' no' : '') }, j.nombre, el('b', null, j.puntos)); }));
   }
-  function pon(clave, hijos) { if (clave === dibujado) return false; dibujado = clave; M.innerHTML = ''; M.appendChild(el('div', { 'class': 'p' }, hijos)); M.appendChild(marca()); return true; }
+  function pon(clave, hijos) { if (clave === dibujado) return false; dibujado = clave; M.innerHTML = ''; M.appendChild(el('div', { 'class': 'p' }, hijos)); M.appendChild(marca()); if (conApple()) M.appendChild(apple()); return true; }
+  // Distintivo oficial de Apple Music junto a los trozos y carátulas que vienen de Apple (sus condiciones lo piden): discreto, en la esquina
+  function conApple() { return ['sonando', 'respondiendo', 'fallo', 'resultado', 'empate', 'final', 'desfile'].indexOf(J.fase) >= 0; }
+  function apple() { var i = el('img', { src: '/apple-music.svg', alt: 'Escuchar en Apple Music', style: 'position:absolute;right:56px;bottom:' + (J.fase === 'final' || J.fase === 'desfile' ? 8 : 30) + 'px;height:36px' }); i.onerror = function () { i.remove(); }; return i; }
   function pinta() {
     var f = J.fase, c = J.lista[J.n];
     if (f === 'sala') {
@@ -250,7 +253,7 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
       el('h1', { 'class': 'na', style: 'font-size:150px' }, '¡No era esa!'), J.res.dicho ? el('p', { 'class': 'su', style: 'font-size:30px;margin-top:10px' }, 'Ha dicho: «' + J.res.dicho + '»') : el('p', { 'class': 'su', style: 'font-size:30px;margin-top:10px' }, 'No te he entendido.'),
       el('p', { style: 'font-size:34px;margin-top:22px' }, J.res.nombre + ' ya no puede pulsar en esta canción.'), el('p', { 'class': 'su', style: 'font-size:28px;margin-top:10px' }, 'La canción sigue…'))]);
     if (f === 'resultado') { var r = J.res, img = el('img', { 'class': 'cara' + (r.tipo === 'acierto' ? ' late' : ''), src: '/caratula/' + r.cancion.id + '.jpg', alt: '' }); img.onerror = function () { img.removeAttribute('src'); };
-      return pon('res' + J.n, [r.tipo === 'acierto' ? confeti() : null, r.tipo === 'acierto' ? el('div', { 'class': 'eq on', style: 'position:absolute;left:0;right:0;bottom:0;height:150px;justify-content:center;opacity:.35;gap:18px' }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21].map(function () { return el('i'); })) : null,el('div', { style: 'position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;align-items:center;gap:60px' }, img, el('div', null,
+      return pon('res' + J.n, [r.tipo === 'acierto' ? confeti() : null, r.tipo === 'acierto' ? el('div', { 'class': 'eq on', style: 'position:absolute;left:0;right:230px;bottom:0;height:150px;justify-content:center;opacity:.35;gap:18px' }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21].map(function () { return el('i'); })) : null,el('div', { style: 'position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;align-items:center;gap:60px' }, img, el('div', null,
         el('h1', { 'class': r.tipo === 'acierto' ? 'am' : '', style: 'font-size:96px' }, r.tipo === 'acierto' ? '¡Bien, ' + r.nombre + '!' : '¡Era esta!'),
         el('p', { style: 'font-size:46px;margin-top:16px' }, '«' + r.cancion.titulo + '»'), el('p', { 'class': 'su', style: 'font-size:34px;margin-top:6px' }, r.cancion.artista),
         r.tipo === 'acierto' ? el('p', { style: 'font-size:32px;margin-top:26px' }, el('b', { 'class': 'am' }, '+' + r.puntos), (r.titulo && r.artista ? ' · título y cantante' : r.titulo ? ' · por el título' : ' · por el cantante') + ' en ' + r.segundos + (r.segundos === 1 ? ' segundo' : ' segundos')) : el('p', { 'class': 'su', style: 'font-size:28px;margin-top:26px' }, 'Nadie la ha acertado.')))]); }

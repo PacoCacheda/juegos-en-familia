@@ -90,9 +90,9 @@ public class Servidor {
         if (ruta.equals("/hola")) { responder(out, "200 OK", "text/plain", "hola".getBytes(), "Access-Control-Allow-Origin: *\r\n"); return; }
         if (ruta.equals("/este.js")) { String ip = ip(); responder(out, "200 OK", "text/javascript; charset=utf-8", ("var URL_MOVIL='http://" + ip + ":" + http + "/',URL_IPAD='" + (https > 0 ? "https://" + ip + ":" + https + "/ipad" : "") + "',URL_IPAD_HTTP='http://" + ip + ":" + http + "/ipad';").getBytes(StandardCharsets.UTF_8)); return; }
         String f = ruta.equals("/") ? "movil.html" : ruta.equals("/tele") ? "tele.html" : ruta.equals("/ipad") ? "ipad.html" : ruta.substring(1);
-        if (!f.matches("[a-z0-9-]+\\.(html|js|css|png|woff2|json)")) { responder(out, "404 Not Found", "text/plain", "no".getBytes()); return; }
+        if (!f.matches("[a-z0-9-]+\\.(html|js|css|png|svg|woff2|json)")) { responder(out, "404 Not Found", "text/plain", "no".getBytes()); return; }
         byte[] b; try (InputStream r = recursos.abrir(f)) { b = todo(r); } catch (IOException e) { responder(out, "404 Not Found", "text/plain", "no".getBytes()); return; }
-        responder(out, "200 OK", f.endsWith("html") ? "text/html; charset=utf-8" : f.endsWith("js") ? "text/javascript; charset=utf-8" : f.endsWith("css") ? "text/css; charset=utf-8" : f.endsWith("json") ? "application/json; charset=utf-8" : f.endsWith("png") ? "image/png" : "font/woff2", b);
+        responder(out, "200 OK", f.endsWith("html") ? "text/html; charset=utf-8" : f.endsWith("js") ? "text/javascript; charset=utf-8" : f.endsWith("css") ? "text/css; charset=utf-8" : f.endsWith("json") ? "application/json; charset=utf-8" : f.endsWith("png") ? "image/png" : f.endsWith("svg") ? "image/svg+xml" : "font/woff2", b);
     }
 
     /** Pide a Apple (catálogo público, sin cuenta) dónde está el trocito de 30 s y la carátula, y los guarda. */

@@ -27,6 +27,9 @@ button{cursor:pointer}input{border:3px solid var(--tinta);user-select:text;-webk
   function doble(cual, texto, otra, accion) { var on = cual === 't' ? seguroT : seguroC; return el('button', { style: 'font-size:17px;min-height:48px;margin-top:14px', onclick: function () {
     if (!on) { if (cual === 't') seguroT = true; else seguroC = true; dibujado = ''; pinta(); setTimeout(function () { seguroT = seguroC = false; dibujado = ''; pinta(); }, 4000); return; }
     seguroT = seguroC = false; manda({ tipo: accion }); } }, on ? otra : texto); }
+  // Enlace discreto a la canción en Apple Music (de ahí vienen los trozos)
+  function enApple(idc) { var i = el('img', { src: '/apple-music.svg', alt: 'Escuchar en Apple Music', style: 'height:34px;display:block' }); i.onerror = function () { i.replaceWith(document.createTextNode('Escúchala en Apple Music ›')); };
+    return el('a', { href: 'https://music.apple.com/es/song/' + idc, target: '_blank', rel: 'noopener', style: 'display:inline-block;margin:6px 0 2px;font-size:15px;color:inherit' }, i); }
   function pinta() {
     var j = yo(), f = E ? E.fase : '';
     if (!E) return pon('nada', [el('h1', null, '¿Qué suena?'), el('p', { 'class': 'gr' }, 'Buscando la tele…')]);
@@ -75,7 +78,7 @@ button{cursor:pointer}input{border:3px solid var(--tinta);user-select:text;-webk
         el('div', { 'class': 'abajo' }, el('button', { 'class': 'pri', onclick: function () { manda({ tipo: 'yo', titulo: t, artista: ar }); } }, 'Listo'), el('button', { onclick: function () { manda({ tipo: 'yo', titulo: false, artista: false }); } }, 'Me he equivocado'))]);
     }
     if (f === 'resultado') { var r = E.res, mio = r.id === id; if (mio && r.tipo === 'acierto') vibra([40, 60, 40]);
-      return pon('res' + E.n + (jefe ? seguroT : ''), [arriba(), el('h1', null, r.tipo === 'acierto' ? (mio ? '¡Bien!' : '¡Bien, ' + r.nombre + '!') : '¡Era esta!'), el('p', { style: 'font-size:28px' }, '«' + r.cancion.titulo + '»'), el('p', { 'class': 'gr' }, r.cancion.artista), r.tipo === 'acierto' ? el('p', { 'class': 'gr' }, '+' + r.puntos + (r.puntos === 1 ? ' punto' : ' puntos') + ' para ' + (mio ? 'ti' : r.nombre) + (r.segundos ? ' (en ' + r.segundos + ' s)' : '')) : null,
+      return pon('res' + E.n + (jefe ? seguroT : ''), [arriba(), el('h1', null, r.tipo === 'acierto' ? (mio ? '¡Bien!' : '¡Bien, ' + r.nombre + '!') : '¡Era esta!'), el('p', { style: 'font-size:28px' }, '«' + r.cancion.titulo + '»'), el('p', { 'class': 'gr' }, r.cancion.artista), enApple(r.cancion.id), r.tipo === 'acierto' ? el('p', { 'class': 'gr' }, '+' + r.puntos + (r.puntos === 1 ? ' punto' : ' puntos') + ' para ' + (mio ? 'ti' : r.nombre) + (r.segundos ? ' (en ' + r.segundos + ' s)' : '')) : null,
         jefe && r.tipo === 'acierto' ? el('button', { 'class': 'pri', style: 'margin-top:14px', onclick: function () { manda({ tipo: 'saltar' }); } }, 'Siguiente canción ›') : null, jefe ? doble('t', 'Terminar la partida', '¿Seguro? Toca otra vez para terminar', 'terminar') : null]); }
     if (f === 'final' || f === 'desfile') { var g = E.jugadores.slice().sort(function (x, y) { return y.puntos - x.puntos; });
       return pon('final' + f + JSON.stringify(g) + jefe + seguroC, [el('h1', null, '¡Se acabó!'), el('div', { 'class': 'lista' }, g.map(function (x, i) { return el('div', { 'class': x.puntos === g[0].puntos ? 'yo' : '' }, x.nombre, el('b', null, x.puntos)); })),

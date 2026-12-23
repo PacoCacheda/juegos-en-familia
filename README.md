@@ -98,6 +98,8 @@ Casi todo se queda en la red de casa: fotos, nombres, puntos, dibujos y pregunta
 - Los marcos de Fin de año llevan escrito 2027. Se cambian en `herramientas/marcos.py`.
 - ¿Qué suena? usa los trozos de 30 segundos y las carátulas del catálogo público de Apple (sin cuenta). La tele los descarga la
   primera vez y los guarda, así que esa primera partida necesita internet. Las listas están en `herramientas/canciones/`.
+  Las condiciones de Apple limitan ese contenido a promocionar su tienda, no a entretener; por eso el juego muestra el distintivo
+  oficial de Apple Music y, en el móvil, enlaza cada canción acertada. Quien lo instale lo usa bajo su responsabilidad.
 - Las preguntas de «Repaso del 2026» de ¿Quién sabe más? caducan: hay que rehacerlas cada año en `herramientas/preguntas/`.
 - El certificado del iPad lo crea `herramientas/certificado.sh` en `privado/`, que no se sube.
 

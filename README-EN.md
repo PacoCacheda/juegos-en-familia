@@ -83,7 +83,8 @@ things go out:
   photos in Fotomatón.
 - Borrones ships without pictures.
 - ¿Qué suena? uses the 30-second previews and covers from Apple's public catalogue (no account). The TV downloads and keeps
-  them, so the first game needs the internet.
+  them, so the first game needs the internet. Apple's terms limit that content to promoting its store, not to entertainment, so the game
+  shows the official Apple Music badge and, on the phone, links each guessed song. Use it at your own risk.
 - The "Review of 2026" questions in ¿Quién sabe más? go out of date and need redoing each year.
 
 See the [Spanish README](README.md) for how to run and build it.
