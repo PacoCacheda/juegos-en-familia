@@ -1,0 +1,86 @@
+# pregunta | buena | mala | mala | mala | curiosidad (opcional)
+¿Cuántos jugadores tiene un equipo de fútbol en el campo? | 11 | 10 | 9 | 12
+¿Cuántos jugadores tiene un equipo de baloncesto en la pista? | 5 | 6 | 7 | 4
+¿En qué año ganó España su primer Mundial de fútbol? | 2010 | 2008 | 2012 | 1982 | Fue en Sudáfrica, con gol de Iniesta en la prórroga.
+¿Quién marcó el gol de España en la final del Mundial 2010? | Iniesta | Villa | Torres | Xavi
+¿Cada cuántos años se celebran los Juegos Olímpicos de verano? | Cuatro | Dos | Cinco | Tres
+¿Qué tenista español ha ganado más veces Roland Garros? | Rafa Nadal | Carlos Alcaraz | Carlos Moyá | Juan Carlos Ferrero | Lo ganó 14 veces.
+¿En qué ciudad se celebraron los Juegos Olímpicos de 1992? | Barcelona | Madrid | Sevilla | Valencia
+¿Cuántos anillos tiene la bandera olímpica? | Cinco | Cuatro | Seis | Siete
+¿En qué deporte se usa un disco llamado «puck»? | Hockey sobre hielo | Curling | Polo | Hockey sobre hierba
+¿Cuánto mide una maratón? | 42,195 km | 40 km | 21 km | 50 km | Media maratón son 21,0975 km.
+¿Cuántos puntos vale un tiro desde lejos de la línea en baloncesto? | 3 | 2 | 4 | 1
+¿En qué deporte destacó Pau Gasol? | Baloncesto | Balonmano | Tenis | Fútbol | Ganó dos anillos de la NBA con los Lakers.
+¿Qué piloto español fue dos veces campeón del mundo de Fórmula 1? | Fernando Alonso | Carlos Sainz | Pedro de la Rosa | Marc Gené | Ganó en 2005 y 2006.
+¿Qué deporte practica Carolina Marín? | Bádminton | Tenis | Natación | Atletismo | Fue campeona olímpica en Río 2016.
+¿En qué deporte se hace un «home run»? | Béisbol | Críquet | Rugby | Golf
+¿Cuál es el deporte más popular de Venezuela? | Béisbol | Fútbol | Baloncesto | Voleibol
+¿Cuántos sets hay que ganar en un partido masculino de Grand Slam? | Tres | Dos | Cuatro | Cinco
+¿Qué selección ha ganado más Mundiales de fútbol? | Brasil | Alemania | Italia | Argentina | Tiene cinco títulos.
+¿Qué selección ganó el Mundial de Qatar 2022? | Argentina | Francia | Brasil | Croacia
+¿Qué futbolista argentino ganó el Mundial de 2022 como capitán? | Leo Messi | Di María | Agüero | Dybala
+¿En qué deporte se usa un tee? | Golf | Tenis | Hockey | Polo
+¿Cuántos hoyos tiene un campo de golf completo? | 18 | 9 | 12 | 21
+¿Qué ciclista español ganó cinco Tours de Francia seguidos? | Miguel Induráin | Alberto Contador | Pedro Delgado | Carlos Sastre | De 1991 a 1995.
+¿De qué color es el maillot del líder del Tour de Francia? | Amarillo | Rosa | Rojo | Verde | En el Giro es rosa y en la Vuelta, rojo.
+¿Qué selección ganó la Eurocopa de 2024? | España | Inglaterra | Francia | Italia | Fue su cuarta Eurocopa, un récord.
+¿Cuántas Eurocopas ha ganado España? | Cuatro | Tres | Dos | Cinco | 1964, 2008, 2012 y 2024.
+¿Qué deporte se juega en Wimbledon? | Tenis | Golf | Críquet | Polo
+¿Sobre qué superficie se juega Wimbledon? | Hierba | Tierra batida | Pista dura | Moqueta
+¿Sobre qué superficie se juega Roland Garros? | Tierra batida | Hierba | Pista dura | Cemento
+¿Qué jugador de tenis murciano ganó el US Open en 2022 con 19 años? | Carlos Alcaraz | Rafa Nadal | David Ferrer | Pablo Carreño
+¿Cuánto dura un partido de fútbol sin prórroga? | 90 minutos | 80 minutos | 100 minutos | 60 minutos
+¿Cuántos jugadores hay en un equipo de balonmano en pista? | 7 | 6 | 5 | 8
+¿En qué país se inventó el fútbol moderno? | Inglaterra | Brasil | Italia | España
+¿Qué deporte inventó James Naismith en 1891? | Baloncesto | Voleibol | Balonmano | Béisbol | Usó cestas de melocotones como canastas.
+¿Qué atleta jamaicano tiene el récord de los 100 metros? | Usain Bolt | Yohan Blake | Asafa Powell | Carl Lewis | 9,58 segundos en 2009.
+¿Qué nadador ha ganado más medallas olímpicas de oro? | Michael Phelps | Mark Spitz | Ian Thorpe | Ryan Lochte | Ganó 23 oros.
+¿Qué equipo ha ganado más Copas de Europa de fútbol? | Real Madrid | Milan | Barcelona | Bayern de Múnich
+¿En qué deporte se hace un «ace»? | Tenis | Golf | Béisbol | Boxeo | Es un saque que el rival ni toca.
+¿Qué deporte combina natación, ciclismo y carrera? | Triatlón | Pentatlón | Decatlón | Biatlón
+¿Qué deporte combina esquí de fondo y tiro? | Biatlón | Triatlón | Eslalon | Pentatlón
+¿Cuántas pruebas tiene el decatlón? | Diez | Siete | Cinco | Doce
+¿Qué deporte se juega con un balón ovalado y palos en forma de H? | Rugby | Balonmano | Waterpolo | Lacrosse
+¿Cuánto vale un ensayo en rugby? | 5 puntos | 3 puntos | 7 puntos | 2 puntos
+¿En qué deporte destaca Marc Márquez? | Motociclismo | Fórmula 1 | Ciclismo | Rally
+¿Qué piloto de rally español ganó el Dakar en coches? | Carlos Sainz | Fernando Alonso | Nani Roma | Marc Coma | Lo ganó en 2010, 2018, 2020 y 2024.
+¿Qué país organizó el Mundial de fútbol de 1982? | España | Italia | Argentina | México | La mascota fue Naranjito.
+¿Cómo se llamaba la mascota del Mundial de España 82? | Naranjito | Cobi | Curro | Pique | Cobi fue la de Barcelona 92.
+¿Cómo se llamaba la mascota de los Juegos de Barcelona 92? | Cobi | Naranjito | Curro | Petra | La diseñó Javier Mariscal.
+¿En qué deporte se usa una red y se pasa el balón por encima sin dejarlo caer? | Voleibol | Balonmano | Waterpolo | Fútbol sala
+¿Cuántos jugadores tiene un equipo de voleibol en pista? | 6 | 5 | 7 | 4
+¿Qué gimnasta rumana logró el primer 10 perfecto olímpico? | Nadia Comaneci | Simone Biles | Olga Korbut | Larisa Latynina | Fue en Montreal 1976, con 14 años.
+¿En qué deporte compite Simone Biles? | Gimnasia | Atletismo | Natación | Tenis
+¿Qué país inventó el judo? | Japón | China | Corea | Tailandia
+¿De qué color es el cinturón más alto en kárate? | Negro | Rojo | Marrón | Blanco
+¿En qué deporte se usan las palabras «strike» y «spare»? | Bolos | Béisbol | Golf | Críquet
+¿En qué estadio juega el Real Madrid? | Santiago Bernabéu | Metropolitano | Camp Nou | Mestalla
+¿En qué estadio juega el Atlético de Madrid? | Riyadh Air Metropolitano | Vicente Calderón | Bernabéu | Wanda Center | Hasta 2017 jugaba en el Vicente Calderón.
+¿Cómo se llama el estadio del FC Barcelona? | Spotify Camp Nou | Montjuïc | Sarrià | Mestalla
+¿Qué selección ganó la primera Copa del Mundo, en 1930? | Uruguay | Argentina | Brasil | Italia | También la organizó.
+¿Cada cuántos años se celebra el Mundial de fútbol? | Cuatro | Dos | Tres | Cinco
+¿Dónde se celebrará el Mundial de fútbol de 2030? | España, Portugal y Marruecos | Arabia Saudí | Estados Unidos | Brasil y Argentina | Además, tres partidos se jugarán en Sudamérica.
+¿Qué deporte practicaba Severiano Ballesteros? | Golf | Tenis | Pádel | Ciclismo
+¿En qué deporte las paredes forman parte del juego? | Pádel | Tenis | Bádminton | Voleibol
+¿Qué deporte de raqueta nació en México en 1969? | Pádel | Squash | Bádminton | Frontenis | Lo inventó Enrique Corcuera en Acapulco.
+¿Qué selección femenina ganó el Mundial de fútbol de 2023? | España | Inglaterra | Estados Unidos | Suecia
+¿Qué futbolista española ganó dos Balones de Oro seguidos en 2021 y 2022? | Alexia Putellas | Aitana Bonmatí | Jenni Hermoso | Irene Paredes
+¿Qué jugadora española ganó el Balón de Oro en 2023, 2024 y 2025? | Aitana Bonmatí | Alexia Putellas | Salma Paralluelo | Mapi León
+¿Qué tenista suizo ganó ocho veces Wimbledon? | Roger Federer | Stan Wawrinka | Martina Hingis | Pete Sampras
+¿Qué tenista serbio tiene más Grand Slam masculinos? | Novak Djokovic | Rafa Nadal | Roger Federer | Andy Murray
+¿Cuál es la prueba de atletismo más corta en los Juegos? | 100 metros | 60 metros | 200 metros | 50 metros
+¿En qué deporte se usan las palabras «touchdown» y «quarterback»? | Fútbol americano | Rugby | Béisbol | Hockey
+¿Cuántos tiempos tiene un partido de baloncesto FIBA? | Cuatro | Dos | Tres | Seis
+¿Cómo se llama el partido de fútbol entre Real Madrid y Barcelona? | El Clásico | El Derbi | La Final | El Superclásico
+¿Qué ciudad celebró los Juegos Olímpicos de 2024? | París | Los Ángeles | Tokio | Londres
+¿Dónde serán los Juegos Olímpicos de 2028? | Los Ángeles | Brisbane | París | Madrid
+¿Qué deporte se juega a caballo con mazos? | Polo | Críquet | Hockey | Lacrosse
+¿Qué es un «penalti» en fútbol? | Un tiro desde 11 metros | Un saque de esquina | Una falta fuera del área | Un fuera de juego
+¿Qué tarjeta expulsa a un jugador de fútbol? | Roja | Amarilla | Azul | Verde
+¿En qué deporte destaca la española Mireia Belmonte? | Natación | Atletismo | Triatlón | Piragüismo | Ganó el oro olímpico en 200 mariposa en Río 2016.
+¿En qué deporte compiten los «gigantes» del sumo? | Lucha | Boxeo | Halterofilia | Judo
+¿Qué deporte se practica en un velódromo? | Ciclismo en pista | Atletismo | Patinaje | Motociclismo
+¿Qué boxeador se hacía llamar «El más grande»? | Muhammad Ali | Mike Tyson | George Foreman | Joe Frazier
+¿Qué deporte de invierno se juega lanzando piedras sobre el hielo? | Curling | Hockey | Biatlón | Bobsleigh
+¿En qué deporte los españoles han ganado muchos Mundiales de motos? | Motociclismo | Fórmula 1 | Ciclismo | Rally
+¿Qué club de baloncesto español ha ganado más Euroligas? | Real Madrid | Barcelona | Baskonia | Joventut

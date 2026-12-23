@@ -13,11 +13,13 @@ our own.
 | **Garabatos** | Draw and guess, with word families and three levels. Children get a picture and extra time; the youngest just paint. |
 | **Borrones** | A picture appears little by little, and the first to shout what it is wins. Each home adds its own pictures. |
 | **Fotomatón** | A photo booth: take photos with your phone and they show up framed on the TV. Includes a wheel of challenges. |
+| **¿Qué suena?** | Name that tune: a snippet plays and the first to guess wins. You buzz on your phone and answer by speaking to the TV remote (or an iPad), or by typing. |
+| **¿Quién sabe más?** | A quiz: the TV reads each question aloud and everyone answers at once with coloured buttons on their phone. The faster, the more points. |
 | **Juegos en familia** | The TV screen that brings them together. Newly installed games show up on their own. |
 
 ## How it plays
 
-Each animation shows the TV and the controller side by side. Names, drawings and the "photo" are made up; the games are in Spanish.
+Each animation shows the TV and the controller side by side. Names, drawings and the "photo" are made up, album covers are hidden, and the games are in Spanish.
 
 **Juegos en familia**: the TV menu; pick with the remote, open with OK. *(Recreated from the code: it is a native Android screen that cannot be recorded from outside.)*
 
@@ -35,6 +37,14 @@ Each animation shows the TV and the controller side by side. Names, drawings and
 
 ![The Fotomatón](docs/fotomaton.gif)
 
+**¿Qué suena?**: the song plays in snippets (1, 3, 7 and 30 seconds); whoever knows it buzzes on their phone, picks up the TV remote, presses OK and says it.
+
+![A round of ¿Qué suena?](docs/que_suena.gif)
+
+**¿Quién sabe más?**: the TV reads the question and everyone answers at once from their phone; a podium at the end.
+
+![A round of ¿Quién sabe más?](docs/quien_sabe.gif)
+
 ## How it works
 
 The TV app contains a small web server written without libraries. Nothing is installed on the phone: you scan a code and a
@@ -43,8 +53,13 @@ page opens. Photos, names and custom words stay on the TV.
 ## Design decisions
 
 - **Rules first, then screens, then code.** Each game was agreed in writing and as a storyboard before it was programmed.
-- **Nobody stares at their own phone.** The games share one controller that gets passed around; everyone else watches the TV
-  and shouts.
+- **Eyes on the TV, not the phone.** Garabatos and Borrones share one controller that gets passed around. In ¿Qué suena? and
+  ¿Quién sabe más? everyone has a phone, but only to press: the song, the question and the scores are on the TV.
+- **Wi-Fi lag costs no points.** In ¿Quién sabe más? each phone times itself from when its buttons appear, and the TV waits a
+  little for slow ones.
+- **Use the microphone you have.** Browsers only give the microphone to secure (https) pages, and a guest's phone won't trust
+  the TV. So ¿Qué suena? listens through the TV remote (which only opens its mic when a button is pressed, hence the OK) or an
+  iPad that trusts a home-made certificate. Typing always works too.
 - **The TV doesn't know the word.** In Garabatos it never receives it while it is in play, so it can't give it away.
 - **A Wi-Fi drop doesn't spoil the night.** The game carries on where it was, and photos wait on the phone.
 - **Measured on the real device.** The median time from stroke to TV response is 47 ms on a Mi Box 3 and 33 ms on a Sony with
@@ -52,10 +67,13 @@ page opens. Photos, names and custom words stay on the TV.
 
 ## Limits
 
-- Tested only on a Xiaomi Mi Box 3 (Android 9) and a Sony BRAVIA (Android 12). Fotomatón, only on the Sony.
+- Tested only on a Xiaomi Mi Box 3 (Android 9) and a Sony BRAVIA (Android 12). Fotomatón, ¿Qué suena? and ¿Quién sabe más?, only on the Sony.
 - Pages travel unencrypted over the local network, so use it on a Wi-Fi you trust. Anyone on it can see and delete the
   photos in Fotomatón.
 - Borrones ships without pictures.
+- ¿Qué suena? uses the 30-second previews and covers from Apple's public catalogue (no account). The TV downloads and keeps
+  them, so the first game needs the internet.
+- The "Review of 2026" questions in ¿Quién sabe más? go out of date and need redoing each year.
 
 See the [Spanish README](README.md) for how to run and build it.
 

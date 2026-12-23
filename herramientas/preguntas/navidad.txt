@@ -1,0 +1,77 @@
+# pregunta | buena | mala | mala | mala | curiosidad (opcional)
+¿Qué día se celebra la Nochebuena? | 24 de diciembre | 25 de diciembre | 31 de diciembre | 6 de enero
+¿Qué día llegan los Reyes Magos? | 6 de enero | 25 de diciembre | 1 de enero | 5 de diciembre | La cabalgata es la tarde del 5.
+¿Cómo se llaman los tres Reyes Magos? | Melchor, Gaspar y Baltasar | Melchor, Gabriel y Baltasar | Gaspar, Miguel y Rafael | Baltasar, José y Melchor
+¿Qué regalan los Reyes Magos al niño Jesús, según la tradición? | Oro, incienso y mirra | Oro, plata y bronce | Pan, vino y aceite | Incienso, miel y leche
+¿Cuántas uvas se toman en Nochevieja en España? | Doce | Diez | Siete | Veinte | Una por cada campanada de medianoche.
+¿Desde qué reloj se dan las campanadas más famosas de España? | Puerta del Sol | Plaza Mayor | Cibeles | Gran Vía | Es el reloj de la Real Casa de Correos.
+¿Qué se busca en el roscón de Reyes además de la sorpresa? | El haba | Una moneda | Una llave | Una almendra | Quien encuentra el haba, paga el roscón.
+¿Cómo se llama el reno de la nariz roja? | Rudolph | Rodolfo el pastor | Cometa | Bambi
+¿De qué país viene la tradición del árbol de Navidad? | Alemania | Estados Unidos | Finlandia | Italia
+¿En qué lugar vive Papá Noel, según la tradición? | Polo Norte | Laponia del Sur | Groenlandia | Siberia
+¿Qué día se celebra el día de los Santos Inocentes en España? | 28 de diciembre | 1 de abril | 6 de enero | 2 de noviembre | Es el día de las bromas.
+¿Qué personaje catalán trae regalos golpeándolo con un palo? | El Tió de Nadal | El Caganer | Olentzero | Papá Noel
+¿Qué carbonero trae regalos en el País Vasco y Navarra? | Olentzero | Tió | Mari Domingi | Apalpador
+¿Qué figura del belén catalán está haciendo sus necesidades? | El Caganer | El Tió | El pastor | El Fumador
+¿Qué dulce navideño típico se hace con almendra y miel? | Turrón | Polvorón | Mazapán | Roscón
+¿De qué ciudad es famoso el mazapán? | Toledo | Jijona | Estepa | Segovia
+¿De qué pueblo alicantino es famoso el turrón blando? | Jijona | Alicante | Elche | Denia
+¿De qué pueblo sevillano son famosos los polvorones y mantecados? | Estepa | Écija | Utrera | Carmona
+¿Qué famoso sorteo se celebra el 22 de diciembre? | El Gordo de Navidad | El Niño | La Primitiva | El Euromillones | Los niños de San Ildefonso cantan los números.
+¿Cómo se llama el sorteo de lotería del 6 de enero? | El Niño | El Gordo | El Rey | La Bonoloto
+¿Quiénes cantan los números del sorteo de Navidad? | Niños de San Ildefonso | Niños cantores de Viena | Escolanía de Montserrat | Coro de RTVE
+¿Qué villancico dice «pero mira cómo beben los peces en el río»? | Los peces en el río | Campana sobre campana | El tamborilero | Ande, ande, ande
+¿Qué villancico dice «Ande, ande, ande, la marimorena»? | La marimorena | Los peces en el río | Fum, fum, fum | Hacia Belén va una burra
+¿Qué cantante grabó el éxito «All I Want for Christmas Is You»? | Mariah Carey | Whitney Houston | Celine Dion | Madonna | Se publicó en 1994 y vuelve al número uno casi cada año.
+¿Qué grupo cantaba «Last Christmas»? | Wham! | Queen | ABBA | Duran Duran
+¿Qué cantante español popularizó «El tamborilero»? | Raphael | Julio Iglesias | Camilo Sesto | Nino Bravo
+¿Qué plato navideño venezolano se envuelve en hoja de plátano? | Hallaca | Arepa | Tequeño | Cachapa | Lleva guiso de carne, aceitunas, alcaparras y pasas.
+¿Qué pan navideño venezolano lleva jamón, pasas y aceitunas? | Pan de jamón | Panettone | Pan de muerto | Roscón
+¿Qué ensalada se toma en Navidad en Venezuela con gallina, papa y zanahoria? | Ensalada de gallina | Ensalada César | Ensaladilla rusa | Ensalada de frutas
+¿Qué dulce venezolano de Navidad se hace con papaya verde? | Dulce de lechosa | Bienmesabe | Majarete | Quesillo
+¿Qué música navideña venezolana nació en Maracaibo? | Gaita zuliana | Aguinaldo | Calipso | Salsa | En Venezuela la gaita suena en las fiestas desde noviembre.
+¿Qué personaje de Dickens odia la Navidad hasta que le visitan tres fantasmas? | Scrooge | Grinch | Oliver Twist | Pickwick
+¿De qué color es el Grinch? | Verde | Rojo | Azul | Morado
+¿En qué película un elfo humano viaja a Nueva York a buscar a su padre? | Elf | Polar Express | Santa Claus | Solo en casa
+¿En qué película un niño viaja en un tren mágico al Polo Norte? | Polar Express | Elf | Klaus | El Grinch
+¿Qué película animada cuenta el origen de Papá Noel con un cartero? | Klaus | Polar Express | Arthur Christmas | Frozen
+¿Cuántos renos tiran del trineo de Papá Noel, contando a Rudolph? | Nueve | Seis | Doce | Cuatro
+¿Qué come Papá Noel que le dejan los niños en muchos países? | Galletas con leche | Turrón con cava | Uvas | Roscón
+¿Qué flor roja es típica de la Navidad? | Flor de Pascua | Rosa | Tulipán | Clavel | Viene de México.
+¿De qué país es originaria la flor de Pascua? | México | España | Italia | China
+¿Qué planta se cuelga para darse un beso debajo? | Muérdago | Acebo | Hiedra | Laurel
+¿Qué tradicional figura navideña representa el nacimiento de Jesús? | Belén | Árbol | Corona | Calcetín
+¿En qué ciudad nació Jesús, según la tradición? | Belén | Nazaret | Jerusalén | Galilea
+¿Cómo se llamaba el animal que llevaba a María a Belén, según la tradición? | Una burra | Un camello | Un caballo | Una mula
+¿Qué es tradición en Caracas en las madrugadas de diciembre? | Ir patinando a misa de aguinaldo | Bañarse en el mar | Volar papagayos | Comer uvas
+¿Qué es una pandereta? | Un instrumento | Un dulce | Un adorno | Una canción
+¿Qué instrumento navideño se raspa con una cuchara o un tenedor? | Botella de anís | Zambomba | Pandereta | Triángulo
+¿Qué famosa cabalgata es la tarde del 5 de enero? | La de Reyes | La de Papá Noel | La de Carnaval | La de Fin de Año
+¿Cómo se llama el primer premio de la lotería de Navidad? | El Gordo | El Niño | El Pellizco | La Pedrea | La pedrea son los premios pequeños.
+¿Qué se come tradicionalmente en Italia en Navidad, un bizcocho alto con frutas? | Panettone | Tiramisú | Pandoro | Cannoli
+¿En qué país se celebra la Navidad en verano, con barbacoas en la playa? | Australia | Canadá | Noruega | Rusia
+¿Cómo se dice «Feliz Navidad» en inglés? | Merry Christmas | Happy New Year | Joyeux Noël | Frohe Weihnachten
+¿Cómo se dice «Feliz Navidad» en francés? | Joyeux Noël | Buon Natale | Feliz Natal | Merry Christmas
+¿Cómo se dice «Feliz Navidad» en italiano? | Buon Natale | Joyeux Noël | Feliz Natal | Frohe Weihnachten
+¿Qué bebida con burbujas se brinda en Nochevieja en España? | Cava | Sidra | Champán | Vino
+¿Qué se dice que hay que llevar en Nochevieja para tener suerte? | Ropa interior roja | Calcetines blancos | Un sombrero | Zapatos nuevos
+¿Qué cuento de Andersen tiene una niña que vende fósforos en Nochevieja? | La vendedora de fósforos | El soldadito de plomo | La sirenita | El patito feo
+¿Qué ballet de Chaikovski se representa mucho en Navidad? | El cascanueces | El lago de los cisnes | La bella durmiente | Giselle
+¿Qué día empieza el invierno en el hemisferio norte, más o menos? | 21 de diciembre | 1 de diciembre | 6 de enero | 1 de enero
+¿Qué día es Nochevieja? | 31 de diciembre | 30 de diciembre | 1 de enero | 24 de diciembre
+¿Qué famosa canción navideña dice «Noche de paz, noche de amor»? | Noche de paz | Blanca Navidad | Campanas de Belén | Adeste fideles | Se compuso en Austria en 1818.
+¿En qué país se compuso «Noche de paz»? | Austria | Alemania | España | Italia
+¿Qué cantante tiene el récord de ventas con «White Christmas»? | Bing Crosby | Frank Sinatra | Elvis Presley | Dean Martin | Es el sencillo más vendido de la historia.
+¿Qué famoso anuncio navideño español trata de volver a casa por Navidad? | El de El Almendro | El de Coca-Cola | El de Freixenet | El de la Lotería | «Vuelve a casa, vuelve, por Navidad».
+¿Qué marca de cava hacía famosos anuncios con burbujas doradas? | Freixenet | Codorníu | Anna | Segura Viudas
+¿Qué ciudad gallega es famosa por sus grandes luces de Navidad? | Vigo | Lugo | Ourense | Pontevedra
+¿Qué dulce se come el día de Reyes con forma de anillo? | Roscón | Panettone | Turrón | Bizcocho
+¿Qué plato es típico en muchas casas españolas en Nochebuena? | Cordero o besugo | Paella | Gazpacho | Fabada
+¿Qué marisco es típico en las cenas de Navidad en España? | Langostinos | Pulpo | Mejillones | Almejas
+¿Qué colores son los típicos de la Navidad? | Rojo y verde | Azul y amarillo | Morado y naranja | Rosa y gris
+¿Qué personaje infantil de dibujos encuentra la magia de la Navidad en «Pesadilla antes de Navidad»? | Jack Skellington | Grinch | Scrooge | Frosty
+¿Cómo se llama el muñeco de nieve de una famosa canción infantil inglesa? | Frosty | Olaf | Snowy | Rudolph
+¿Qué se pone en la ventana o la chimenea en Nochebuena en muchos países? | Calcetines o botas | Uvas | Turrones | Velas apagadas
+¿Qué son los aguinaldos además de canciones? | Pequeños regalos | Dulces de almendra | Adornos | Juegos
+¿Qué personaje gallego trae castañas y regalos en Navidad? | Apalpador | Olentzero | Tió | Papá Noel | Es un gigante carbonero de las montañas de Lugo.
+¿Qué día se celebra la Epifanía? | 6 de enero | 25 de diciembre | 1 de enero | 2 de febrero

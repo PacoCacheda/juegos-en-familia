@@ -1,0 +1,95 @@
+# pregunta | buena | mala | mala | mala | curiosidad (opcional)
+¿Cuál es el río más largo de la península ibérica? | Tajo | Ebro | Duero | Guadiana | Mide unos 1.000 km y desemboca en Lisboa.
+¿Cuál es la capital de Australia? | Canberra | Sídney | Melbourne | Perth | Se eligió como término medio entre Sídney y Melbourne.
+¿En qué continente está Egipto? | África | Asia | Europa | Oceanía | Una pequeña parte, la península del Sinaí, está en Asia.
+¿Cuál es el océano más grande del mundo? | Pacífico | Atlántico | Índico | Ártico | Cubre casi un tercio de la superficie de la Tierra.
+¿Cuál es el país más grande del mundo? | Rusia | Canadá | China | Estados Unidos | Tiene 11 husos horarios.
+¿Cuál es la montaña más alta del mundo? | Everest | K2 | Kilimanjaro | Aconcagua | Mide unos 8.849 metros.
+¿Cuál es el pico más alto de España? | Teide | Mulhacén | Aneto | Veleta | Está en Tenerife y mide 3.715 metros.
+¿Cuál es la capital de Canadá? | Ottawa | Toronto | Montreal | Vancouver
+¿Cuál es la capital de Venezuela? | Caracas | Maracaibo | Valencia | Mérida | Está a unos 900 metros de altura, al pie del Ávila.
+¿Cuál es el río más largo de Sudamérica? | Amazonas | Orinoco | Paraná | Magdalena | También es el río que más agua lleva del mundo.
+¿Cuál es el desierto cálido más grande del mundo? | Sahara | Gobi | Kalahari | Atacama | Es casi tan grande como Estados Unidos.
+¿Cuál es la capital de Japón? | Tokio | Kioto | Osaka | Pekín
+¿Cuántas comunidades autónomas tiene España? | 17 | 15 | 19 | 21 | Además están las ciudades autónomas de Ceuta y Melilla.
+¿En qué comunidad autónoma está Santiago de Compostela? | Galicia | Asturias | Castilla y León | Cantabria
+¿Qué país tiene forma de bota? | Italia | Grecia | Portugal | Croacia
+¿Cuál es la capital de Portugal? | Lisboa | Oporto | Coímbra | Faro
+¿Qué mar separa Europa de África? | Mediterráneo | Mar Negro | Mar Rojo | Mar Caspio
+¿Cuál es el país más poblado de América del Sur? | Brasil | Argentina | Colombia | Perú
+¿Cuál es la capital de Argentina? | Buenos Aires | Córdoba | Rosario | Mendoza
+¿Qué cordillera separa España de Francia? | Pirineos | Alpes | Picos de Europa | Sistema Central
+¿En qué país está la Torre Eiffel? | Francia | Bélgica | Suiza | Italia
+¿En qué ciudad está la Sagrada Familia? | Barcelona | Madrid | Valencia | Sevilla | Gaudí empezó a dirigir las obras en 1883.
+¿En qué ciudad está la Alhambra? | Granada | Córdoba | Sevilla | Málaga
+¿Cuál es la isla más grande de las Baleares? | Mallorca | Menorca | Ibiza | Formentera
+¿Cuál es la isla más grande de Canarias? | Tenerife | Gran Canaria | Fuerteventura | Lanzarote
+¿Qué río pasa por Sevilla? | Guadalquivir | Guadiana | Tajo | Segura
+¿Qué río pasa por Zaragoza? | Ebro | Duero | Tajo | Júcar
+¿Qué río pasa por Madrid? | Manzanares | Tajo | Jarama | Henares
+¿Cuál es la capital de Alemania? | Berlín | Múnich | Fráncfort | Hamburgo
+¿Cuál es el país más pequeño del mundo? | Ciudad del Vaticano | Mónaco | San Marino | Andorra
+¿En qué continente está Perú? | América del Sur | América Central | Asia | África
+¿Cuál es la capital de México? | Ciudad de México | Guadalajara | Monterrey | Cancún
+¿Qué país tiene más habitantes del mundo? | India | China | Estados Unidos | Indonesia | India superó a China en 2023.
+¿Cuál es la capital de Marruecos? | Rabat | Casablanca | Marrakech | Tánger
+¿Cuál es el lago más grande de Sudamérica? | Maracaibo | Titicaca | Nicaragua | Poopó | Aunque muchos lo consideran una bahía porque se une al mar.
+¿Dónde está el Salto Ángel, la cascada más alta del mundo? | Venezuela | Brasil | Canadá | Argentina | Mide casi 1.000 metros de caída.
+¿Cuál es la capital de Italia? | Roma | Milán | Venecia | Florencia
+¿Qué país es famoso por sus fiordos? | Noruega | Irlanda | Islandia | Escocia
+¿Cuál es la capital de Grecia? | Atenas | Esparta | Salónica | Creta
+¿Qué estrecho separa España de Marruecos? | Gibraltar | Bósforo | Magallanes | Ormuz | En su punto más estrecho mide unos 14 km.
+¿En qué país están las pirámides de Guiza? | Egipto | México | Perú | Sudán
+¿Cuál es la capital de Rusia? | Moscú | San Petersburgo | Kiev | Minsk
+¿Cuál es el continente más frío? | Antártida | Europa | Asia | América del Norte
+¿Cuál es el río más largo del mundo, según la mayoría de las mediciones? | Nilo | Amazonas | Misisipi | Yangtsé | Hay estudios que dan el primer puesto al Amazonas.
+¿En qué ciudad está la Estatua de la Libertad? | Nueva York | Washington | Boston | Filadelfia | Fue un regalo de Francia a Estados Unidos.
+¿Cuál es la capital del Reino Unido? | Londres | Mánchester | Edimburgo | Liverpool
+¿Cuál es la ciudad más poblada de España? | Madrid | Barcelona | Valencia | Sevilla
+¿Qué provincia española tiene capital en Vitoria? | Álava | Vizcaya | Guipúzcoa | Navarra
+¿Cuál es la capital de La Rioja? | Logroño | Haro | Calahorra | Nájera
+¿En qué país está Machu Picchu? | Perú | Bolivia | Ecuador | Chile
+¿Cuál es la capital de Colombia? | Bogotá | Medellín | Cali | Cartagena
+¿Qué país tiene la bandera con una hoja de arce? | Canadá | Suiza | Japón | Austria
+¿Cuántos países hay en el continente africano, aproximadamente? | 54 | 25 | 80 | 112
+¿Cuál es la capital de Suecia? | Estocolmo | Oslo | Copenhague | Helsinki
+¿En qué país está la ciudad de Ámsterdam? | Países Bajos | Bélgica | Dinamarca | Alemania
+¿Cuál es el país más grande de Sudamérica? | Brasil | Argentina | Perú | Colombia
+¿Qué mar baña las costas de Valencia? | Mediterráneo | Cantábrico | Atlántico | Mar de Alborán
+¿Qué mar baña la costa de Asturias? | Cantábrico | Mediterráneo | Mar del Norte | Mar de Alborán
+¿Qué ciudad es conocida como la Ciudad Eterna? | Roma | Atenas | Jerusalén | París
+¿En qué continente está la India? | Asia | África | Oceanía | Europa
+¿Cuál es la capital de Chile? | Santiago | Valparaíso | Concepción | Antofagasta
+¿Qué canal une el océano Atlántico con el Pacífico? | Canal de Panamá | Canal de Suez | Canal de la Mancha | Canal de Corinto
+¿Qué canal une el Mediterráneo con el mar Rojo? | Canal de Suez | Canal de Panamá | Canal de Kiel | Canal de Corinto
+¿Cuál es la capital de Cuba? | La Habana | Santiago de Cuba | Varadero | Camagüey
+¿Cuál es la capital de Irlanda? | Dublín | Belfast | Cork | Galway
+¿En qué comunidad está el Parque Nacional de Doñana? | Andalucía | Extremadura | Murcia | Castilla-La Mancha
+¿Qué país tiene más islas del mundo? | Suecia | Filipinas | Indonesia | Grecia | Tiene más de 200.000 islas, la mayoría diminutas.
+¿Cuál es la capital de Egipto? | El Cairo | Alejandría | Luxor | Asuán
+¿Cuál es la capital de Turquía? | Ankara | Estambul | Esmirna | Antalya | Mucha gente cree que es Estambul, la ciudad más grande.
+¿Qué país es el mayor productor de aceite de oliva del mundo? | España | Italia | Grecia | Túnez
+¿En qué ciudad española está el Museo Guggenheim? | Bilbao | San Sebastián | Santander | Vitoria
+¿Cuál es la capital de Brasil? | Brasilia | Río de Janeiro | São Paulo | Salvador | Se construyó desde cero y se inauguró en 1960.
+¿Qué océano baña las costas de Galicia? | Atlántico | Pacífico | Índico | Mediterráneo
+¿En qué país está la Gran Barrera de Coral? | Australia | Indonesia | Filipinas | Nueva Zelanda
+¿Cuál es la capital de Noruega? | Oslo | Bergen | Estocolmo | Copenhague
+¿Cuál es la capital de Uruguay? | Montevideo | Punta del Este | Asunción | Salto
+¿Qué ciudad española tiene un famoso acueducto romano? | Segovia | Toledo | Mérida | Ávila
+¿En qué ciudad está la Puerta de Alcalá? | Madrid | Alcalá de Henares | Toledo | Valladolid
+¿Qué volcán entró en erupción en La Palma en 2021? | Cumbre Vieja | Teide | Timanfaya | Etna | La erupción duró 85 días.
+¿Cuál es la capital de Austria? | Viena | Salzburgo | Innsbruck | Graz
+¿Cuál es la capital de Polonia? | Varsovia | Cracovia | Gdansk | Praga
+¿En qué país está la ciudad de Praga? | República Checa | Hungría | Polonia | Austria
+¿Cuál es la capital de Hungría? | Budapest | Viena | Bucarest | Belgrado
+¿Cuál es la ciudad de Venezuela conocida por su lago y sus puentes? | Maracaibo | Barquisimeto | Cumaná | Coro
+¿Qué país tiene una bandera roja con un círculo blanco y una cruz? | Suiza | Japón | Dinamarca | Austria | La bandera suiza es una de las dos únicas cuadradas.
+¿Qué isla española está más al sur? | El Hierro | Tenerife | Gran Canaria | Lanzarote
+¿Qué país tiene más volcanes activos? | Indonesia | Japón | Islandia | Chile
+¿En qué país está el monte Kilimanjaro? | Tanzania | Kenia | Etiopía | Sudáfrica | Es la montaña más alta de África.
+¿Cuál es la capital de Bélgica? | Bruselas | Amberes | Brujas | Gante
+¿Cuál es la capital de Perú? | Lima | Cuzco | Arequipa | Trujillo
+¿Cuál es la capital de Bolivia donde está el gobierno? | La Paz | Sucre | Santa Cruz | Cochabamba | Sucre es la capital constitucional.
+¿Qué país es el más grande de África? | Argelia | Egipto | Nigeria | Sudáfrica
+¿Qué ciudad española es conocida por sus Fallas? | Valencia | Alicante | Castellón | Murcia
+¿En qué ciudad se celebran los Sanfermines? | Pamplona | Burgos | Logroño | Huesca

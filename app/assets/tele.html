@@ -14,7 +14,7 @@ body{background:var(--pino);color:#fff}#marco{position:fixed;left:0;top:0;right:
 .nombres{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:1080px}.nombres .t{font-size:62px;line-height:1.1;padding:12px 30px;border-radius:20px;background:var(--pino2)}
 #aviso{position:absolute;right:40px;bottom:32px;background:#fff;color:var(--tinta);border-radius:24px;padding:22px;width:264px;text-align:center;font-size:24px;line-height:1.25;box-shadow:0 0 0 12px var(--pino)}#aviso .qr{width:220px;height:220px;padding:6px;border-radius:0;margin-bottom:10px}
 </style></head><body><div id="marco"><div id="todo"><div id="vista"></div><canvas id="papel" width="1200" height="900" hidden role="img" aria-label="Dibujo"></canvas><div id="aviso" hidden><div class="qr"></div>El iPad se ha desconectado. Ábrelo o escanea el código.</div></div></div>
-<script src="/qrcode.js"></script><script src="/comun.js"></script><script src="/sello.js"></script><script src="/juego.js"></script><script src="/este.js"></script><script src="/espaldas.js"></script><script src="/borrones.js"></script><script src="/aparecer.js"></script><script>
+<script src="/qrcode.js"></script><script src="/fiesta.js"></script><script src="/comun.js"></script><script src="/sello.js"></script><script src="/juego.js"></script><script src="/este.js"></script><script src="/espaldas.js"></script><script src="/borrones.js"></script><script src="/aparecer.js"></script><script>
 (function () {
   var S = null, hay = 0, llego = 0, url = null, lienzo = new Lienzo($('papel')), cola = [], pedido = false, tic = 0, girar = 0, caido = 0, album = {}, desfile = false, cambio = 0, visto = false;
   function dibujos() { return Object.keys(album).map(Number).sort(function (a, b) { return a - b; }).map(function (i) { return album[i]; }).filter(function (d) { return d.trazos.length || d.img; }); }
@@ -24,7 +24,7 @@ body{background:var(--pino);color:#fff}#marco{position:fixed;left:0;top:0;right:
   escala(); addEventListener('resize', escala);
   function raya(w) { return svg('0 0 400 26', w, 26, '#FF7A45', '<path stroke-width="6" d="M4 16C50 2 80 24 126 13S200 4 246 14S330 22 396 8"/>'); }
   function ponQr() { if (!url) return; var q = qrcode(0, 'M'); q.addData(url); q.make(); [].forEach.call(document.querySelectorAll('.qr'), function (d) { d.innerHTML = q.createSvgTag({ scalable: true, margin: 0 }); }); }
-  function info() { fetch('/info').then(function (r) { return r.json(); }).then(function (j) { if (j.url !== url) { url = j.url; pintar(); ponQr(); } setTimeout(info, url ? 15000 : 2000); }).catch(function () { setTimeout(info, 3000); }); }
+  function info() { fetch('/info').then(function (r) { return r.json(); }).then(function (j) { if (j.url !== url) { url = j.url; pintar(); ponQr(); } setTimeout(info, url ? 5000 : 2000); }).catch(function () { setTimeout(info, 3000); }); }
   function tabla(lista, si, px) { return el('div', { class: 'tabla', style: 'font-size:' + px + 'px' }, lista.map(function (j) { return el('div', { class: si.indexOf(j.i) >= 0 ? 'si' : '' }, el('span', {}, j.nombre), el('b', {}, j.puntos)); })); }
   function pts(n) { return n + (n === 1 ? ' punto' : ' puntos'); }
   function papel(modo) { var c = $('papel'); c.hidden = !modo; if (modo) c.style.cssText = modo === 'grande' ? 'left:56px;top:42px;width:848px;height:636px' : 'left:72px;top:238px;width:400px;height:300px'; }
@@ -49,7 +49,7 @@ body{background:var(--pino);color:#fff}#marco{position:fixed;left:0;top:0;right:
     final: function () { papel(); var g = Juego.ganadores(S), n = Juego.clasificacion(S).length, uno = g.length === 1, t = g.length ? g.map(function (x) { return x.nombre; }).join(g.length > 2 ? ', ' : ' y ') : 'Nadie';
       return el('div', { class: 'p' }, el('div', { class: 'cen', style: 'position:absolute;left:72px;top:0;width:590px;height:720px' }, svg('0 0 300 190', 300, 190, '#FFC94A', '<path stroke-width="10" d="M40 160L22 58L92 108L148 28L206 106L278 54L262 160C190 150 112 150 40 160Z"/><path stroke="#FF7A45" stroke-width="10" d="M44 180C114 170 190 170 258 180"/><path stroke="#FF7A45" stroke-width="16" d="M148 8v2M18 36v2M284 32v2"/>'),
         el('p', { style: 'font-size:44px;margin:14px 0' }, !g.length ? 'Partida sin puntos' : uno ? '¡Ha ganado!' : '¡Empate! Han ganado'), el('h1', { class: 'am' + (uno ? ' ancho3' : ''), style: 'font-size:' + (uno ? 220 : 96) + 'px;' + (uno ? 'white-space:nowrap' : '') }, t)),
-        el('div', { class: 'caja', style: 'right:72px;width:480px;top:50%;transform:translateY(-50%)' }, el('h2', { style: 'margin-bottom:14px' }, 'Así ha quedado'), tabla(Juego.clasificacion(S), g.map(function (x) { return x.i; }), n <= 6 ? 38 : n <= 8 ? 32 : 27))); }
+        el('div', { class: 'caja', style: 'right:72px;width:480px;top:50%;transform:translateY(-50%)' }, el('h2', { style: 'margin-bottom:14px' }, 'Así ha quedado'), tabla(Juego.clasificacion(S), g.map(function (x) { return x.i; }), n <= 6 ? 38 : n <= 8 ? 32 : 27)), g.length ? Fiesta.confeti() : null); }
   };
   // Pantallas de Borrones
   var pintor = null;
@@ -119,7 +119,7 @@ body{background:var(--pino);color:#fff}#marco{position:fixed;left:0;top:0;right:
     v.textContent = ''; v.appendChild((S && S.juego === 'espaldas' && espaldas[p] || S && S.juego === 'borrones' && borrones[p] || pantallas[p])());
     [['.ancho', 1140], ['.ancho2', 690], ['.ancho3', 580], ['.ancho4', 1136]].forEach(function (q) { var e = v.querySelector(q[0]); if (e) encaja(e, q[1]); });
     if (p === 'conectar') ponQr(); if (p === 'album') desfila();
-    if (p === 'final' && ultima !== 'final' && ultima !== 'album') suena('final'); ultima = p; avisar();
+    if (p === 'final' && ultima !== 'final' && ultima !== 'album') { if (Juego.ganadores(S).length) Fiesta.sonar(); else suena('final'); } ultima = p; avisar();
   }
   function avisar() { var m = !hay && S && S.fase !== 'inicio' && caido && Date.now() - caido > 3500; if ($('aviso').hidden === m) { $('aviso').hidden = !m; if (m) ponQr(); } }
   setInterval(function () {

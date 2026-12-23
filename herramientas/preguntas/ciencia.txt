@@ -1,0 +1,91 @@
+# pregunta | buena | mala | mala | mala | curiosidad (opcional)
+¿Qué planeta es conocido como el planeta rojo? | Marte | Júpiter | Venus | Saturno | Su color se debe al óxido de hierro de su suelo.
+¿Cuántas patas tiene una araña? | Ocho | Seis | Diez | Doce | Los insectos tienen seis; las arañas no son insectos, son arácnidos.
+¿Qué gas necesitan las plantas para hacer la fotosíntesis? | Dióxido de carbono | Oxígeno | Nitrógeno | Helio | Y a cambio sueltan oxígeno.
+¿Cuál es el planeta más grande del sistema solar? | Júpiter | Saturno | Neptuno | Tierra | Cabrían en él unas 1.300 Tierras.
+¿Cuál es el planeta más cercano al Sol? | Mercurio | Venus | Marte | Tierra
+¿Cuántos planetas tiene el sistema solar? | Ocho | Nueve | Siete | Diez | Plutón dejó de contar como planeta en 2006.
+¿Cuál es el animal terrestre más rápido? | Guepardo | León | Gacela | Caballo | Puede pasar de 100 km/h en carreras cortas.
+¿Cuál es el animal más grande que ha existido? | Ballena azul | Elefante africano | Tiburón ballena | Diplodocus | Puede pesar más de 150 toneladas.
+¿Cuántos huesos tiene un adulto, aproximadamente? | 206 | 150 | 300 | 412 | Los bebés nacen con unos 300, que luego se unen.
+¿Qué órgano bombea la sangre? | Corazón | Pulmón | Hígado | Riñón
+¿Cuál es el órgano más grande del cuerpo humano? | Piel | Hígado | Cerebro | Intestino
+¿Cuál es el símbolo químico del agua? | H2O | CO2 | O2 | NaCl
+¿Cuál es el símbolo químico del oro? | Au | Ag | Or | Go | Viene del latín «aurum».
+¿A qué temperatura hierve el agua al nivel del mar? | 100 °C | 90 °C | 120 °C | 80 °C
+¿A qué temperatura se congela el agua? | 0 °C | 10 °C | -10 °C | 4 °C
+¿Qué animal pone huevos aunque es mamífero? | Ornitorrinco | Murciélago | Delfín | Canguro
+¿Qué animal es el único mamífero que puede volar? | Murciélago | Ardilla voladora | Pingüino | Colibrí | La ardilla voladora solo planea.
+¿Cuántos corazones tiene un pulpo? | Tres | Uno | Dos | Ocho
+¿De qué color es la sangre de un pulpo? | Azul | Roja | Verde | Negra | Porque lleva cobre en vez de hierro.
+¿Qué estrella está más cerca de la Tierra? | El Sol | Sirio | Alfa Centauri | La Estrella Polar
+¿Cuánto tarda la luz del Sol en llegar a la Tierra? | Unos 8 minutos | 1 segundo | 1 hora | 1 día
+¿Qué satélite tiene la Tierra? | La Luna | Fobos | Titán | Europa
+¿Cuál es el gas más abundante del aire? | Nitrógeno | Oxígeno | Dióxido de carbono | Hidrógeno | Es casi el 78 % del aire.
+¿Qué científico explicó la gravedad tras ver caer una manzana, según la leyenda? | Isaac Newton | Galileo | Einstein | Darwin
+¿Qué parte de la planta absorbe el agua? | Raíz | Hoja | Flor | Tallo
+¿Cómo se llama el proceso por el que una oruga se convierte en mariposa? | Metamorfosis | Fotosíntesis | Mitosis | Evolución
+¿Qué animal es el rey de la selva, aunque vive en la sabana? | León | Tigre | Gorila | Elefante
+¿Cuántos dientes tiene un adulto, con las muelas del juicio? | 32 | 28 | 24 | 36
+¿Qué vitamina nos da el sol? | D | C | A | B12
+¿Qué fruta tiene mucha vitamina C? | Naranja | Plátano | Manzana | Uva
+¿Cuál es el metal líquido a temperatura ambiente? | Mercurio | Plomo | Estaño | Aluminio
+¿Qué animal tiene el cuello más largo? | Jirafa | Avestruz | Camello | Flamenco | Tiene las mismas vértebras en el cuello que nosotros: siete.
+¿Cuántas cámaras tiene el corazón humano? | Cuatro | Dos | Tres | Seis
+¿Qué tipo de animal es una ballena? | Mamífero | Pez | Reptil | Anfibio
+¿Qué tipo de animal es una rana? | Anfibio | Reptil | Pez | Mamífero
+¿Cuál es el ave más grande del mundo? | Avestruz | Cóndor | Águila real | Emú
+¿Qué ave no puede volar pero nada muy bien? | Pingüino | Gaviota | Pato | Albatros
+¿Qué animal duerme colgado boca abajo? | Murciélago | Perezoso | Koala | Lémur
+¿Cuál es el hueso más largo del cuerpo? | Fémur | Tibia | Húmero | Columna
+¿Qué planeta tiene los anillos más famosos? | Saturno | Júpiter | Urano | Neptuno
+¿Qué científico creó la primera vacuna, contra la viruela? | Edward Jenner | Louis Pasteur | Alexander Fleming | Robert Koch | Usó la viruela de las vacas: de ahí viene la palabra «vacuna».
+¿Cuántos colores tiene el arcoíris? | Siete | Cinco | Seis | Ocho
+¿Cómo se llama la fuerza que nos mantiene pegados al suelo? | Gravedad | Magnetismo | Fricción | Inercia
+¿Qué instrumento mide la temperatura? | Termómetro | Barómetro | Higrómetro | Sismógrafo
+¿Qué instrumento mide los terremotos? | Sismógrafo | Barómetro | Termómetro | Anemómetro
+¿Qué animal fabrica la miel? | Abeja | Avispa | Hormiga | Mariposa
+¿Cuántas alas tiene una abeja? | Cuatro | Dos | Seis | Ocho
+¿Cuál es el animal más lento del mundo entre los mamíferos? | Perezoso | Koala | Tortuga | Caracol | Baja de su árbol más o menos una vez por semana.
+¿Qué gas respiramos para vivir? | Oxígeno | Nitrógeno | Hidrógeno | Helio
+¿Qué tipo de energía se obtiene del viento? | Eólica | Solar | Hidráulica | Geotérmica
+¿Qué científica descubrió el radio y el polonio? | Marie Curie | Rosalind Franklin | Lise Meitner | Hedy Lamarr
+¿Qué inventor español creó el autogiro? | Juan de la Cierva | Isaac Peral | Leonardo Torres Quevedo | Mónico Sánchez | Voló por primera vez en 1923.
+¿Qué inventor español creó un submarino eléctrico en 1888? | Isaac Peral | Narciso Monturiol | Juan de la Cierva | Ramón y Cajal
+¿Qué científico español ganó el Nobel en 1906 por estudiar las neuronas? | Santiago Ramón y Cajal | Severo Ochoa | Gregorio Marañón | Isaac Peral
+¿Qué animal es el más venenoso del mundo, según muchos expertos? | Medusa avispa de mar | Cobra real | Escorpión | Tarántula
+¿Cuántos sentidos solemos decir que tenemos? | Cinco | Cuatro | Seis | Siete
+¿Qué parte del ojo tiene color? | Iris | Pupila | Retina | Córnea
+¿Qué animal cambia de color para camuflarse? | Camaleón | Iguana | Salamandra | Tortuga
+¿Cuánto tiempo tarda la Tierra en dar una vuelta al Sol? | Un año | Un día | Un mes | Diez años
+¿Cuánto tarda la Tierra en girar sobre sí misma? | Un día | Una hora | Una semana | Un año
+¿Qué provoca las mareas? | La Luna | El viento | Los terremotos | Las nubes
+¿Qué capa de la atmósfera nos protege de los rayos ultravioleta? | Ozono | Estratosfera | Troposfera | Ionosfera
+¿Qué es el ADN? | El material genético | Una vitamina | Una hormona | Un virus
+¿Cuál es el elemento más abundante del universo? | Hidrógeno | Oxígeno | Helio | Carbono
+¿Qué piedra preciosa es carbono puro? | Diamante | Rubí | Esmeralda | Zafiro
+¿Qué animal tiene rayas blancas y negras? | Cebra | Panda | Mofeta | Tejón
+¿De qué se alimenta principalmente el oso panda? | Bambú | Pescado | Miel | Frutas | Pasa hasta 14 horas al día comiendo.
+¿Qué animal es conocido por cargar su casa a la espalda? | Caracol | Tortuga marina | Cangrejo | Erizo
+¿Cuántas patas tiene un insecto? | Seis | Cuatro | Ocho | Diez
+¿Qué es un tsunami? | Una ola gigante | Un volcán submarino | Un huracán | Una tormenta de arena
+¿Qué planeta es el más caliente del sistema solar? | Venus | Mercurio | Marte | Júpiter | Aunque Mercurio está más cerca del Sol, Venus atrapa el calor con sus nubes.
+¿Cómo se llama el centro de una célula? | Núcleo | Membrana | Citoplasma | Mitocondria
+¿Qué órgano usamos para respirar? | Pulmones | Estómago | Hígado | Riñones
+¿Qué grupo sanguíneo es el donante universal? | 0 negativo | AB positivo | A positivo | B negativo
+¿Qué animal es el pez más grande del mundo? | Tiburón ballena | Tiburón blanco | Pez espada | Atún rojo
+¿Cuántos brazos tiene una estrella de mar común? | Cinco | Cuatro | Seis | Ocho
+¿Qué animal hace la telaraña? | Araña | Escarabajo | Hormiga | Grillo
+¿Qué científico italiano mejoró el telescopio y observó las lunas de Júpiter? | Galileo Galilei | Copérnico | Kepler | Newton
+¿Quién propuso que la Tierra gira alrededor del Sol? | Copérnico | Ptolomeo | Aristóteles | Newton
+¿Qué es un año luz? | Una distancia | Un tiempo | Una velocidad | Una estrella
+¿Qué planeta es conocido como el gigante helado azul? | Neptuno | Urano | Saturno | Plutón
+¿Qué animal tiene trompa? | Elefante | Rinoceronte | Hipopótamo | Jabalí
+¿Cuál es el único continente sin hormigas nativas? | Antártida | Oceanía | Europa | Ninguno
+¿Qué vitamina está en las zanahorias y ayuda a la vista? | A | C | D | K
+¿De qué está hecha principalmente una perla? | Nácar | Cristal | Hueso | Piedra
+¿Qué animal es el mejor amigo del hombre? | Perro | Gato | Caballo | Loro | Se domesticó hace más de 15.000 años.
+¿Cuánto vive aproximadamente una tortuga gigante de Galápagos? | Más de 100 años | 20 años | 50 años | 10 años
+¿Qué metal atrae un imán? | Hierro | Oro | Cobre | Aluminio
+¿Qué gas soltamos al respirar? | Dióxido de carbono | Oxígeno | Ozono | Metano
+¿Qué animal tiene el cerebro más grande? | Cachalote | Elefante | Ser humano | Delfín

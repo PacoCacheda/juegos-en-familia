@@ -1,0 +1,99 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>¿Quién sabe más? · iPad</title><link rel="stylesheet" href="/comun.css"><style>
+body{background:var(--palido);color:var(--tinta);-webkit-tap-highlight-color:transparent}
+#v{min-height:100dvh;max-width:1100px;margin:auto;padding:max(34px,env(safe-area-inset-top)) 34px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+h1{font-size:64px}.gr{font-size:24px;line-height:1.45}.pe{font-size:18px;opacity:.75}
+button,a.b{font:inherit;border:0;border-radius:22px;background:var(--naranja);color:#fff;min-height:70px;padding:10px 34px;font-size:26px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+ol{text-align:left;font-size:22px;line-height:1.5;padding-left:30px;margin:0}ol li{margin-bottom:12px}b.ruta{background:#fff;border-radius:8px;padding:1px 8px}
+.mic{width:190px;height:190px;border-radius:50%;background:var(--pino);display:grid;place-items:center;font-size:90px;transition:box-shadow .2s}
+.mic.oye{box-shadow:0 0 0 22px rgba(255,201,74,.55),0 0 0 46px rgba(255,201,74,.25);animation:late 1s ease-in-out infinite alternate}@keyframes late{to{box-shadow:0 0 0 30px rgba(255,201,74,.45),0 0 0 62px rgba(255,201,74,.15)}}
+.mic.dor{opacity:.45}#dicho{font-size:34px;min-height:46px}
+.mic.pe{width:110px;height:110px;font-size:52px}.fams{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.fams button{background:#fff;color:var(--tinta);border:4px solid transparent;font-size:24px}.fams [aria-pressed=true]{background:#FFE9B5;border-color:var(--naranja)}
+.num{display:flex;align-items:center;gap:16px;font-size:26px}.num button{width:70px;padding:0;background:#fff;color:var(--tinta);font-size:34px}.num b{font-size:34px;min-width:50px}
+.chips span{display:inline-block;background:#fff;border-radius:12px;padding:6px 14px;font-size:22px;margin:0 8px 8px 0}.sec{background:#fff;color:var(--tinta)}.lista{width:100%;max-width:640px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:44px;width:100%;align-items:center;text-align:left}.dos>div{display:flex;flex-direction:column;gap:22px;align-items:flex-start}.dos .fams{grid-template-columns:1fr}ol{max-width:900px}.lista div{display:flex;justify-content:space-between;font-size:28px;padding:8px 16px;border-radius:12px}.lista .yo{background:var(--amarillo)}
+.ed{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;width:100%;text-align:left;align-items:start}.ed label{display:block;font-size:17px;margin:10px 0 4px}.ed input{width:100%;font:inherit;font-size:20px;border:3px solid var(--tinta);border-radius:14px;padding:10px 12px}
+.ed input.ok{border-color:#3FA35C}.ed .fila{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:18px}.ed .fila button{min-height:44px;padding:0 14px;font-size:18px;background:var(--palido);color:var(--tinta)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.cats button{background:#fff;color:var(--tinta);border:4px solid transparent;font-size:20px;min-height:60px;padding:6px 12px}.cats [aria-pressed=true]{background:#FFE9B5;border-color:var(--naranja)}
+</style></head><body><main id="v"></main><script src="/este.js"></script><script>
+(function () {
+  'use strict';
+  var V = document.getElementById('v'), E = null, v = 0, listo = false, voz = null, leida = -1, elegidas = null, total = 15, seguro = false, cierra = false, editor = false, FAM = [], edit = -1;
+  function el(t, a) { var e = document.createElement(t), i; for (i in a || {}) if (a[i] == null) continue; else if (i.slice(0, 2) === 'on') e[i] = a[i]; else e.setAttribute(i, a[i]); [].slice.call(arguments, 2).forEach(function m(h) { if (Array.isArray(h)) h.forEach(m); else if (h || h === 0) e.appendChild(h.nodeType ? h : document.createTextNode(h)); }); return e; }
+  function pon(h) { V.innerHTML = ''; h.forEach(function (x) { if (x) V.appendChild(x); }); }
+  function manda(a) { a.id = 'ipad'; return fetch('/accion', { method: 'POST', body: JSON.stringify(a) }).catch(function () {}); }
+  // 1. Sin página segura el iPad no deja usar el micrófono: se instala una vez el certificado de la tele.
+  if (!window.isSecureContext) {
+    var prueba = function () { if (!URL_IPAD) return; fetch(URL_IPAD.replace(/\/ipad$/, '/hola'), { cache: 'no-store' }).then(function () { location.href = URL_IPAD; }, function () { setTimeout(prueba, 3000); }); };
+    pon([el('h1', null, 'iPad del centro'), el('p', { 'class': 'gr' }, 'Para escuchar las respuestas, el iPad tiene que confiar en la tele. Se hace una sola vez:'),
+      el('ol', null, el('li', null, el('a', { href: '/certificado' }, 'Descarga el certificado de la tele'), ' y pulsa «Permitir».'),
+        el('li', null, 'Ve a ', el('b', { 'class': 'ruta' }, 'Ajustes › General › VPN y gestión de dispositivos'), ', toca «Juegos en familia (casa)» e instálalo.'),
+        el('li', null, 'Ve a ', el('b', { 'class': 'ruta' }, 'Ajustes › General › Información › Ajustes de confianza de certificados'), ' y activa «Juegos en familia (casa)».'),
+        el('li', null, 'Vuelve aquí: el juego se abre solo.')),
+      URL_IPAD ? el('a', { 'class': 'b', href: URL_IPAD }, 'Ya lo he hecho') : el('p', { 'class': 'gr' }, 'La tele no tiene la página segura preparada.'),
+      el('p', { 'class': 'pe' }, 'El certificado solo sirve para hablar con la tele de casa.')]);
+    return prueba();
+  }
+
+  function elige() { if (!window.speechSynthesis) return; var l = speechSynthesis.getVoices().filter(function (x) { return /^es(-|_)ES/i.test(x.lang); }); voz = l.filter(function (x) { return /premium|enhanced|mejorad/i.test(x.name); })[0] || l[0] || null; }
+  if (window.speechSynthesis) { elige(); speechSynthesis.onvoiceschanged = elige; }
+  function di(t, luego) {
+    if (!window.speechSynthesis) return luego && luego(); var u = new SpeechSynthesisUtterance(t), ya = false, fin = function () { if (!ya) { ya = true; luego && setTimeout(luego, 200); } };
+    u.lang = 'es-ES'; if (voz) u.voice = voz; u.rate = 1.02; u.onend = fin; u.onerror = fin; try { speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (_) { return fin(); } setTimeout(fin, 2500 + t.length * 85);
+  }
+  function lee() { if (!listo || !E || E.fase !== 'pregunta' || leida === E.n) return; var n = leida = E.n; di(E.pregunta.texto, function () { manda({ tipo: 'leido', n: n }); }); }
+
+  function botonCerrar() { return el('button', { 'class': 'sec', style: 'font-size:20px;min-height:56px', onclick: function () { if (!cierra) { cierra = true; pantalla(); setTimeout(function () { cierra = false; pantalla(); }, 4000); return; } cierra = false; manda({ tipo: 'cerrar' }); } }, cierra ? '¿Seguro? Toca otra vez para cerrar' : 'Cerrar el juego en la tele'); }
+
+  // ---------- preguntas de la familia: solo en el iPad ----------
+  function cargaFam() { return fetch('/familia').then(function (r) { return r.json(); }).then(function (l) { FAM = Array.isArray(l) ? l : []; }, function () {}); }
+  function guardaFam() { return fetch('/familia', { method: 'POST', body: JSON.stringify(FAM) }).then(function () { manda({ tipo: 'familia' }); }); }
+  function pantallaFamilia() {
+    var p = edit >= 0 ? FAM[edit] : { p: '', ok: '', mal: ['', '', ''], dato: '' };
+    var ip = el('input', { value: p.p, placeholder: '¿…?', maxlength: 160 }), ok = el('input', { 'class': 'ok', value: p.ok, maxlength: 60 }), m = [0, 1, 2].map(function (k) { return el('input', { value: p.mal[k] || '', maxlength: 60 }); }), dt = el('input', { value: p.dato || '', placeholder: 'Opcional', maxlength: 140 });
+    var aviso = el('p', { 'class': 'pe', style: 'color:#C4532A;min-height:22px' });
+    function guarda() { var q = { p: ip.value.trim(), ok: ok.value.trim(), mal: m.map(function (x) { return x.value.trim(); }), dato: dt.value.trim() };
+      if (!q.p || !q.ok || q.mal.some(function (x) { return !x; })) { aviso.textContent = 'Falta la pregunta, la buena o alguna de las tres malas.'; return; }
+      if (edit >= 0) FAM[edit] = q; else FAM.push(q); edit = -1; guardaFam().then(pantalla); }
+    pon([el('div', { 'class': 'ed' },
+      el('div', null, el('h1', { style: 'font-size:40px' }, edit >= 0 ? 'Cambiar pregunta' : 'Nueva pregunta'), el('label', null, 'Pregunta'), ip, el('label', null, '✓ Respuesta buena'), ok, el('label', null, '✗ Tres respuestas malas'), m[0], el('div', { style: 'height:8px' }), m[1], el('div', { style: 'height:8px' }), m[2], el('label', null, '💡 Curiosidad para después (opcional)'), dt, aviso,
+        el('div', { style: 'display:flex;gap:12px;margin-top:6px' }, el('button', { onclick: guarda }, 'Guardar'), edit >= 0 ? el('button', { 'class': 'sec', onclick: function () { edit = -1; pantalla(); } }, 'Cancelar') : null)),
+      el('div', null, el('h1', { style: 'font-size:40px' }, 'Guardadas (' + FAM.length + ')'), FAM.length ? null : el('p', { 'class': 'gr' }, 'Todavía no hay ninguna.'),
+        el('div', { style: 'max-height:60vh;overflow:auto' }, FAM.map(function (q, i) { return el('div', { 'class': 'fila' }, el('span', null, q.p), el('span', { style: 'display:flex;gap:6px;flex:none' }, el('button', { 'aria-label': 'Cambiar', onclick: function () { edit = i; pantalla(); } }, '✏️'), el('button', { 'aria-label': 'Borrar', onclick: function () { if (confirm('¿Borrar «' + q.p + '»?')) { FAM.splice(i, 1); guardaFam().then(pantalla); } } }, '🗑'))); })),
+        el('button', { 'class': 'sec', style: 'margin-top:14px', onclick: function () { editor = false; edit = -1; pantalla(); } }, '‹ Volver'),
+        el('p', { 'class': 'pe', style: 'margin-top:10px' }, 'Se guardan en la tele. Las respuestas se barajan solas en cada partida.')))]);
+    if (edit < 0 && !p.p) setTimeout(function () { ip.focus(); }, 50);
+  }
+
+  function pantalla() {
+    if (!listo) return pon([el('h1', null, 'iPad del centro'), el('p', { 'class': 'gr' }, 'Déjalo en el centro, en horizontal y enchufado. Desde aquí se eligen las preguntas, se empieza y se termina, y leo las preguntas en voz alta.'),
+      el('button', { onclick: empezar }, 'Empezar'), el('p', { 'class': 'pe' }, 'Quita el bloqueo automático de la pantalla para que no se apague.')]);
+    if (editor) return pantallaFamilia();
+    var f = E ? E.fase : '';
+    if (!E) return pon([el('p', { 'class': 'gr' }, 'Buscando la tele…')]);
+    if (f === 'cerrado') return pon([el('h1', null, 'Juego cerrado'), el('p', { 'class': 'gr' }, 'Para volver a jugar, abre «¿Quién sabe más?» en la tele.')]);
+    if (f === 'sala') {
+      if (!elegidas) elegidas = E.elegidas && E.elegidas.length ? E.elegidas.slice() : E.categorias.filter(function (c) { return c.cuantas && c.id !== 'familia' && c.id !== 'repaso'; }).map(function (c) { return c.id; });
+      elegidas = elegidas.filter(function (x) { return E.categorias.some(function (c) { return c.id === x && c.cuantas; }); });
+      return pon([el('div', { 'class': 'dos' }, el('div', null, el('h1', { style: 'font-size:58px' }, '¿Quién sabe más?'),
+          el('div', { 'class': 'chips' }, E.jugadores.length ? E.jugadores.map(function (j) { return el('span', null, j.nombre); }) : el('p', { 'class': 'gr' }, 'Esperando a que entren los jugadores con su móvil…')),
+          el('div', { 'class': 'num' }, 'Preguntas:', el('button', { 'aria-label': 'Menos preguntas', onclick: function () { total = Math.max(5, total - 5); pantalla(); } }, '–'), el('b', null, total), el('button', { 'aria-label': 'Más preguntas', onclick: function () { total = Math.min(40, total + 5); pantalla(); } }, '+')),
+          E.mensaje ? el('p', { 'class': 'gr', style: 'color:#C4532A' }, E.mensaje) : null,
+          el('button', { disabled: elegidas.length && E.jugadores.length ? null : '', onclick: function () { manda({ tipo: 'empezar', categorias: elegidas, total: total }); } }, '¡A jugar!'),
+          el('button', { 'class': 'sec', onclick: function () { editor = true; cargaFam().then(pantalla); } }, '✏️ Preguntas de la familia'), botonCerrar()),
+        el('div', null, el('div', { 'class': 'cats' }, E.categorias.map(function (c) { var on = elegidas.indexOf(c.id) >= 0; return el('button', { 'aria-pressed': on, disabled: c.cuantas ? null : '', onclick: function () { elegidas = on ? elegidas.filter(function (y) { return y !== c.id; }) : elegidas.concat(c.id); pantalla(); } }, (on ? '✓ ' : '') + c.emoji + ' ' + c.nombre + (c.id === 'familia' ? ' (' + c.cuantas + ')' : '')); }))))]);
+    }
+    if (f === 'final') { var g = E.jugadores.slice().sort(function (a, b) { return b.puntos - a.puntos; });
+      return pon([el('h1', null, '¡Se acabó!'), el('div', { 'class': 'lista' }, g.map(function (j) { return el('div', { 'class': j.puntos === g[0].puntos ? 'yo' : '' }, j.nombre, el('b', null, j.puntos)); })), el('button', { onclick: function () { elegidas = null; manda({ tipo: 'otra' }); } }, 'Otra partida'), botonCerrar()]); }
+    var parar = el('button', { 'class': 'sec', style: 'margin-top:30px', onclick: function () { if (!seguro) { seguro = true; pantalla(); setTimeout(function () { seguro = false; pantalla(); }, 4000); return; } seguro = false; manda({ tipo: 'terminar' }); } }, seguro ? '¿Seguro? Toca otra vez para terminar' : 'Terminar la partida');
+    var txt = f === 'pregunta' ? '🔊 Leyendo la pregunta' : f === 'respuestas' ? '⏱ Contestando… (' + E.contestados.length + ' de ' + E.jugadores.length + ')' : f === 'resultado' ? '' : f === 'doble' ? '¡La última vale el doble!' : f === 'empate' ? '¡Empate! Una pregunta más' : '';
+    var largo = E.pregunta ? E.pregunta.texto.length : 0;
+    pon([el('p', { 'class': 'pe', style: 'font-size:22px' }, (E.desempate ? 'Desempate' : 'Pregunta ' + (E.n + 1) + ' de ' + E.total) + (E.pregunta ? ' · ' + E.pregunta.cat : '')),
+      E.pregunta && f !== 'doble' && f !== 'empate' ? el('p', { style: 'font-size:' + (largo < 60 ? 56 : largo < 110 ? 46 : 38) + 'px;font-weight:800;line-height:1.2;max-width:1000px' }, E.pregunta.texto) : null,
+      el('p', { 'class': 'gr', style: 'font-size:' + (f === 'resultado' ? 40 : 28) + 'px;' + (f === 'resultado' ? 'color:#2E8B57;font-weight:800' : '') }, f === 'resultado' ? '✓ ' + E.opciones[E.res.buena] : txt), parar]);
+  }
+  function empezar() { di('Hola. Yo leeré las preguntas.'); listo = true; try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(function () {}); } catch (_) {} pantalla(); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && listo) try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(function () {}); } catch (_) {} });
+  setInterval(function () { if (listo && !document.hidden) manda({ tipo: 'ipad' }); }, 2500);
+  function sigue() { fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; lee(); if (!editor) pantalla(); sigue(); }, function () { setTimeout(sigue, 1500); }); }
+  pantalla(); sigue();
+})();
+</script></body></html>

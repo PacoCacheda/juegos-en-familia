@@ -1,0 +1,2674 @@
+{
+"familias": [
+{
+"id": "navidad",
+"nombre": "Navidad"
+},
+{
+"id": "ochenta",
+"nombre": "Años 80"
+},
+{
+"id": "noventa",
+"nombre": "Años 90 y 2000"
+},
+{
+"id": "espanol",
+"nombre": "En español"
+},
+{
+"id": "ahora",
+"nombre": "Ñ: lo de ahora"
+},
+{
+"id": "kpop",
+"nombre": "K-pop"
+},
+{
+"id": "salsa",
+"nombre": "Salsa"
+},
+{
+"id": "merengue",
+"nombre": "Merengue"
+},
+{
+"id": "orquestas",
+"nombre": "Orquestas y Venezuela"
+},
+{
+"id": "baladas",
+"nombre": "Boleros y baladas"
+},
+{
+"id": "italianas",
+"nombre": "Italianas"
+},
+{
+"id": "francesas",
+"nombre": "Francesas"
+},
+{
+"id": "peques",
+"nombre": "Disney y peques"
+}
+],
+"canciones": [
+{
+"id": 585972803,
+"familia": "navidad",
+"titulo": "All I Want for Christmas Is You",
+"artista": "Mariah Carey",
+"alias": [],
+"apple": [
+"All I Want for Christmas Is You",
+"Mariah Carey"
+]
+},
+{
+"id": 282658482,
+"familia": "navidad",
+"titulo": "Last Christmas",
+"artista": "Wham!",
+"alias": [
+"Wham"
+],
+"apple": [
+"Last Christmas",
+"Wham!"
+]
+},
+{
+"id": 338238333,
+"familia": "navidad",
+"titulo": "Jingle Bell Rock",
+"artista": "Bobby Helms",
+"alias": [],
+"apple": [
+"Jingle Bell Rock",
+"Bobby Helms"
+]
+},
+{
+"id": 569952406,
+"familia": "navidad",
+"titulo": "Rockin' Around the Christmas Tree",
+"artista": "Brenda Lee",
+"alias": [],
+"apple": [
+"Rockin' Around the Christmas Tree",
+"Brenda Lee"
+]
+},
+{
+"id": 468497521,
+"familia": "navidad",
+"titulo": "Feliz Navidad",
+"artista": "José Feliciano",
+"alias": [],
+"apple": [
+"Feliz Navidad",
+"José Feliciano"
+]
+},
+{
+"id": 708952533,
+"familia": "navidad",
+"titulo": "Let It Snow! Let It Snow! Let It Snow!",
+"artista": "Dean Martin",
+"alias": [
+"Let it snow"
+],
+"apple": [
+"Let It Snow! Let It Snow! Let It Snow!",
+"Dean Martin"
+]
+},
+{
+"id": 338237724,
+"familia": "navidad",
+"titulo": "White Christmas",
+"artista": "Bing Crosby",
+"alias": [],
+"apple": [
+"White Christmas",
+"Bing Crosby"
+]
+},
+{
+"id": 669854831,
+"familia": "navidad",
+"titulo": "It's Beginning to Look a Lot Like Christmas",
+"artista": "Michael Bublé",
+"alias": [],
+"apple": [
+"It's Beginning To Look a Lot Like Christmas",
+"Michael Bublé"
+]
+},
+{
+"id": 1444319982,
+"familia": "navidad",
+"titulo": "Santa Tell Me",
+"artista": "Ariana Grande",
+"alias": [],
+"apple": [
+"Santa Tell Me",
+"Ariana Grande"
+]
+},
+{
+"id": 1445666233,
+"familia": "navidad",
+"titulo": "Do They Know It's Christmas?",
+"artista": "Band Aid",
+"alias": [],
+"apple": [
+"Do They Know It's Christmas?",
+"Band Aid"
+]
+},
+{
+"id": 1437587156,
+"familia": "navidad",
+"titulo": "Happy Xmas (War Is Over)",
+"artista": "John Lennon",
+"alias": [
+"Happy Christmas"
+],
+"apple": [
+"Happy Xmas (War Is Over) [Remastered]",
+"John Lennon, The Harlem Community Choir, The Plastic Ono Band & Yoko Ono"
+]
+},
+{
+"id": 1425235087,
+"familia": "navidad",
+"titulo": "Santa Claus Is Comin' to Town",
+"artista": "The Jackson 5",
+"alias": [
+"Santa Claus is coming to town"
+],
+"apple": [
+"Santa Claus Is Comin' to Town",
+"Bing Crosby & The Andrews Sisters"
+]
+},
+{
+"id": 1440667795,
+"familia": "navidad",
+"titulo": "Mistletoe",
+"artista": "Justin Bieber",
+"alias": [],
+"apple": [
+"Mistletoe",
+"Justin Bieber"
+]
+},
+{
+"id": 721070716,
+"familia": "navidad",
+"titulo": "Underneath the Tree",
+"artista": "Kelly Clarkson",
+"alias": [],
+"apple": [
+"Underneath the Tree",
+"Kelly Clarkson"
+]
+},
+{
+"id": 923608504,
+"familia": "navidad",
+"titulo": "Jingle Bells",
+"artista": "Frank Sinatra",
+"alias": [],
+"apple": [
+"Jingle Bells (with The Ken Lane Singers)",
+"Frank Sinatra"
+]
+},
+{
+"id": 1319926601,
+"familia": "navidad",
+"titulo": "Blanca Navidad",
+"artista": "Raphael",
+"alias": [],
+"apple": [
+"Blanca Navidad",
+"Raphael"
+]
+},
+{
+"id": 1521952729,
+"familia": "navidad",
+"titulo": "El Tamborilero",
+"artista": "Raphael",
+"alias": [
+"Tamborilero"
+],
+"apple": [
+"El Tamborilero (Remastered)",
+"Raphael"
+]
+},
+{
+"id": 155662209,
+"familia": "navidad",
+"titulo": "Los Peces en el Río",
+"artista": "Parchís",
+"alias": [
+"Los peces en el río"
+],
+"apple": [
+"Los Peces en el Rio",
+"Parchís"
+]
+},
+{
+"id": 930851973,
+"familia": "navidad",
+"titulo": "Campana sobre campana",
+"artista": "Coro infantil",
+"alias": [
+"Campana sobre campana"
+],
+"apple": [
+"Campana sobre campana",
+"Coro Infantil La Trepa"
+]
+},
+{
+"id": 1309544023,
+"familia": "navidad",
+"titulo": "Driving Home for Christmas",
+"artista": "Chris Rea",
+"alias": [],
+"apple": [
+"Driving Home for Christmas",
+"Chris Rea"
+]
+},
+{
+"id": 1169565340,
+"familia": "navidad",
+"titulo": "Merry Christmas Everyone",
+"artista": "Shakin' Stevens",
+"alias": [],
+"apple": [
+"Merry Christmas Everyone",
+"Shakin' Stevens"
+]
+},
+{
+"id": 1481218588,
+"familia": "ochenta",
+"titulo": "Billie Jean",
+"artista": "Michael Jackson",
+"alias": [
+"Jackson"
+],
+"apple": [
+"Billie Jean",
+"Michael Jackson"
+]
+},
+{
+"id": 269573303,
+"familia": "ochenta",
+"titulo": "Thriller",
+"artista": "Michael Jackson",
+"alias": [
+"Jackson"
+],
+"apple": [
+"Thriller",
+"Michael Jackson"
+]
+},
+{
+"id": 83445997,
+"familia": "ochenta",
+"titulo": "Like a Prayer",
+"artista": "Madonna",
+"alias": [],
+"apple": [
+"Like a Prayer",
+"Madonna"
+]
+},
+{
+"id": 368555810,
+"familia": "ochenta",
+"titulo": "Take On Me",
+"artista": "a-ha",
+"alias": [
+"aha"
+],
+"apple": [
+"Take On Me",
+"a-ha"
+]
+},
+{
+"id": 466738077,
+"familia": "ochenta",
+"titulo": "Don't Stop Believin'",
+"artista": "Journey",
+"alias": [],
+"apple": [
+"Don't Stop Believin'",
+"Journey"
+]
+},
+{
+"id": 1377826892,
+"familia": "ochenta",
+"titulo": "Sweet Child O' Mine",
+"artista": "Guns N' Roses",
+"alias": [
+"Guns and Roses"
+],
+"apple": [
+"Sweet Child O' Mine",
+"Guns N' Roses"
+]
+},
+{
+"id": 1422955211,
+"familia": "ochenta",
+"titulo": "Livin' on a Prayer",
+"artista": "Bon Jovi",
+"alias": [],
+"apple": [
+"Livin' On a Prayer",
+"Bon Jovi"
+]
+},
+{
+"id": 795192833,
+"familia": "ochenta",
+"titulo": "Girls Just Want to Have Fun",
+"artista": "Cyndi Lauper",
+"alias": [],
+"apple": [
+"Girls Just Want to Have Fun",
+"Cyndi Lauper"
+]
+},
+{
+"id": 1440805336,
+"familia": "ochenta",
+"titulo": "Every Breath You Take",
+"artista": "The Police",
+"alias": [
+"Police"
+],
+"apple": [
+"Every Breath You Take",
+"The Police"
+]
+},
+{
+"id": 6781027662,
+"familia": "ochenta",
+"titulo": "Another One Bites the Dust",
+"artista": "Queen",
+"alias": [],
+"apple": [
+"Another One Bites The Dust",
+"Queen"
+]
+},
+{
+"id": 840431935,
+"familia": "ochenta",
+"titulo": "I Wanna Dance with Somebody",
+"artista": "Whitney Houston",
+"alias": [],
+"apple": [
+"I Wanna Dance with Somebody (Who Loves Me)",
+"Whitney Houston"
+]
+},
+{
+"id": 193084947,
+"familia": "ochenta",
+"titulo": "Wake Me Up Before You Go-Go",
+"artista": "Wham!",
+"alias": [
+"Wham"
+],
+"apple": [
+"Wake Me Up Before You Go-Go",
+"Wham!"
+]
+},
+{
+"id": 1559520587,
+"familia": "ochenta",
+"titulo": "Hijo de la Luna",
+"artista": "Mecano",
+"alias": [],
+"apple": [
+"Hijo de la Luna",
+"Mecano"
+]
+},
+{
+"id": 1559520594,
+"familia": "ochenta",
+"titulo": "Cruz de Navajas",
+"artista": "Mecano",
+"alias": [],
+"apple": [
+"Cruz de Navajas",
+"Mecano"
+]
+},
+{
+"id": 693253157,
+"familia": "ochenta",
+"titulo": "La Chica de Ayer",
+"artista": "Nacha Pop",
+"alias": [],
+"apple": [
+"Chica de Ayer",
+"Nacha Pop"
+]
+},
+{
+"id": 1503131276,
+"familia": "ochenta",
+"titulo": "Cuéntame",
+"artista": "Fórmula V",
+"alias": [
+"Formula 5"
+],
+"apple": [
+"Cuéntame",
+"Fórmula V"
+]
+},
+{
+"id": 1550926663,
+"familia": "ochenta",
+"titulo": "Bailando",
+"artista": "Alaska y los Pegamoides",
+"alias": [
+"Alaska"
+],
+"apple": [
+"Bailando",
+"Alaska y Los Pegamoides"
+]
+},
+{
+"id": 726347452,
+"familia": "ochenta",
+"titulo": "A quién le importa",
+"artista": "Alaska y Dinarama",
+"alias": [
+"Alaska"
+],
+"apple": [
+"A Quién Le Importa",
+"Alaska y Dinarama"
+]
+},
+{
+"id": 257170986,
+"familia": "ochenta",
+"titulo": "Devuélveme a mi chica",
+"artista": "Hombres G",
+"alias": [],
+"apple": [
+"Devuélveme a mi chica",
+"Hombres G"
+]
+},
+{
+"id": 79661011,
+"familia": "ochenta",
+"titulo": "Lobo Hombre en París",
+"artista": "La Unión",
+"alias": [],
+"apple": [
+"Lobo Hombre en París",
+"La Unión"
+]
+},
+{
+"id": 273954341,
+"familia": "ochenta",
+"titulo": "Mil calles llevan hacia ti",
+"artista": "La Guardia",
+"alias": [
+"La Guardia"
+],
+"apple": [
+"Mil Calles Llevan Hacia Ti",
+"La Guardia"
+]
+},
+{
+"id": 1624945512,
+"familia": "ochenta",
+"titulo": "Never Gonna Give You Up",
+"artista": "Rick Astley",
+"alias": [],
+"apple": [
+"Never Gonna Give You Up (2022 Remaster)",
+"Rick Astley"
+]
+},
+{
+"id": 723398294,
+"familia": "noventa",
+"titulo": "Wannabe",
+"artista": "Spice Girls",
+"alias": [],
+"apple": [
+"Wannabe (Radio Edit)",
+"Spice Girls"
+]
+},
+{
+"id": 268284600,
+"familia": "noventa",
+"titulo": "...Baby One More Time",
+"artista": "Britney Spears",
+"alias": [
+"Baby one more time"
+],
+"apple": [
+"...Baby One More Time",
+"Britney Spears"
+]
+},
+{
+"id": 283567164,
+"familia": "noventa",
+"titulo": "I Want It That Way",
+"artista": "Backstreet Boys",
+"alias": [],
+"apple": [
+"I Want It That Way",
+"Backstreet Boys"
+]
+},
+{
+"id": 1308532018,
+"familia": "noventa",
+"titulo": "Macarena",
+"artista": "Los Del Río",
+"alias": [],
+"apple": [
+"Macarena",
+"Los del Río"
+]
+},
+{
+"id": 1804941561,
+"familia": "noventa",
+"titulo": "La Bomba",
+"artista": "King África",
+"alias": [],
+"apple": [
+"La Bomba",
+"King Africa"
+]
+},
+{
+"id": 313154080,
+"familia": "noventa",
+"titulo": "Vivir Así Es Morir de Amor",
+"artista": "Camilo Sesto",
+"alias": [
+"Vivir así es morir de amor"
+],
+"apple": [
+"Vivir Así Es Morir de Amor",
+"Camilo Sesto"
+]
+},
+{
+"id": 31740480,
+"familia": "noventa",
+"titulo": "Corazón Partío",
+"artista": "Alejandro Sanz",
+"alias": [
+"Corazón partido"
+],
+"apple": [
+"Corazón Partío",
+"Alejandro Sanz"
+]
+},
+{
+"id": 445384020,
+"familia": "noventa",
+"titulo": "Livin' la Vida Loca",
+"artista": "Ricky Martin",
+"alias": [
+"La vida loca"
+],
+"apple": [
+"Livin' la Vida Loca",
+"Ricky Martin"
+]
+},
+{
+"id": 1443479200,
+"familia": "noventa",
+"titulo": "Bailamos",
+"artista": "Enrique Iglesias",
+"alias": [],
+"apple": [
+"Bailamos",
+"Enrique Iglesias"
+]
+},
+{
+"id": 188261029,
+"familia": "noventa",
+"titulo": "Whenever, Wherever",
+"artista": "Shakira",
+"alias": [],
+"apple": [
+"Whenever, Wherever",
+"Shakira"
+]
+},
+{
+"id": 726380739,
+"familia": "noventa",
+"titulo": "Ella",
+"artista": "Bebe",
+"alias": [],
+"apple": [
+"Ella",
+"Bebe"
+]
+},
+{
+"id": 1573309498,
+"familia": "noventa",
+"titulo": "Dragostea Din Tei",
+"artista": "O-Zone",
+"alias": [
+"Numa numa"
+],
+"apple": [
+"Dragostea din tei",
+"O-Zone"
+]
+},
+{
+"id": 1387977051,
+"familia": "noventa",
+"titulo": "Aserejé",
+"artista": "Las Ketchup",
+"alias": [
+"Las ketchup"
+],
+"apple": [
+"Aserejé (Spanish Version)",
+"Las Ketchup"
+]
+},
+{
+"id": 368393163,
+"familia": "noventa",
+"titulo": "Torn",
+"artista": "Natalie Imbruglia",
+"alias": [],
+"apple": [
+"Torn",
+"Natalie Imbruglia"
+]
+},
+{
+"id": 1586895442,
+"familia": "noventa",
+"titulo": "Smells Like Teen Spirit",
+"artista": "Nirvana",
+"alias": [],
+"apple": [
+"Smells Like Teen Spirit",
+"Nirvana"
+]
+},
+{
+"id": 1442843185,
+"familia": "noventa",
+"titulo": "Barbie Girl",
+"artista": "Aqua",
+"alias": [],
+"apple": [
+"Barbie Girl",
+"Aqua"
+]
+},
+{
+"id": 257425447,
+"familia": "noventa",
+"titulo": "Blue (Da Ba Dee)",
+"artista": "Eiffel 65",
+"alias": [
+"Blue"
+],
+"apple": [
+"Blue (Da Ba Dee) [Gabry Ponte Video Edit]",
+"Eiffel 65"
+]
+},
+{
+"id": 1322068804,
+"familia": "noventa",
+"titulo": "Mambo No. 5",
+"artista": "Lou Bega",
+"alias": [
+"Mambo número cinco"
+],
+"apple": [
+"Mambo No. 5 (a Little Bit of...)",
+"Lou Bega"
+]
+},
+{
+"id": 6781027645,
+"familia": "noventa",
+"titulo": "Bohemian Rhapsody",
+"artista": "Queen",
+"alias": [],
+"apple": [
+"Bohemian Rhapsody",
+"Queen"
+]
+},
+{
+"id": 1122773680,
+"familia": "noventa",
+"titulo": "Viva la Vida",
+"artista": "Coldplay",
+"alias": [],
+"apple": [
+"Viva La Vida",
+"Coldplay"
+]
+},
+{
+"id": 201274644,
+"familia": "noventa",
+"titulo": "Crazy in Love",
+"artista": "Beyoncé",
+"alias": [],
+"apple": [
+"Crazy in Love (feat. JAŸ-Z)",
+"Beyoncé"
+]
+},
+{
+"id": 413623677,
+"familia": "noventa",
+"titulo": "Rolling in the Deep",
+"artista": "Adele",
+"alias": [],
+"apple": [
+"Rolling In the Deep",
+"Adele"
+]
+},
+{
+"id": 1447401620,
+"familia": "espanol",
+"titulo": "Despacito",
+"artista": "Luis Fonsi",
+"alias": [],
+"apple": [
+"Despacito",
+"Luis Fonsi & Daddy Yankee"
+]
+},
+{
+"id": 1097132802,
+"familia": "espanol",
+"titulo": "La Gozadera",
+"artista": "Gente de Zona",
+"alias": [],
+"apple": [
+"La Gozadera (feat. Marc Anthony)",
+"Gente de Zona"
+]
+},
+{
+"id": 1443368808,
+"familia": "espanol",
+"titulo": "Bailando",
+"artista": "Enrique Iglesias",
+"alias": [],
+"apple": [
+"Bailando (feat. Descemer Bueno & Gente de Zona)",
+"Enrique Iglesias"
+]
+},
+{
+"id": 306124358,
+"familia": "espanol",
+"titulo": "Clavado en un bar",
+"artista": "Maná",
+"alias": [],
+"apple": [
+"Clavado en un Bar",
+"Maná"
+]
+},
+{
+"id": 266185625,
+"familia": "espanol",
+"titulo": "Mediterráneo",
+"artista": "Joan Manuel Serrat",
+"alias": [],
+"apple": [
+"Mediterraneo",
+"Joan Manuel Serrat"
+]
+},
+{
+"id": 1444047681,
+"familia": "espanol",
+"titulo": "Volando voy",
+"artista": "Camarón",
+"alias": [],
+"apple": [
+"Volando Voy (Mezcla 2013)",
+"Camarón de la Isla"
+]
+},
+{
+"id": 254000385,
+"familia": "espanol",
+"titulo": "Color esperanza",
+"artista": "Diego Torres",
+"alias": [],
+"apple": [
+"Color Esperanza",
+"Diego Torres"
+]
+},
+{
+"id": 1699431226,
+"familia": "espanol",
+"titulo": "Me gustas tú",
+"artista": "Manu Chao",
+"alias": [],
+"apple": [
+"Me Gustas Tú",
+"Manu Chao"
+]
+},
+{
+"id": 274146665,
+"familia": "espanol",
+"titulo": "Princesas",
+"artista": "Pereza",
+"alias": [],
+"apple": [
+"Princesas",
+"Pereza"
+]
+},
+{
+"id": 79381932,
+"familia": "espanol",
+"titulo": "Sin documentos",
+"artista": "Los Rodríguez",
+"alias": [],
+"apple": [
+"Sin Documentos",
+"Los Rodríguez"
+]
+},
+{
+"id": 1140107467,
+"familia": "espanol",
+"titulo": "Soy rebelde",
+"artista": "Jeanette",
+"alias": [],
+"apple": [
+"Soy Rebelde",
+"Jeanette"
+]
+},
+{
+"id": 1632746802,
+"familia": "espanol",
+"titulo": "Quédate",
+"artista": "Bizarrap y Quevedo",
+"alias": [
+"Quevedo",
+"Bizarrap",
+"Bzrp"
+],
+"apple": [
+"Quevedo: Bzrp Music Sessions, Vol. 52/66",
+"Bizarrap & Quevedo"
+]
+},
+{
+"id": 1234665881,
+"familia": "espanol",
+"titulo": "La Bicicleta",
+"artista": "Carlos Vives y Shakira",
+"alias": [
+"Carlos Vives",
+"Shakira"
+],
+"apple": [
+"La Bicicleta",
+"Carlos Vives & Shakira"
+]
+},
+{
+"id": 726298588,
+"familia": "espanol",
+"titulo": "La Flaca",
+"artista": "Jarabe de Palo",
+"alias": [],
+"apple": [
+"La Flaca",
+"Jarabe de Palo"
+]
+},
+{
+"id": 329913200,
+"familia": "espanol",
+"titulo": "Antes de que cuente diez",
+"artista": "Fito y Fitipaldis",
+"alias": [
+"Fito"
+],
+"apple": [
+"Antes de Que Cuente Diez",
+"Fito y Fitipaldis"
+]
+},
+{
+"id": 1237089418,
+"familia": "espanol",
+"titulo": "Chiquilla",
+"artista": "Seguridad Social",
+"alias": [],
+"apple": [
+"Chiquilla",
+"Seguridad Social"
+]
+},
+{
+"id": 1467968831,
+"familia": "espanol",
+"titulo": "Dale Don Dale",
+"artista": "Don Omar",
+"alias": [],
+"apple": [
+"Dale Don Dale",
+"Don Omar"
+]
+},
+{
+"id": 1442502332,
+"familia": "espanol",
+"titulo": "Sarandonga",
+"artista": "Lolita",
+"alias": [],
+"apple": [
+"Sarandonga",
+"Lolita "
+]
+},
+{
+"id": 370711731,
+"familia": "espanol",
+"titulo": "Waka Waka (Esto es África)",
+"artista": "Shakira",
+"alias": [
+"Waka waka"
+],
+"apple": [
+"Waka Waka (Esto es Africa) [feat. Freshlyground]",
+"Shakira"
+]
+},
+{
+"id": 1386337708,
+"familia": "espanol",
+"titulo": "Malamente",
+"artista": "Rosalía",
+"alias": [],
+"apple": [
+"MALAMENTE (Cap.1: Augurio)",
+"ROSALÍA"
+]
+},
+{
+"id": 1299332777,
+"familia": "espanol",
+"titulo": "Robarte un beso",
+"artista": "Carlos Vives",
+"alias": [],
+"apple": [
+"Robarte un Beso",
+"Carlos Vives & Sebastián Yatra"
+]
+},
+{
+"id": 1622045962,
+"familia": "espanol",
+"titulo": "Ojitos lindos",
+"artista": "Bad Bunny",
+"alias": [],
+"apple": [
+"Ojitos Lindos",
+"Bad Bunny & Bomba Estéreo"
+]
+},
+{
+"id": 6835939484,
+"familia": "ahora",
+"titulo": "El Villancico de Lérica",
+"artista": "Lérica",
+"alias": [],
+"apple": [
+"El Villancico de Lérica",
+"Lérica"
+]
+},
+{
+"id": 6796864754,
+"familia": "ahora",
+"titulo": "BbY WOW",
+"artista": "KAROL G",
+"alias": [],
+"apple": [
+"BbY WOW",
+"KAROL G, Judeline & rusowsky"
+]
+},
+{
+"id": 6817338561,
+"familia": "ahora",
+"titulo": "RETRICA",
+"artista": "Lucho RK",
+"alias": [],
+"apple": [
+"RETRICA",
+"Lucho RK"
+]
+},
+{
+"id": 6830438808,
+"familia": "ahora",
+"titulo": "carita linda ;)",
+"artista": "Alleh",
+"alias": [],
+"apple": [
+"carita linda ;)",
+"Alleh"
+]
+},
+{
+"id": 6841396592,
+"familia": "ahora",
+"titulo": "Otro Hotel",
+"artista": "mvrk",
+"alias": [],
+"apple": [
+"Otro Hotel",
+"mvrk & Quevedo"
+]
+},
+{
+"id": 6819178076,
+"familia": "ahora",
+"titulo": "La Falda",
+"artista": "Judeline",
+"alias": [],
+"apple": [
+"La Falda",
+"Judeline"
+]
+},
+{
+"id": 6831540758,
+"familia": "ahora",
+"titulo": "¿Qué Es La Felicidad?",
+"artista": "Antoñito Molina",
+"alias": [],
+"apple": [
+"¿Qué Es La Felicidad?",
+"Antoñito Molina"
+]
+},
+{
+"id": 6810372461,
+"familia": "ahora",
+"titulo": "AGUA",
+"artista": "Maluma",
+"alias": [],
+"apple": [
+"AGUA",
+"Maluma & Shakira"
+]
+},
+{
+"id": 6774634329,
+"familia": "ahora",
+"titulo": "pa ti toa <3",
+"artista": "Ana Mena",
+"alias": [],
+"apple": [
+"pa ti toa <3",
+"Ana Mena & Lola Indigo"
+]
+},
+{
+"id": 1814146674,
+"familia": "ahora",
+"titulo": "CONEXIÓN PSÍQUICA",
+"artista": "Aitana",
+"alias": [],
+"apple": [
+"CONEXIÓN PSÍQUICA",
+"Aitana"
+]
+},
+{
+"id": 6846136638,
+"familia": "ahora",
+"titulo": "No Me Hables de Amor",
+"artista": "Vicco",
+"alias": [],
+"apple": [
+"No Me Hables de Amor",
+"Vicco"
+]
+},
+{
+"id": 1820264150,
+"familia": "kpop",
+"titulo": "Golden",
+"artista": "HUNTR/X",
+"alias": [
+"kpop demon hunters"
+],
+"apple": [
+"Golden",
+"HUNTR/X, EJAE, AUDREY NUNA, REI AMI & KPop Demon Hunters Cast"
+]
+},
+{
+"id": 1820264147,
+"familia": "kpop",
+"titulo": "Soda Pop",
+"artista": "Saja Boys",
+"alias": [],
+"apple": [
+"Soda Pop",
+"Saja Boys, Andrew Choi, Neckwav, Danny Chung, KEVIN WOO, samUIL Lee & KPop Demon Hunters Cast"
+]
+},
+{
+"id": 1820264145,
+"familia": "kpop",
+"titulo": "How It's Done",
+"artista": "HUNTR/X",
+"alias": [],
+"apple": [
+"How It’s Done",
+"HUNTR/X, EJAE, AUDREY NUNA, REI AMI & KPop Demon Hunters Cast"
+]
+},
+{
+"id": 1820264340,
+"familia": "kpop",
+"titulo": "What It Sounds Like",
+"artista": "HUNTR/X",
+"alias": [],
+"apple": [
+"What It Sounds Like",
+"HUNTR/X, EJAE, AUDREY NUNA, REI AMI & KPop Demon Hunters Cast"
+]
+},
+{
+"id": 1771105935,
+"familia": "kpop",
+"titulo": "APT.",
+"artista": "ROSÉ & Bruno Mars",
+"alias": [],
+"apple": [
+"APT.",
+"ROSÉ & Bruno Mars"
+]
+},
+{
+"id": 6841269754,
+"familia": "kpop",
+"titulo": "Love is Blind",
+"artista": "CODE KUNST & Jung Kook",
+"alias": [],
+"apple": [
+"Love is Blind",
+"CODE KUNST & Jung Kook"
+]
+},
+{
+"id": 1635469694,
+"familia": "kpop",
+"titulo": "Attention",
+"artista": "NewJeans",
+"alias": [],
+"apple": [
+"Attention",
+"NewJeans"
+]
+},
+{
+"id": 1635469851,
+"familia": "kpop",
+"titulo": "Hype Boy",
+"artista": "NewJeans",
+"alias": [],
+"apple": [
+"Hype Boy",
+"NewJeans"
+]
+},
+{
+"id": 1744448416,
+"familia": "kpop",
+"titulo": "How Sweet",
+"artista": "NewJeans",
+"alias": [],
+"apple": [
+"How Sweet",
+"NewJeans"
+]
+},
+{
+"id": 1445144527,
+"familia": "kpop",
+"titulo": "Gangnam Style",
+"artista": "PSY",
+"alias": [],
+"apple": [
+"Gangnam Style",
+"PSY"
+]
+},
+{
+"id": 1627575769,
+"familia": "kpop",
+"titulo": "Butter",
+"artista": "BTS",
+"alias": [],
+"apple": [
+"Butter",
+"BTS"
+]
+},
+{
+"id": 1616804152,
+"familia": "kpop",
+"titulo": "LOVE DIVE",
+"artista": "IVE",
+"alias": [],
+"apple": [
+"LOVE DIVE",
+"IVE"
+]
+},
+{
+"id": 854911644,
+"familia": "kpop",
+"titulo": "Gee",
+"artista": "Girls' Generation",
+"alias": [],
+"apple": [
+"Gee",
+"Girls' Generation"
+]
+},
+{
+"id": 1341259542,
+"familia": "kpop",
+"titulo": "Bad Boy",
+"artista": "Red Velvet",
+"alias": [],
+"apple": [
+"Bad Boy",
+"Red Velvet"
+]
+},
+{
+"id": 1699171680,
+"familia": "kpop",
+"titulo": "Nobody",
+"artista": "Wonder Girls",
+"alias": [],
+"apple": [
+"Nobody",
+"Wonder Girls"
+]
+},
+{
+"id": 854891852,
+"familia": "kpop",
+"titulo": "Lucifer",
+"artista": "SHINee",
+"alias": [],
+"apple": [
+"Lucifer",
+"SHINee"
+]
+},
+{
+"id": 1343090224,
+"familia": "kpop",
+"titulo": "Bubble Pop!",
+"artista": "HyunA",
+"alias": [],
+"apple": [
+"Bubble Pop!",
+"HyunA"
+]
+},
+{
+"id": 1038703710,
+"familia": "kpop",
+"titulo": "Mansae",
+"artista": "SEVENTEEN",
+"alias": [],
+"apple": [
+"Mansae",
+"SEVENTEEN"
+]
+},
+{
+"id": 1061506229,
+"familia": "kpop",
+"titulo": "No.1",
+"artista": "BoA",
+"alias": [],
+"apple": [
+"No.1",
+"BoA"
+]
+},
+{
+"id": 1464957419,
+"familia": "salsa",
+"titulo": "Pedro Navaja",
+"artista": "Willie Colón & Rubén Blades",
+"alias": [],
+"apple": [
+"Pedro Navaja",
+"Willie Colón & Rubén Blades"
+]
+},
+{
+"id": 1464956799,
+"familia": "salsa",
+"titulo": "Plástico",
+"artista": "Rubén Blades",
+"alias": [],
+"apple": [
+"Plástico",
+"Willie Colón & Rubén Blades"
+]
+},
+{
+"id": 298187940,
+"familia": "salsa",
+"titulo": "Decisiones",
+"artista": "Rubén Blades",
+"alias": [],
+"apple": [
+"Decisiónes",
+"Rubén Blades"
+]
+},
+{
+"id": 374542161,
+"familia": "salsa",
+"titulo": "Idilio",
+"artista": "Willie Colón",
+"alias": [],
+"apple": [
+"Idilio",
+"Willie Colón"
+]
+},
+{
+"id": 1464288938,
+"familia": "salsa",
+"titulo": "El Cantante",
+"artista": "Héctor Lavoe",
+"alias": [],
+"apple": [
+"El Cantante",
+"Héctor Lavoe"
+]
+},
+{
+"id": 1691096585,
+"familia": "salsa",
+"titulo": "Mi Gente",
+"artista": "Héctor Lavoe",
+"alias": [],
+"apple": [
+"Mi Gente (Remastered 2023)",
+"Héctor Lavoe"
+]
+},
+{
+"id": 1464264015,
+"familia": "salsa",
+"titulo": "Aguanile",
+"artista": "Héctor Lavoe",
+"alias": [],
+"apple": [
+"Aguanile",
+"Willie Colón & Héctor Lavoe"
+]
+},
+{
+"id": 1445663595,
+"familia": "salsa",
+"titulo": "La Vida Es un Carnaval",
+"artista": "Celia Cruz",
+"alias": [],
+"apple": [
+"La Vida Es un Carnaval",
+"Celia Cruz"
+]
+},
+{
+"id": 1769530331,
+"familia": "salsa",
+"titulo": "Quimbara",
+"artista": "Celia Cruz",
+"alias": [],
+"apple": [
+"Quimbara (Remastered 2024)",
+"Celia Cruz & Johnny Pacheco"
+]
+},
+{
+"id": 668743167,
+"familia": "salsa",
+"titulo": "Vivir Mi Vida",
+"artista": "Marc Anthony",
+"alias": [],
+"apple": [
+"Vivir Mi Vida",
+"Marc Anthony"
+]
+},
+{
+"id": 422874109,
+"familia": "salsa",
+"titulo": "Valió la Pena",
+"artista": "Marc Anthony",
+"alias": [],
+"apple": [
+"Valió la Pena",
+"Marc Anthony"
+]
+},
+{
+"id": 1781051966,
+"familia": "salsa",
+"titulo": "Yo No Sé Mañana",
+"artista": "Luis Enrique",
+"alias": [],
+"apple": [
+"Yo No Sé Mañana",
+"Luis Enrique"
+]
+},
+{
+"id": 1444082181,
+"familia": "salsa",
+"titulo": "Llorarás",
+"artista": "Oscar D'León",
+"alias": [],
+"apple": [
+"Llorarás",
+"Oscar D'León"
+]
+},
+{
+"id": 1712818699,
+"familia": "salsa",
+"titulo": "Cali Pachanguero",
+"artista": "Grupo Niche",
+"alias": [],
+"apple": [
+"Cali Pachanguero",
+"Grupo Niche"
+]
+},
+{
+"id": 321443791,
+"familia": "salsa",
+"titulo": "Sin Sentimientos",
+"artista": "Grupo Niche",
+"alias": [],
+"apple": [
+"Sin Sentimientos",
+"Grupo Niche"
+]
+},
+{
+"id": 203977425,
+"familia": "salsa",
+"titulo": "La Rebelión",
+"artista": "Joe Arroyo",
+"alias": [],
+"apple": [
+"Rebelion",
+"Joe Arroyo y La Verdad"
+]
+},
+{
+"id": 1443820801,
+"familia": "salsa",
+"titulo": "Tú Con Él",
+"artista": "Frankie Ruiz",
+"alias": [],
+"apple": [
+"Tú con Él",
+"Frankie Ruiz"
+]
+},
+{
+"id": 1656823227,
+"familia": "salsa",
+"titulo": "Que Alguien Me Diga",
+"artista": "Gilberto Santa Rosa",
+"alias": [],
+"apple": [
+"Que Alguien Me Diga",
+"Gilberto Santa Rosa"
+]
+},
+{
+"id": 1445663988,
+"familia": "salsa",
+"titulo": "Ven Devórame Otra Vez",
+"artista": "Lalo Rodríguez",
+"alias": [],
+"apple": [
+"Ven Devórame Otra Vez",
+"Lalo Rodríguez"
+]
+},
+{
+"id": 1466317423,
+"familia": "salsa",
+"titulo": "Juanito Alimaña",
+"artista": "Héctor Lavoe",
+"alias": [],
+"apple": [
+"Juanito Alimaña",
+"Willie Colón & Héctor Lavoe"
+]
+},
+{
+"id": 1464288937,
+"familia": "salsa",
+"titulo": "Periódico de Ayer",
+"artista": "Héctor Lavoe",
+"alias": [],
+"apple": [
+"Periódico De Ayer",
+"Héctor Lavoe"
+]
+},
+{
+"id": 1816105264,
+"familia": "salsa",
+"titulo": "Las Caras Lindas",
+"artista": "Ismael Rivera",
+"alias": [],
+"apple": [
+"Las Caras Lindas (Remastered 2025)",
+"Ismael Rivera y Sus Cachimbos"
+]
+},
+{
+"id": 1440793079,
+"familia": "salsa",
+"titulo": "Te Conozco Bien",
+"artista": "Marc Anthony",
+"alias": [],
+"apple": [
+"Te Conozco Bien",
+"Marc Anthony"
+]
+},
+{
+"id": 1464288858,
+"familia": "salsa",
+"titulo": "La Murga",
+"artista": "Willie Colón",
+"alias": [],
+"apple": [
+"La Murga",
+"Willie Colón & Héctor Lavoe"
+]
+},
+{
+"id": 187429633,
+"familia": "merengue",
+"titulo": "Suavemente",
+"artista": "Elvis Crespo",
+"alias": [],
+"apple": [
+"Suavemente",
+"Elvis Crespo"
+]
+},
+{
+"id": 187429849,
+"familia": "merengue",
+"titulo": "Tu Sonrisa",
+"artista": "Elvis Crespo",
+"alias": [],
+"apple": [
+"Tu Sonrisa",
+"Elvis Crespo"
+]
+},
+{
+"id": 19468966,
+"familia": "merengue",
+"titulo": "La Bilirrubina",
+"artista": "Juan Luis Guerra",
+"alias": [],
+"apple": [
+"La Bilirrubina",
+"Juan Luis Guerra 4.40"
+]
+},
+{
+"id": 1560870092,
+"familia": "merengue",
+"titulo": "Ojalá Que Llueva Café",
+"artista": "Juan Luis Guerra",
+"alias": [],
+"apple": [
+"Ojalá Que Llueva Café",
+"Juan Luis Guerra"
+]
+},
+{
+"id": 1560870150,
+"familia": "merengue",
+"titulo": "El Niágara en Bicicleta",
+"artista": "Juan Luis Guerra",
+"alias": [],
+"apple": [
+"El Níagara en Bicicleta",
+"Juan Luis Guerra"
+]
+},
+{
+"id": 1526555069,
+"familia": "merengue",
+"titulo": "La Cosquillita",
+"artista": "Juan Luis Guerra",
+"alias": [],
+"apple": [
+"La Cosquillita",
+"Juan Luis Guerra 4.40"
+]
+},
+{
+"id": 1526558385,
+"familia": "merengue",
+"titulo": "La Dueña del Swing",
+"artista": "Los Hermanos Rosario",
+"alias": [],
+"apple": [
+"La Dueña del Swing",
+"Los Hermanos Rosario"
+]
+},
+{
+"id": 1526584450,
+"familia": "merengue",
+"titulo": "Morena Ven",
+"artista": "Los Hermanos Rosario",
+"alias": [],
+"apple": [
+"Morena Ven",
+"Los Hermanos Rosario"
+]
+},
+{
+"id": 1551201905,
+"familia": "merengue",
+"titulo": "El Jardinero",
+"artista": "Wilfrido Vargas",
+"alias": [],
+"apple": [
+"El Jardinero",
+"Wilfrido Vargas"
+]
+},
+{
+"id": 1445571397,
+"familia": "merengue",
+"titulo": "El Baile del Perrito",
+"artista": "Wilfrido Vargas",
+"alias": [],
+"apple": [
+"El Baile del Perrito",
+"Wilfrido Vargas"
+]
+},
+{
+"id": 1526511738,
+"familia": "merengue",
+"titulo": "Abusadora",
+"artista": "Wilfrido Vargas",
+"alias": [],
+"apple": [
+"Abusadora...!",
+"Wilfrido Vargas & Sandy Reyes"
+]
+},
+{
+"id": 20842031,
+"familia": "merengue",
+"titulo": "Pégame Tu Vicio",
+"artista": "Eddy Herrera",
+"alias": [],
+"apple": [
+"Pegame Tu Vicio",
+"Eddy Herrera"
+]
+},
+{
+"id": 20845970,
+"familia": "merengue",
+"titulo": "El Tiburón",
+"artista": "Proyecto Uno",
+"alias": [],
+"apple": [
+"El Tiburón",
+"Proyecto Uno"
+]
+},
+{
+"id": 1445774595,
+"familia": "orquestas",
+"titulo": "Año Nuevo",
+"artista": "Billo's Caracas Boys",
+"alias": [
+"año nuevo vida nueva"
+],
+"apple": [
+"Año Nuevo",
+"Billo's Caracas Boys"
+]
+},
+{
+"id": 1167055725,
+"familia": "orquestas",
+"titulo": "Cinco Pa' las Doce",
+"artista": "Néstor Zavarce",
+"alias": [
+"faltan cinco pa las doce"
+],
+"apple": [
+"Cinco Pa' las Doce",
+"Néstor Zavarce"
+]
+},
+{
+"id": 6845560537,
+"familia": "orquestas",
+"titulo": "La Pollera Colorá",
+"artista": "Los Melódicos",
+"alias": [],
+"apple": [
+"La Pollera Colorá",
+"Los Melódicos & Manolo Monterrey"
+]
+},
+{
+"id": 1654516564,
+"familia": "orquestas",
+"titulo": "Yo Tenía Mi Cafetal",
+"artista": "Los Melódicos",
+"alias": [
+"mi cafetal"
+],
+"apple": [
+"Yo Tenía Mi Cafetal",
+"Los Melódicos"
+]
+},
+{
+"id": 1869707032,
+"familia": "orquestas",
+"titulo": "La Grey Zuliana",
+"artista": "Ricardo Aguirre",
+"alias": [],
+"apple": [
+"La Grey Zuliana",
+"Ricardo Aguirre"
+]
+},
+{
+"id": 1477522894,
+"familia": "orquestas",
+"titulo": "Epa Isidoro",
+"artista": "Billo's Caracas Boys",
+"alias": [],
+"apple": [
+"Epa Isidoro",
+"Billo's Caracas Boys"
+]
+},
+{
+"id": 1472691259,
+"familia": "orquestas",
+"titulo": "Mosaico de Billo",
+"artista": "Billo's Caracas Boys",
+"alias": [],
+"apple": [
+"Mosaico",
+"Billo's Caracas Boys"
+]
+},
+{
+"id": 1776732471,
+"familia": "orquestas",
+"titulo": "La Colegiala",
+"artista": "Los Melódicos",
+"alias": [],
+"apple": [
+"La Colegiala",
+"Los Melódicos"
+]
+},
+{
+"id": 1492786640,
+"familia": "orquestas",
+"titulo": "Caballo Viejo",
+"artista": "Simón Díaz",
+"alias": [],
+"apple": [
+"Caballo Viejo",
+"Simón Díaz"
+]
+},
+{
+"id": 1467208828,
+"familia": "orquestas",
+"titulo": "Moliendo Café",
+"artista": "Hugo Blanco",
+"alias": [],
+"apple": [
+"Moliendo Café",
+"Hugo Blanco"
+]
+},
+{
+"id": 1502953041,
+"familia": "orquestas",
+"titulo": "Alma Llanera",
+"artista": "Simón Díaz",
+"alias": [],
+"apple": [
+"Alma Llanera",
+"Simón Díaz"
+]
+},
+{
+"id": 1698306992,
+"familia": "orquestas",
+"titulo": "Venezuela",
+"artista": "Ilan Chester",
+"alias": [],
+"apple": [
+"Venezuela",
+"Ilan Chester"
+]
+},
+{
+"id": 415362242,
+"familia": "orquestas",
+"titulo": "El Burrito Sabanero",
+"artista": "Hugo Blanco",
+"alias": [],
+"apple": [
+"El Burrito Sabanero",
+"Hugo Blanco"
+]
+},
+{
+"id": 1495477186,
+"familia": "orquestas",
+"titulo": "Compadre Pedro Juan",
+"artista": "Billo's Caracas Boys",
+"alias": [],
+"apple": [
+"Compadre Pedro Juan",
+"Billo's Caracas Boys"
+]
+},
+{
+"id": 1834217553,
+"familia": "baladas",
+"titulo": "Bésame Mucho",
+"artista": "Trío Los Panchos",
+"alias": [],
+"apple": [
+"Besame Mucho",
+"Los Panchos"
+]
+},
+{
+"id": 1148995282,
+"familia": "baladas",
+"titulo": "Sabor a Mí",
+"artista": "Eydie Gormé & Trío Los Panchos",
+"alias": [],
+"apple": [
+"Sabor a Mí (feat. Los Panchos)",
+"Eydie Gorme"
+]
+},
+{
+"id": 253316408,
+"familia": "baladas",
+"titulo": "Contigo Aprendí",
+"artista": "Armando Manzanero",
+"alias": [],
+"apple": [
+"Contigo Aprendí",
+"Armando Manzanero"
+]
+},
+{
+"id": 323476133,
+"familia": "baladas",
+"titulo": "La Vida Sigue Igual",
+"artista": "Julio Iglesias",
+"alias": [],
+"apple": [
+"La Vida Sigue Igual",
+"Julio Iglesias"
+]
+},
+{
+"id": 160365432,
+"familia": "baladas",
+"titulo": "Soy un Truhán, Soy un Señor",
+"artista": "Julio Iglesias",
+"alias": [],
+"apple": [
+"Soy un Truhán, Soy un Señor",
+"Julio Iglesias"
+]
+},
+{
+"id": 1440771654,
+"familia": "baladas",
+"titulo": "Libre",
+"artista": "Nino Bravo",
+"alias": [],
+"apple": [
+"Libre",
+"Nino Bravo & Juan Carlos Calderón"
+]
+},
+{
+"id": 1442443569,
+"familia": "baladas",
+"titulo": "Un Beso y una Flor",
+"artista": "Nino Bravo",
+"alias": [],
+"apple": [
+"Un Beso y una Flor",
+"Nino Bravo"
+]
+},
+{
+"id": 695789671,
+"familia": "baladas",
+"titulo": "Escándalo",
+"artista": "Raphael",
+"alias": [],
+"apple": [
+"Escándalo",
+"Raphael"
+]
+},
+{
+"id": 734819808,
+"familia": "baladas",
+"titulo": "Mi Gran Noche",
+"artista": "Raphael",
+"alias": [],
+"apple": [
+"Mi Gran Noche",
+"Raphael"
+]
+},
+{
+"id": 313154080,
+"familia": "baladas",
+"titulo": "Vivir Así Es Morir de Amor",
+"artista": "Camilo Sesto",
+"alias": [],
+"apple": [
+"Vivir Así Es Morir de Amor",
+"Camilo Sesto"
+]
+},
+{
+"id": 404383620,
+"familia": "baladas",
+"titulo": "El Triste",
+"artista": "José José",
+"alias": [],
+"apple": [
+"El Triste",
+"José José"
+]
+},
+{
+"id": 1592349440,
+"familia": "baladas",
+"titulo": "Querida",
+"artista": "Juan Gabriel",
+"alias": [],
+"apple": [
+"Querida",
+"Juan Gabriel"
+]
+},
+{
+"id": 322289901,
+"familia": "baladas",
+"titulo": "Amor Eterno",
+"artista": "Rocío Dúrcal",
+"alias": [],
+"apple": [
+"Amor Eterno",
+"Rocío Dúrcal"
+]
+},
+{
+"id": 1887829557,
+"familia": "baladas",
+"titulo": "Gavilán o Paloma",
+"artista": "Pablo Abraira",
+"alias": [],
+"apple": [
+"Gavilán O Paloma",
+"Pablo Abraira"
+]
+},
+{
+"id": 1629786270,
+"familia": "baladas",
+"titulo": "Eres Tú",
+"artista": "Mocedades",
+"alias": [],
+"apple": [
+"Eres Tu",
+"Mocedades"
+]
+},
+{
+"id": 1445333948,
+"familia": "italianas",
+"titulo": "Nel blu dipinto di blu",
+"artista": "Domenico Modugno",
+"alias": [
+"volare"
+],
+"apple": [
+"Nel Blu Dipinto Di Blu (Volare)",
+"Domenico Modugno"
+]
+},
+{
+"id": 266656396,
+"familia": "italianas",
+"titulo": "Il mondo",
+"artista": "Jimmy Fontana",
+"alias": [],
+"apple": [
+"Il Mondo",
+"Jimmy Fontana"
+]
+},
+{
+"id": 1775198614,
+"familia": "italianas",
+"titulo": "Azzurro",
+"artista": "Adriano Celentano",
+"alias": [],
+"apple": [
+"Azzurro (Remastered)",
+"Adriano Celentano"
+]
+},
+{
+"id": 1607019992,
+"familia": "italianas",
+"titulo": "Felicità",
+"artista": "Al Bano & Romina Power",
+"alias": [],
+"apple": [
+"Felicità",
+"Al Bano & Romina Power"
+]
+},
+{
+"id": 1612208595,
+"familia": "italianas",
+"titulo": "Ti amo",
+"artista": "Umberto Tozzi",
+"alias": [],
+"apple": [
+"Ti amo",
+"Umberto Tozzi"
+]
+},
+{
+"id": 1612208065,
+"familia": "italianas",
+"titulo": "Gloria",
+"artista": "Umberto Tozzi",
+"alias": [],
+"apple": [
+"Gloria",
+"Umberto Tozzi"
+]
+},
+{
+"id": 1329256166,
+"familia": "italianas",
+"titulo": "L'italiano",
+"artista": "Toto Cutugno",
+"alias": [],
+"apple": [
+"L'italiano",
+"Toto Cutugno"
+]
+},
+{
+"id": 302109522,
+"familia": "italianas",
+"titulo": "Sarà perché ti amo",
+"artista": "Ricchi e Poveri",
+"alias": [],
+"apple": [
+"Sarà Perché Ti Amo",
+"Ricchi & Poveri"
+]
+},
+{
+"id": 581147734,
+"familia": "italianas",
+"titulo": "Tu vuò fà l'americano",
+"artista": "Renato Carosone",
+"alias": [],
+"apple": [
+"Tu vuo' fa l'americano",
+"Renato Carosone"
+]
+},
+{
+"id": 1440845105,
+"familia": "italianas",
+"titulo": "Con te partirò",
+"artista": "Andrea Bocelli",
+"alias": [],
+"apple": [
+"Con Te Partiro",
+"Andrea Bocelli"
+]
+},
+{
+"id": 255414418,
+"familia": "italianas",
+"titulo": "Caruso",
+"artista": "Lucio Dalla",
+"alias": [],
+"apple": [
+"Caruso",
+"Lucio Dalla"
+]
+},
+{
+"id": 557267743,
+"familia": "italianas",
+"titulo": "Più bella cosa",
+"artista": "Eros Ramazzotti",
+"alias": [],
+"apple": [
+"Più Bella Cosa",
+"Eros Ramazzotti"
+]
+},
+{
+"id": 42235101,
+"familia": "italianas",
+"titulo": "La solitudine",
+"artista": "Laura Pausini",
+"alias": [],
+"apple": [
+"La Solitudine",
+"Laura Pausini"
+]
+},
+{
+"id": 916135134,
+"familia": "italianas",
+"titulo": "Quando quando quando",
+"artista": "Tony Renis",
+"alias": [],
+"apple": [
+"Quando quando quando",
+"Tony Renis"
+]
+},
+{
+"id": 1556335175,
+"familia": "francesas",
+"titulo": "La vie en rose",
+"artista": "Édith Piaf",
+"alias": [],
+"apple": [
+"La Vie En Rose",
+"Édith Piaf"
+]
+},
+{
+"id": 1838936734,
+"familia": "francesas",
+"titulo": "Non, je ne regrette rien",
+"artista": "Édith Piaf",
+"alias": [],
+"apple": [
+"Non, Je Ne Regrette Rien",
+"Édith Piaf"
+]
+},
+{
+"id": 311331447,
+"familia": "francesas",
+"titulo": "Les Champs-Élysées",
+"artista": "Joe Dassin",
+"alias": [],
+"apple": [
+"Les Champs-Élysées",
+"Joe Dassin"
+]
+},
+{
+"id": 275368169,
+"familia": "francesas",
+"titulo": "Et si tu n'existais pas",
+"artista": "Joe Dassin",
+"alias": [],
+"apple": [
+"Et si tu n'existais pas",
+"Joe Dassin"
+]
+},
+{
+"id": 899902734,
+"familia": "francesas",
+"titulo": "Ne me quitte pas",
+"artista": "Jacques Brel",
+"alias": [],
+"apple": [
+"Ne Me Quitte Pas",
+"Jacques Brel"
+]
+},
+{
+"id": 1743413442,
+"familia": "francesas",
+"titulo": "La bohème",
+"artista": "Charles Aznavour",
+"alias": [],
+"apple": [
+"La bohème",
+"Charles Aznavour"
+]
+},
+{
+"id": 1443781791,
+"familia": "francesas",
+"titulo": "Comme d'habitude",
+"artista": "Claude François",
+"alias": [],
+"apple": [
+"Comme d'habitude",
+"Claude François"
+]
+},
+{
+"id": 1614669014,
+"familia": "francesas",
+"titulo": "Alexandrie Alexandra",
+"artista": "Claude François",
+"alias": [],
+"apple": [
+"Alexandrie Alexandra",
+"Claude François"
+]
+},
+{
+"id": 693461512,
+"familia": "francesas",
+"titulo": "Je veux",
+"artista": "Zaz",
+"alias": [],
+"apple": [
+"Je veux",
+"ZAZ"
+]
+},
+{
+"id": 1445166906,
+"familia": "francesas",
+"titulo": "Papaoutai",
+"artista": "Stromae",
+"alias": [],
+"apple": [
+"Papaoutai",
+"Stromae"
+]
+},
+{
+"id": 1444872841,
+"familia": "francesas",
+"titulo": "Alors on danse",
+"artista": "Stromae",
+"alias": [],
+"apple": [
+"Alors on danse",
+"Stromae"
+]
+},
+{
+"id": 1440830407,
+"familia": "francesas",
+"titulo": "Dernière danse",
+"artista": "Indila",
+"alias": [],
+"apple": [
+"Dernière danse",
+"Indila"
+]
+},
+{
+"id": 1868642409,
+"familia": "francesas",
+"titulo": "Tous les cris les S.O.S.",
+"artista": "Daniel Balavoine",
+"alias": [],
+"apple": [
+"Tous les cris les S.O.S.",
+"Daniel Balavoine"
+]
+},
+{
+"id": 1472098086,
+"familia": "peques",
+"titulo": "Hakuna Matata",
+"artista": "El Rey León",
+"alias": [
+"El Rey León"
+],
+"apple": [
+"Hakuna Matata",
+"Oscar Mas, Miguel Ángel Jenner, Tomás Roca de Viñals & Manu Pilas"
+]
+},
+{
+"id": 1440622189,
+"familia": "peques",
+"titulo": "¡Suéltalo!",
+"artista": "Frozen",
+"alias": [
+"Suéltalo",
+"Frozen",
+"Libre soy"
+],
+"apple": [
+"¡Sueltalo!",
+"Gisela"
+]
+},
+{
+"id": 1468161817,
+"familia": "peques",
+"titulo": "Hay un amigo en mí",
+"artista": "Toy Story",
+"alias": [
+"Toy Story"
+],
+"apple": [
+"Hay un amigo en mí",
+"Jose Maria Guzman"
+]
+},
+{
+"id": 1688257794,
+"familia": "peques",
+"titulo": "Bajo el mar",
+"artista": "La Sirenita",
+"alias": [
+"La Sirenita"
+],
+"apple": [
+"Bajo el mar",
+"Rone Reinoso & Elenco - La Sirenita"
+]
+},
+{
+"id": 1440640119,
+"familia": "peques",
+"titulo": "Qué hay más allá",
+"artista": "Vaiana",
+"alias": [
+"Vaiana",
+"Moana"
+],
+"apple": [
+"Qué hay más allá",
+"María Parrado"
+]
+},
+{
+"id": 1440640224,
+"familia": "peques",
+"titulo": "La Bella y la Bestia",
+"artista": "La Bella y la Bestia",
+"alias": [],
+"apple": [
+"La Bella y La Bestia",
+"Bely Basarte"
+]
+},
+{
+"id": 1460036863,
+"familia": "peques",
+"titulo": "Un mundo ideal",
+"artista": "Aladdín",
+"alias": [
+"Aladdín"
+],
+"apple": [
+"Un Mundo Ideal",
+"Miguel Morant & Angela Aloy"
+]
+},
+{
+"id": 724238669,
+"familia": "peques",
+"titulo": "Busca lo más vital",
+"artista": "El Libro de la Selva",
+"alias": [
+"El libro de la selva"
+],
+"apple": [
+"Busca Lo Mas Vital",
+"Fernando García Baró & Jordi Vila"
+]
+},
+{
+"id": 283417866,
+"familia": "peques",
+"titulo": "Soy una taza",
+"artista": "CantaJuego",
+"alias": [
+"Cantajuegos"
+],
+"apple": [
+"Soy una Taza",
+"CantaJuego"
+]
+},
+{
+"id": 1339123856,
+"familia": "peques",
+"titulo": "El baile del gorila",
+"artista": "Melody",
+"alias": [],
+"apple": [
+"El Baile del Gorila",
+"Melody"
+]
+},
+{
+"id": 586193261,
+"familia": "peques",
+"titulo": "Pollito Pío",
+"artista": "Pulcino Pio",
+"alias": [
+"Pollito pío"
+],
+"apple": [
+"El pollito pio (Radio Edit)",
+"Pulcino Pio"
+]
+},
+{
+"id": 1659936145,
+"familia": "peques",
+"titulo": "Baby Shark",
+"artista": "Pinkfong",
+"alias": [],
+"apple": [
+"Baby Shark",
+"Pinkfong"
+]
+},
+{
+"id": 1061353302,
+"familia": "peques",
+"titulo": "Happy",
+"artista": "Pharrell Williams",
+"alias": [],
+"apple": [
+"Happy (From \"Despicable Me 2\")",
+"Pharrell Williams"
+]
+},
+{
+"id": 1110121977,
+"familia": "peques",
+"titulo": "Can't Stop the Feeling!",
+"artista": "Justin Timberlake",
+"alias": [
+"Can't stop the feeling",
+"Trolls"
+],
+"apple": [
+"CAN'T STOP THE FEELING! (Original Song From DreamWorks Animation's \"TROLLS\")",
+"Justin Timberlake"
+]
+},
+{
+"id": 1445888394,
+"familia": "peques",
+"titulo": "Shake It Off",
+"artista": "Taylor Swift",
+"alias": [],
+"apple": [
+"Shake It Off",
+"Taylor Swift"
+]
+},
+{
+"id": 370711731,
+"familia": "peques",
+"titulo": "Waka Waka (Esto es África)",
+"artista": "Shakira",
+"alias": [
+"Waka waka"
+],
+"apple": [
+"Waka Waka (Esto es Africa) [feat. Freshlyground]",
+"Shakira"
+]
+},
+{
+"id": 1607034574,
+"familia": "peques",
+"titulo": "No se habla de Bruno",
+"artista": "Encanto",
+"alias": [],
+"apple": [
+"No Se Habla de Bruno",
+"Faty Crespo & Ricardo Padua"
+]
+},
+{
+"id": 1173529959,
+"familia": "peques",
+"titulo": "La Vaca Lola",
+"artista": "Toy Cantando",
+"alias": [],
+"apple": [
+"La Vaca Lola",
+"Toy Cantando"
+]
+},
+{
+"id": 1167657993,
+"familia": "peques",
+"titulo": "Los Pollitos Dicen",
+"artista": "Toy Cantando",
+"alias": [],
+"apple": [
+"Los Pollitos Dicen",
+"Toy Cantando"
+]
+}
+]
+}

@@ -71,8 +71,9 @@ public class Servidor {
                 if (!n.isUp() || n.isLoopback()) continue;
                 for (InetAddress a : Collections.list(n.getInetAddresses()))
                     if (a instanceof Inet4Address && a.isSiteLocalAddress()) {
-                        if (n.getName().startsWith("wlan") || n.getName().startsWith("eth")) return a.getHostAddress();
-                        otra = a.getHostAddress();
+                        // Primero el cable: al encenderse, la tele a veces tiene un momento la wifi con otra dirección.
+                        if (n.getName().startsWith("eth")) return a.getHostAddress();
+                        if (otra == null || n.getName().startsWith("wlan")) otra = a.getHostAddress();
                     }
             }
         } catch (SocketException ignored) { }

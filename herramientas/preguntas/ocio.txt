@@ -1,0 +1,87 @@
+# pregunta | buena | mala | mala | mala | curiosidad (opcional)
+¿Cómo se llama el muñeco de nieve de «Frozen»? | Olaf | Sven | Kristoff | Hans | Sven es el reno.
+¿Cómo se llama el pez payaso que se pierde en «Buscando a Nemo»? | Nemo | Marlin | Dory | Gill | Marlin es su padre.
+¿Cómo se llama el vaquero de «Toy Story»? | Woody | Buzz | Jessie | Andy
+¿Qué frase dice siempre Buzz Lightyear? | Hasta el infinito y más allá | Que la fuerza te acompañe | Volveré | Hakuna matata
+¿Qué significa «Hakuna matata», según «El Rey León»? | Vive y sé feliz | Hasta luego | Buen provecho | Tengo hambre
+¿Cómo se llama el padre de Simba? | Mufasa | Scar | Rafiki | Timón
+¿Qué animal es Dumbo? | Elefante | Ratón | Ciervo | Perro
+¿Cómo se llama el ratón más famoso de Disney? | Mickey | Jerry | Speedy | Stuart
+¿Qué personaje de cuento pierde un zapato de cristal? | Cenicienta | Blancanieves | Bella | Aurora
+¿Cuántos enanitos acompañan a Blancanieves? | Siete | Cinco | Seis | Ocho
+¿Qué saga de películas tiene a Darth Vader? | Star Wars | Star Trek | Dune | Alien
+¿Cómo se llama el mago protagonista de una famosa saga de libros y películas? | Harry Potter | Gandalf | Merlín | Dumbledore
+¿Qué actor interpretó a Jack en «Titanic»? | Leonardo DiCaprio | Brad Pitt | Tom Cruise | Johnny Depp
+¿Qué director rodó «Parque Jurásico» y «E.T.»? | Steven Spielberg | George Lucas | James Cameron | Ridley Scott
+¿Qué director español ganó el Óscar por «Todo sobre mi madre»? | Pedro Almodóvar | Alejandro Amenábar | Fernando Trueba | J. A. Bayona
+¿Qué actor español ganó un Óscar por «No es país para viejos»? | Javier Bardem | Antonio Banderas | Jordi Mollà | Eduardo Noriega
+¿Qué actriz española ganó un Óscar por «Vicky Cristina Barcelona»? | Penélope Cruz | Maribel Verdú | Paz Vega | Elsa Pataky
+¿Qué gato animado viste botas en «Shrek 2»? | El Gato con Botas | Garfield | Silvestre | Tom
+¿De qué color es Shrek? | Verde | Azul | Marrón | Gris
+¿Cómo se llama el superhéroe que es un hombre murciélago? | Batman | Spiderman | Superman | Iron Man
+¿De qué planeta viene Superman? | Krypton | Marte | Tatooine | Vulcano
+¿Qué superhéroe lanza telarañas? | Spiderman | Batman | Hulk | Thor
+¿Qué superhéroe usa un martillo llamado Mjölnir? | Thor | Hulk | Capitán América | Iron Man
+¿Qué grupo británico cantaba «Yellow Submarine»? | The Beatles | The Rolling Stones | Queen | Oasis
+¿Qué cantante era conocido como el Rey del Pop? | Michael Jackson | Elvis Presley | Prince | Freddie Mercury
+¿Qué cantante era conocido como el Rey del Rock and Roll? | Elvis Presley | Michael Jackson | Chuck Berry | Little Richard
+¿Quién era el cantante de Queen? | Freddie Mercury | Brian May | Mick Jagger | Elton John
+¿Qué canción de Queen dura casi seis minutos y mezcla ópera y rock? | Bohemian Rhapsody | We Will Rock You | Somebody to Love | Don't Stop Me Now
+¿Qué grupo sueco ganó Eurovisión con «Waterloo»? | ABBA | Roxette | Europe | Ace of Base
+¿Qué canción ganó Eurovisión para España por primera vez? | La, la, la | Vivo cantando | Eres tú | Bailar pegados | Massiel la cantó en 1968.
+¿Qué cantante española representó a España en Eurovisión 2022 con «SloMo»? | Chanel | Rosalía | Blanca Paloma | Rigoberta Bandini | Quedó tercera.
+¿Qué cantante catalana publicó el disco «Motomami»? | Rosalía | Aitana | Lola Indigo | Bad Gyal
+¿Qué cantante puertorriqueño cantaba «Despacito» con Daddy Yankee? | Luis Fonsi | Bad Bunny | Ricky Martin | Chayanne
+¿Qué grupo de chicos coreanos es el más famoso del mundo? | BTS | Big Bang | EXO | Seventeen
+¿Qué cantante estadounidense publicó el disco «1989» y hizo la gira «The Eras Tour»? | Taylor Swift | Katy Perry | Lady Gaga | Ariana Grande
+¿Qué cantante colombiana canta «Hips Don't Lie»? | Shakira | Karol G | Thalía | Paulina Rubio
+¿De qué país es el grupo Los Amigos Invisibles? | Venezuela | Colombia | México | España
+¿Qué serie de dibujos tiene una familia amarilla que vive en Springfield? | Los Simpson | Padre de familia | Futurama | South Park
+¿Cómo se llama el hijo travieso de los Simpson? | Bart | Homer | Lisa | Maggie
+¿Qué famoso programa de televisión de concurso presentaba Chicho Ibáñez Serrador con la calabaza Ruperta? | Un, dos, tres | El precio justo | Saber y ganar | Pasapalabra
+¿Qué concurso de la tele tiene «El Rosco»? | Pasapalabra | Saber y ganar | Cifras y letras | Atrapa un millón
+¿Qué programa de talentos musical nació en España en 2001 en TVE? | Operación Triunfo | La Voz | Factor X | Tu cara me suena
+¿Qué serie española trata sobre un atraco a la Fábrica de Moneda y Timbre? | La casa de papel | Élite | Vis a vis | El Ministerio del Tiempo
+¿Qué serie de Netflix va de unos niños, un laboratorio y el «Mundo del Revés»? | Stranger Things | Dark | Los Goonies | The OA
+¿En qué serie española de los 80 estaba el pescador Chanquete? | Verano azul | Los Serrano | Farmacia de guardia | Médico de familia | ¡Chanquete ha muerto!
+¿Qué serie de TVE cuenta la vida de los Alcántara desde 1968? | Cuéntame cómo pasó | Los Serrano | Aquí no hay quien viva | Amar en tiempos revueltos | Se emitió de 2001 a 2023.
+¿En qué serie española vivían en el número 21 de la calle Desengaño? | Aquí no hay quien viva | La que se avecina | 7 vidas | Los Serrano
+¿Qué saga de películas tiene un anillo que hay que destruir en el Monte del Destino? | El señor de los anillos | Harry Potter | Narnia | Star Wars
+¿Cómo se llama el robot pequeño y redondo de Star Wars que pita? | R2-D2 | C-3PO | BB-8 | Wall-E
+¿Qué película de Pixar trata sobre las emociones dentro de la cabeza de una niña? | Del revés | Soul | Coco | Up
+¿Qué película de Pixar transcurre en el Día de Muertos de México? | Coco | Encanto | Elemental | Luca
+¿Qué película de Disney transcurre en una casa mágica en Colombia? | Encanto | Coco | Moana | Raya
+¿Cómo se llama la princesa de «Frozen» con poderes de hielo? | Elsa | Anna | Rapunzel | Moana
+¿Qué personaje dice «Que la fuerza te acompañe»? | Los Jedi de Star Wars | Los magos de Hogwarts | Los Vengadores | Los Pitufos
+¿De qué color son los Pitufos? | Azul | Verde | Amarillo | Rojo
+¿Qué videojuego tiene a un fontanero italiano con bigote? | Super Mario | Sonic | Zelda | Pac-Man
+¿Qué animal es Sonic? | Erizo | Zorro | Ardilla | Puercoespín
+¿Qué videojuego consiste en encajar piezas que caen? | Tetris | Pac-Man | Minecraft | Candy Crush | Lo inventó un ruso en 1984.
+¿Qué videojuego de bloques permite construir mundos enteros? | Minecraft | Roblox | Fortnite | Lego Worlds
+¿Qué personaje amarillo come puntos y huye de fantasmas? | Pac-Man | Pikachu | Bob Esponja | Kirby
+¿Qué Pokémon es el más famoso, amarillo y eléctrico? | Pikachu | Charmander | Bulbasaur | Squirtle
+¿Dónde vive Bob Esponja? | En una piña bajo el mar | En una roca | En una concha | En un barco hundido
+¿Qué famosa muñeca nació en 1959? | Barbie | Nancy | Chabel | Barriguitas
+¿Qué juguete de piezas danés se llama así por «jugar bien»? | Lego | Playmobil | Meccano | Tente | Viene del danés «leg godt».
+¿Qué película de 2023 sobre una muñeca famosa protagonizó Margot Robbie? | Barbie | Polly Pocket | Wonder Woman | Mujercitas
+¿Qué cantante británica canta «Rolling in the Deep» y «Hello»? | Adele | Amy Winehouse | Dua Lipa | Ed Sheeran
+¿Qué cantante inglés tiene canciones como «Shape of You»? | Ed Sheeran | Harry Styles | Sam Smith | Lewis Capaldi
+¿Qué instrumento toca un baterista? | Batería | Bajo | Guitarra | Teclado
+¿Qué dúo venezolano cantaba «Mi niña bonita»? | Chino y Nacho | Ha*Ash | Jesse & Joy | Sin Bandera | Ganaron un Grammy Latino en 2011.
+¿Qué cantante español canta «Corazón partío»? | Alejandro Sanz | David Bisbal | Pablo Alborán | Melendi
+¿Qué cantante almeriense salió de Operación Triunfo y canta «Ave María»? | David Bisbal | David Bustamante | Chenoa | Álex Ubago
+¿Cómo se llama el arqueólogo de una saga de películas animadas españolas? | Tadeo Jones | Indiana Jones | Lara Croft | Nathan Drake
+¿Qué película española de Navidad de 2019 sobre un cartero ganó el BAFTA? | Klaus | Tadeo Jones | Planet 51 | Buñuel en el laberinto
+¿Qué saga de películas tiene coches que hablan, con Rayo McQueen? | Cars | Aviones | Transformers | Fast & Furious
+¿Qué película tiene a un ogro verde y un burro que habla mucho? | Shrek | Madagascar | Ice Age | Kung Fu Panda
+¿En qué película un niño se queda solo en casa en Navidad? | Solo en casa | Elf | Polar Express | Jumanji
+¿Qué personaje de los Muppets es una rana verde? | Gustavo | Peggy | Coco | Animal
+¿Qué personaje de Barrio Sésamo come galletas sin parar? | El Monstruo de las Galletas | Elmo | Coco | Epi
+¿Cómo se llamaban los dos amigos de Barrio Sésamo, uno alto y otro bajo? | Epi y Blas | Zipi y Zape | Pin y Pon | Tom y Jerry
+¿Qué payasos de la tele cantaban «¿Cómo están ustedes?»? | Gaby, Fofó y Miliki | Los Lunnis | Los Fruitis | Los Pitufos
+¿Qué serie de dibujos daba la vuelta al mundo en 80 días con un león de protagonista? | La vuelta al mundo de Willy Fog | D'Artacán | David el Gnomo | Heidi
+¿Qué serie de dibujos españoles era sobre un mosquetero perro? | D'Artacán y los tres mosqueperros | Willy Fog | Ruy, el pequeño Cid | David el Gnomo
+¿En qué serie de dibujos una niña vive con su abuelo en los Alpes? | Heidi | Marco | Pippi | Candy Candy
+¿De qué país son telenovelas como «Cristal» y «Kassandra»? | Venezuela | México | Colombia | Argentina
+¿Qué banda española cantaba «Sufre mamón»? | Hombres G | Mecano | Los Secretos | Los Ronaldos
+¿Qué grupo de Ana Torroja, Nacho y José María Cano cantaba «Hijo de la Luna»? | Mecano | Hombres G | La Oreja de Van Gogh | Presuntos Implicados

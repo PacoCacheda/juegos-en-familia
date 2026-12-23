@@ -18,11 +18,13 @@ teníamos, así que hice los nuestros.
 | **Garabatos** | Dibujar y adivinar. Palabras por familias y en tres niveles. Los niños juegan con imagen y más tiempo, y los más pequeños pintan sin puntos. |
 | **Borrones** | Una imagen aparece poco a poco y gana quien antes grita qué es. Cada casa pone sus imágenes. |
 | **Fotomatón** | Fotos con el móvil que salen en la tele con marco. Hay una ruleta de retos. Sin puntos. |
+| **¿Qué suena?** | Suena un trocito de canción y gana quien antes la adivina. Se pulsa en el móvil y se contesta hablando al mando de la tele (o a un iPad), o escribiéndolo. |
+| **¿Quién sabe más?** | Preguntas en la tele, que las lee en voz alta, y todos contestan a la vez con botones de colores en el móvil. Cuanto antes, más puntos. |
 | **Juegos en familia** | La pantalla de la tele que los reúne. Si se instala otro juego, aparece solo. |
 
 ## Cómo se juega
 
-Cada animación muestra la tele y el mando uno junto al otro. Los nombres, los dibujos y la «foto» son inventados.
+Cada animación muestra la tele y el mando uno junto al otro. Los nombres, los dibujos y la «foto» son inventados, y las carátulas de los discos están tapadas.
 
 **Juegos en familia**: el menú de la tele; se elige con el mando y se abre con OK. *(Recreado a partir del código: es una pantalla nativa de Android que no se puede grabar desde fuera.)*
 
@@ -39,6 +41,14 @@ Cada animación muestra la tele y el mando uno junto al otro. Los nombres, los d
 **Fotomatón**: foto con el móvil, sale con marco en la tele, y una ruleta de retos.
 
 ![El Fotomatón](docs/fotomaton.gif)
+
+**¿Qué suena?**: la canción suena a trocitos (1, 3, 7 y 30 segundos); quien la sabe pulsa en su móvil, coge el mando de la tele, pulsa OK y la dice.
+
+![Una partida de ¿Qué suena?](docs/que_suena.gif)
+
+**¿Quién sabe más?**: la tele lee la pregunta y todos contestan a la vez desde el móvil; al final, podio.
+
+![Una partida de ¿Quién sabe más?](docs/quien_sabe.gif)
 
 ## Cómo funciona
 
@@ -57,19 +67,29 @@ un código y se abre una página.
 
 - **Primero la mecánica, luego la pantalla, luego el código.** Cada juego se acordó por escrito y en un guion de pantallas
   antes de programarlo.
-- **Nadie mira su móvil.** En los juegos hay un solo mando que se pasa, y el resto mira la tele y grita.
+- **Se mira la tele, no el móvil.** En Garabatos y Borrones hay un solo mando que se pasa. En ¿Qué suena? y ¿Quién sabe más? cada uno
+  tiene su móvil, pero solo para pulsar: la canción, la pregunta y los marcadores están en la tele.
 - **La tele no sabe la palabra.** En Garabatos no la recibe mientras está en juego, así que no puede enseñarla por error.
 - **Que se corte la wifi no estropea la noche.** La partida sigue donde estaba y las fotos esperan en el móvil.
+- **La wifi no quita puntos.** En ¿Quién sabe más? cada móvil cuenta su tiempo desde que le salen los botones, y la tele espera
+  un poco a los que van con retraso.
+- **El micrófono que hay.** Los navegadores solo dan el micrófono a páginas seguras (https), y un móvil cualquiera no se fía de la
+  tele. Por eso en ¿Qué suena? escucha el mando de la tele (que solo abre su micro al pulsar un botón: de ahí el OK) o un iPad
+  al que se le instala un certificado propio una vez. Y siempre se puede escribir.
 - **Medir en el aparato real.** Entre el trazo y la respuesta de la tele pasan 47 ms de mediana en un Mi Box 3 y 33 ms en
   una Sony con Android 12. Son lecturas puntuales, no una prueba de rendimiento.
 
 ## Límites
 
-- Solo se ha probado en un Xiaomi Mi Box 3 (Android 9) y una Sony BRAVIA (Android 12). El Fotomatón, solo en la Sony.
+- Solo se ha probado en un Xiaomi Mi Box 3 (Android 9) y una Sony BRAVIA (Android 12). El Fotomatón, ¿Qué suena? y ¿Quién sabe más?, solo en la Sony.
 - Las páginas van por la red local sin cifrar, así que hay que usarlo en una wifi de confianza. Quien esté en ella puede ver
   y borrar las fotos del Fotomatón.
 - Borrones no trae imágenes. `herramientas/muestra.py` crea tres familias con ilustraciones libres.
 - Los marcos de Fin de año llevan escrito 2027. Se cambian en `herramientas/marcos.py`.
+- ¿Qué suena? usa los trozos de 30 segundos y las carátulas del catálogo público de Apple (sin cuenta). La tele los descarga la
+  primera vez y los guarda, así que esa primera partida necesita internet. Las listas están en `herramientas/canciones/`.
+- Las preguntas de «Repaso del 2026» de ¿Quién sabe más? caducan: hay que rehacerlas cada año en `herramientas/preguntas/`.
+- El certificado del iPad lo crea `herramientas/certificado.sh` en `privado/`, que no se sube.
 
 ## Probarlo en un ordenador
 
@@ -82,12 +102,20 @@ java -cp out/pc Local garabatos     # o borrones
 
 javac -d out/pcf fotomaton/src/com/pacocacheda/fotomaton/Servidor.java pruebas/LocalFotos.java
 java -cp out/pcf LocalFotos out/fotos
+
+javac -d out/pcm musica/src/com/pacocacheda/musica/Servidor.java pruebas/LocalMusica.java
+java -cp out/pcm LocalMusica out/musica-cache
+
+javac -d out/pct trivial/src/com/pacocacheda/trivial/Servidor.java pruebas/LocalTrivial.java
+java -cp out/pct LocalTrivial out/trivial-datos
 ```
 
 | | Tele | Mando |
 |---|---|---|
 | Garabatos y Borrones | `http://localhost:8080/tele` | `http://localhost:8080/` |
 | Fotomatón | `http://localhost:8081/tele` | `http://localhost:8081/` |
+| ¿Qué suena? | `http://localhost:8082/tele` | `http://localhost:8082/` |
+| ¿Quién sabe más? | `http://localhost:8083/tele` | `http://localhost:8083/` |
 
 ## Compilar las apps
 
@@ -102,8 +130,10 @@ instaladas. Los juegos solo se ven entre sí si van firmados con la misma clave.
 
 - `app/`: el motor de Garabatos y Borrones. Las reglas están en `juego.js` y `borrones.js`, sin nada de pantalla.
 - `juegos/`: lo propio de cada app (nombre, portada e iconos).
-- `fotomaton/` y `menu/`: las otras dos apps.
-- `herramientas/`: lo que dibuja los marcos, las portadas y los monstruos, y prepara las imágenes de Borrones.
+- `fotomaton/` y `menu/`: el Fotomatón y el menú.
+- `musica/` y `trivial/`: ¿Qué suena? y ¿Quién sabe más?. Sus reglas están en `reglas.js` de cada una.
+- `herramientas/`: lo que dibuja los marcos, las portadas y los monstruos, prepara las imágenes de Borrones, busca las canciones
+  (`resolver.py`), monta las preguntas (`hacer_preguntas.py`) y la celebración final común (`fiesta.js`).
 - `pruebas/`: reglas con `node --test pruebas/*.test.js` y partidas completas con Playwright y Chrome. `espaldas` es un borrador
   de otro juego que no sale en el menú.
 

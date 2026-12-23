@@ -1,0 +1,107 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>¿Qué suena? · iPad</title><link rel="stylesheet" href="/comun.css"><style>
+body{background:var(--palido);color:var(--tinta);-webkit-tap-highlight-color:transparent}
+#v{min-height:100dvh;max-width:1100px;margin:auto;padding:max(34px,env(safe-area-inset-top)) 34px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+h1{font-size:64px}.gr{font-size:24px;line-height:1.45}.pe{font-size:18px;opacity:.75}
+button,a.b{font:inherit;border:0;border-radius:22px;background:var(--naranja);color:#fff;min-height:70px;padding:10px 34px;font-size:26px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+ol{text-align:left;font-size:22px;line-height:1.5;padding-left:30px;margin:0}ol li{margin-bottom:12px}b.ruta{background:#fff;border-radius:8px;padding:1px 8px}
+.mic{width:190px;height:190px;border-radius:50%;background:var(--pino);display:grid;place-items:center;font-size:90px;transition:box-shadow .2s}
+.mic.oye{box-shadow:0 0 0 22px rgba(255,201,74,.55),0 0 0 46px rgba(255,201,74,.25);animation:late 1s ease-in-out infinite alternate}@keyframes late{to{box-shadow:0 0 0 30px rgba(255,201,74,.45),0 0 0 62px rgba(255,201,74,.15)}}
+.mic.dor{opacity:.45}#dicho{font-size:34px;min-height:46px}
+.mic.pe{width:110px;height:110px;font-size:52px}.fams{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.fams button{background:#fff;color:var(--tinta);border:4px solid transparent;font-size:24px}.fams [aria-pressed=true]{background:#FFE9B5;border-color:var(--naranja)}
+.num{display:flex;align-items:center;gap:16px;font-size:26px}.num button{width:70px;padding:0;background:#fff;color:var(--tinta);font-size:34px}.num b{font-size:34px;min-width:50px}
+.chips span{display:inline-block;background:#fff;border-radius:12px;padding:6px 14px;font-size:22px;margin:0 8px 8px 0}.sec{background:#fff;color:var(--tinta)}.lista{width:100%;max-width:640px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:44px;width:100%;align-items:center;text-align:left}.dos>div{display:flex;flex-direction:column;gap:22px;align-items:flex-start}.dos .fams{grid-template-columns:1fr}ol{max-width:900px}.lista div{display:flex;justify-content:space-between;font-size:28px;padding:8px 16px;border-radius:12px}.lista .yo{background:var(--amarillo)}
+</style></head><body><main id="v"></main><script src="/este.js"></script><script>
+(function () {
+  'use strict';
+  var elegidas = null, total = 10, seguro = false, cierra = false, V = document.getElementById('v'), SR = window.SpeechRecognition || window.webkitSpeechRecognition, E = null, v = 0, hecho = -1, listo = false, voz = null, oyendo = false;
+  function el(t, a) { var e = document.createElement(t), i; for (i in a || {}) if (a[i] == null) continue; else if (i.slice(0, 2) === 'on') e[i] = a[i]; else e.setAttribute(i, a[i]); [].slice.call(arguments, 2).forEach(function m(h) { if (Array.isArray(h)) h.forEach(m); else if (h || h === 0) e.appendChild(h.nodeType ? h : document.createTextNode(h)); }); return e; }
+  function pon(h) { V.innerHTML = ''; h.forEach(function (x) { if (x) V.appendChild(x); }); }
+  function manda(a) { a.id = 'ipad'; return fetch('/accion', { method: 'POST', body: JSON.stringify(a) }).catch(function () {}); }
+
+  // 1. Sin página segura el iPad no deja usar el micrófono: se instala una vez el certificado de la tele.
+  if (!window.isSecureContext) {
+    var prueba = function () { if (!URL_IPAD) return; fetch(URL_IPAD.replace(/\/ipad$/, '/hola'), { cache: 'no-store' }).then(function () { location.href = URL_IPAD; }, function () { setTimeout(prueba, 3000); }); };
+    pon([el('h1', null, 'iPad del centro'), el('p', { 'class': 'gr' }, 'Para escuchar las respuestas, el iPad tiene que confiar en la tele. Se hace una sola vez:'),
+      el('ol', null, el('li', null, el('a', { href: '/certificado' }, 'Descarga el certificado de la tele'), ' y pulsa «Permitir».'),
+        el('li', null, 'Ve a ', el('b', { 'class': 'ruta' }, 'Ajustes › General › VPN y gestión de dispositivos'), ', toca «Juegos en familia (casa)» e instálalo.'),
+        el('li', null, 'Ve a ', el('b', { 'class': 'ruta' }, 'Ajustes › General › Información › Ajustes de confianza de certificados'), ' y activa «Juegos en familia (casa)».'),
+        el('li', null, 'Vuelve aquí: el juego se abre solo.')),
+      URL_IPAD ? el('a', { 'class': 'b', href: URL_IPAD }, 'Ya lo he hecho') : el('p', { 'class': 'gr' }, 'La tele no tiene la página segura preparada.'),
+      el('p', { 'class': 'pe' }, 'El certificado solo sirve para hablar con la tele de casa.')]);
+    return prueba();
+  }
+  if (!SR) return pon([el('h1', null, 'Este iPad no puede escuchar'), el('p', { 'class': 'gr' }, 'Activa el dictado en ', el('b', { 'class': 'ruta' }, 'Ajustes › General › Teclado › Activar dictado'), ' y abre esta página en Safari.'), el('p', { 'class': 'pe' }, 'Mientras, se puede jugar: cada uno apunta en su móvil lo que ha acertado.')]);
+
+  function elige() { var l = speechSynthesis.getVoices().filter(function (x) { return /^es(-|_)ES/i.test(x.lang); }); voz = l.filter(function (x) { return /premium|enhanced|mejorad/i.test(x.name); })[0] || l[0] || null; }
+  if (window.speechSynthesis) { elige(); speechSynthesis.onvoiceschanged = elige; }
+  function di(t, luego) {
+    if (!window.speechSynthesis) return luego && luego(); var u = new SpeechSynthesisUtterance(t), ya = false, fin = function () { if (!ya) { ya = true; luego && setTimeout(luego, 400); } };
+    u.lang = 'es-ES'; if (voz) u.voice = voz; u.rate = 1.05; u.onend = fin; u.onerror = fin; speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(fin, 3500);
+  }
+  function diag(t) { manda({ tipo: 'diag', t: String(t).slice(0, 300) }); }
+  function oye(seg, fin, abierto) { // escucha unos segundos y devuelve todo lo que ha entendido, con sus alternativas
+    var r = new SR(), textos = [], ultimo = '', reloj, parado = false, acabado = false, fallo = '', t0 = Date.now();
+    r.lang = 'es-ES'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 5; // Safari se para solo al notar el silencio; si se le para antes, tira lo oído
+    // Safari entrega a menudo lo oído DESPUÉS de parar: primero se para y luego se espera al final de verdad.
+    function para() { if (parado) return; parado = true; clearTimeout(reloj); try { r.stop(); } catch (_) {} setTimeout(acaba, 2500); }
+    function acaba() { if (acabado) return; acabado = true; oyendo = false; var l = textos.slice(); if (ultimo && l.indexOf(ultimo) < 0) l.unshift(ultimo); l = l.filter(Boolean); diag('fin ' + (Date.now() - t0) + 'ms textos=' + JSON.stringify(l) + (fallo ? ' error=' + fallo : '')); fin(l, fallo); }
+    r.onstart = function () { diag('empieza ' + (Date.now() - t0) + 'ms'); var a = abierto; setTimeout(function () { if (abierto === a && a) { a(); abierto = null; } }, 700); };
+    r.onaudiostart = function () { diag('micro abierto'); if (abierto) { abierto(); abierto = null; } };
+    r.onresult = function (e) {
+      var todo = ''; for (var i = 0; i < e.results.length; i++) { todo += e.results[i][0].transcript + ' '; for (var k = 0; k < e.results[i].length; k++) if (e.results[i].isFinal && textos.indexOf(e.results[i][k].transcript) < 0) textos.push(e.results[i][k].transcript); }
+      ultimo = todo.trim(); var d = document.getElementById('dicho'); if (d) d.textContent = '«' + ultimo + '»';
+    };
+    r.onerror = function (e) { fallo = e.error || 'error'; diag('error ' + fallo); if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { listo = false; } para(); };
+    r.onend = function () { diag('se cierra'); setTimeout(acaba, 300); };
+    try { r.start(); oyendo = true; } catch (e) { diag('no arranca ' + e); return fin([], 'no arranca'); }
+    reloj = setTimeout(para, seg * 1000);
+  }
+
+  function pantalla() {
+    if (!listo) return pon([el('div', { 'class': 'mic dor' }, '🎤'), el('h1', null, 'iPad del centro'), el('p', { 'class': 'gr' }, 'Déjalo en el centro del salón y enchufado. Desde aquí se eligen las canciones y se empieza; cuando alguien pulse en su móvil, diré su nombre y escucharé su respuesta.'),
+      el('button', { onclick: empezar }, 'Empezar a escuchar'), el('p', { 'class': 'pe' }, 'Te pedirá permiso para el micrófono. Quita el bloqueo automático de la pantalla para que no se apague.')]);
+    var f = E ? E.fase : '';
+    if (!E) return pon([el('div', { 'class': 'mic dor' }, '🎤'), el('p', { 'class': 'gr' }, 'Buscando la tele…')]);
+    var cerrar = el('button', { 'class': 'sec', style: 'font-size:20px;min-height:56px', onclick: function () { if (!cierra) { cierra = true; pantalla(); setTimeout(function () { cierra = false; pantalla(); }, 4000); return; } cierra = false; manda({ tipo: 'cerrar' }); } }, cierra ? '¿Seguro? Toca otra vez para cerrar' : 'Cerrar el juego en la tele');
+    if (f === 'cerrado') return pon([el('div', { 'class': 'mic dor' }, '🎤'), el('h1', null, 'Juego cerrado'), el('p', { 'class': 'gr' }, 'Para volver a jugar, abre «¿Qué suena?» en la tele.')]);
+    if (f === 'sala') { // aquí se elige y se empieza
+      if (!elegidas) elegidas = E.elegidas && E.elegidas.length ? E.elegidas.slice() : [E.familias[0] && E.familias[0].id];
+      return pon([el('div', { 'class': 'dos' }, el('div', null,
+        el('h1', { style: 'font-size:56px' }, '¿Qué suena?'),
+          el('div', { 'class': 'chips' }, E.jugadores.length ? E.jugadores.map(function (j) { return el('span', null, j.nombre); }) : el('p', { 'class': 'gr' }, 'Esperando a que entren los jugadores con su móvil…')),
+          el('div', { 'class': 'num' }, 'Canciones:', el('button', { 'aria-label': 'Menos canciones', onclick: function () { total = Math.max(5, total - 1); pantalla(); } }, '–'), el('b', null, total), el('button', { 'aria-label': 'Más canciones', onclick: function () { total = Math.min(20, total + 1); pantalla(); } }, '+')),
+          E.mensaje ? el('p', { 'class': 'gr', style: 'color:#C4532A' }, E.mensaje) : null,
+          el('button', { disabled: elegidas.length && E.jugadores.length ? null : '', onclick: function () { manda({ tipo: 'empezar', familias: elegidas, total: total }); } }, '¡A jugar!'), cerrar),
+        el('div', null, el('div', { 'class': 'fams' }, E.familias.map(function (x) { var on = elegidas.indexOf(x.id) >= 0; return el('button', { 'aria-pressed': on, onclick: function () { elegidas = on ? elegidas.filter(function (y) { return y !== x.id; }) : elegidas.concat(x.id); pantalla(); } }, (on ? '✓ ' : '') + x.nombre); }))))]);
+    }
+    if (f === 'final' || f === 'desfile') { var g = E.jugadores.slice().sort(function (a, b) { return b.puntos - a.puntos; });
+      return pon([el('h1', null, '¡Se acabó!'), el('div', { 'class': 'lista' }, g.map(function (j) { return el('div', { 'class': j.puntos === g[0].puntos ? 'yo' : '' }, j.nombre, el('b', null, j.puntos)); })),
+        el('button', { onclick: function () { elegidas = null; manda({ tipo: 'otra' }); } }, 'Otra partida'), cerrar]); }
+    var parar = el('button', { 'class': 'sec', style: 'margin-top:30px', onclick: function () { if (!seguro) { seguro = true; pantalla(); setTimeout(function () { seguro = false; pantalla(); }, 4000); return; } seguro = false; manda({ tipo: 'terminar' }); } }, seguro ? '¿Seguro? Toca otra vez para terminar' : 'Terminar la partida');
+    if (f === 'respondiendo') return pon([el('div', { 'class': 'mic' + (oyendo ? ' oye' : '') }, '🎤'), el('h1', null, E.turno.nombre), el('p', { id: 'dicho' }, oyendo ? 'Te escucho…' : ''), el('p', { 'class': 'pe' }, E.turno.intento > 1 ? 'Segundo intento' : 'Di el título o el cantante')]);
+    var r = E.res, txt = f === 'preparando' ? 'Preparando las canciones…' : f === 'sonando' ? 'Esperando a que alguien pulse' : f === 'empate' ? '¡Empate! Una canción más' : f === 'fallo' && r ? (r.dicho ? 'He oído «' + r.dicho + '»' : 'No te he entendido') : f === 'resultado' && r ? (r.tipo === 'acierto' ? '¡Bien, ' + r.nombre + '!' : '«' + r.cancion.titulo + '»') : '';
+    var salta = f === 'resultado' && r && r.tipo === 'acierto' ? el('button', { onclick: function () { manda({ tipo: 'saltar' }); } }, 'Siguiente canción ›') : null;
+    pon([el('div', { 'class': 'mic dor' }, '🎤'), el('p', { 'class': 'gr' }, txt), salta, el('p', { 'class': 'pe' }, f === 'preparando' ? '' : (E.desempate ? 'Desempate' : 'Canción ' + (E.n + 1) + ' de ' + E.total)), parar]);
+  }
+  function empezar() { // el primer toque desbloquea la voz y el micrófono
+    diag('empezar: ' + navigator.userAgent); oye(2, function () { di('Ya os escucho.'); }); listo = true; // el micrófono se pide con el toque
+    try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(function () {}); } catch (_) {}
+    pantalla();
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && listo) try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(function () {}); } catch (_) {} });
+  setInterval(function () { if (listo && !document.hidden) manda({ tipo: 'ipad' }); }, 2500);
+
+  function turno() {
+    var t = E.turno; if (!listo || hecho === t.seq) return; hecho = t.seq;
+    // Sin decir nada en voz alta: en Safari, hablar justo antes de escuchar deja el micro sin oír. El nombre ya sale en la tele.
+    setTimeout(function () {
+      if (!E || E.fase !== 'respondiendo' || E.turno.seq !== t.seq) return;
+      oye(11, function (textos, fallo) { manda({ tipo: 'oido', turno: t.seq, textos: textos, error: fallo && fallo !== 'no-speech' && fallo !== 'aborted' ? fallo : '' }); pantalla(); }, function () { manda({ tipo: 'escucho', turno: t.seq }); }); pantalla();
+    }, 300);
+  }
+  function sigue() {
+    fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; if (E && E.fase === 'respondiendo') turno(); if (!oyendo) pantalla(); sigue(); }, function () { setTimeout(sigue, 1500); });
+  }
+  pantalla(); sigue();
+})();
+</script></body></html>

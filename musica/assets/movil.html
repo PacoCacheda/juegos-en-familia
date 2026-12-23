@@ -1,0 +1,100 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>¿Qué suena?</title><link rel="stylesheet" href="/comun.css"><style>
+body{background:var(--palido);color:var(--tinta);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#v{min-height:100dvh;max-width:520px;margin:auto;padding:max(26px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+h1{font-size:52px}.gr{font-size:20px;line-height:1.4}.pe{font-size:16px;opacity:.75}
+button,input{font:inherit;color:inherit;border:0;border-radius:20px;background:#fff;min-height:60px;padding:8px 20px;font-size:21px;width:100%}
+button{cursor:pointer}input{border:3px solid var(--tinta);user-select:text;-webkit-user-select:text}
+.pri{background:var(--naranja);color:#fff}.ama{background:var(--amarillo)}button:disabled{opacity:.45}button:active{filter:brightness(.94)}
+.fams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fams button{min-height:64px;font-size:19px;border:4px solid transparent}.fams [aria-pressed=true]{background:#FFE9B5;border-color:var(--naranja)}
+.num{display:flex;align-items:center;gap:12px;font-size:21px}.num button{width:60px;flex:none;padding:0;font-size:30px}.num b{min-width:44px;text-align:center;font-size:30px}
+.gordo{margin:auto;width:min(78vw,330px);aspect-ratio:1;border-radius:50%;font:400 64px Titulo,cursive;background:var(--naranja);color:#fff;box-shadow:0 12px 0 #C4532A;transition:transform .05s}
+.gordo:active{transform:translateY(8px);box-shadow:0 4px 0 #C4532A}.gordo.gris{background:#C9D6D1;color:#5E726C;box-shadow:0 12px 0 #A9B8B2;font-size:34px;padding:30px}.gordo.ama{background:var(--amarillo);color:var(--tinta);box-shadow:0 12px 0 #C99A20}
+.arriba{display:flex;justify-content:space-between;font-size:18px}.abajo{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.fila{display:flex;gap:10px}.lista div{display:flex;justify-content:space-between;font-size:22px;padding:8px 12px;border-radius:12px}.lista .yo{background:var(--amarillo)}
+</style></head><body><main id="v"></main><script src="/sello.js"></script><script>
+(function () {
+  'use strict';
+  var V = document.getElementById('v'), E = null, v = 0, id = localStorage.getItem('qs-id'), nombre = localStorage.getItem('qs-nombre') || '', elegidas = null, total = 10, dibujado = '', pulsado = -1;
+  if (!id) { id = Math.random().toString(36).slice(2, 10); localStorage.setItem('qs-id', id); }
+  function el(t, a) { var e = document.createElement(t), i; for (i in a || {}) if (a[i] == null) continue; else if (i.slice(0, 2) === 'on') e[i] = a[i]; else e.setAttribute(i, a[i]); [].slice.call(arguments, 2).forEach(function m(h) { if (Array.isArray(h)) h.forEach(m); else if (h || h === 0) e.appendChild(h.nodeType ? h : document.createTextNode(h)); }); return e; }
+  function manda(a) { a.id = id; return fetch('/accion', { method: 'POST', body: JSON.stringify(a) }).catch(function () {}); }
+  function yo() { return E && E.jugadores.filter(function (j) { return j.id === id; })[0]; }
+  function vibra(n) { try { navigator.vibrate && navigator.vibrate(n); } catch (_) {} }
+  function pon(clave, hijos) { if (clave === dibujado) return; dibujado = clave; V.innerHTML = ''; hijos.forEach(function (h) { if (h) V.appendChild(h); }); }
+  function arriba() { var j = yo(); return el('div', { 'class': 'arriba' }, el('span', null, j ? j.nombre : ''), el('b', null, j ? j.puntos + (j.puntos === 1 ? ' punto' : ' puntos') : '')); }
+
+  var seguroT = false, seguroC = false;
+  function doble(cual, texto, otra, accion) { var on = cual === 't' ? seguroT : seguroC; return el('button', { style: 'font-size:17px;min-height:48px;margin-top:14px', onclick: function () {
+    if (!on) { if (cual === 't') seguroT = true; else seguroC = true; dibujado = ''; pinta(); setTimeout(function () { seguroT = seguroC = false; dibujado = ''; pinta(); }, 4000); return; }
+    seguroT = seguroC = false; manda({ tipo: accion }); } }, on ? otra : texto); }
+  function pinta() {
+    var j = yo(), f = E ? E.fase : '';
+    if (!E) return pon('nada', [el('h1', null, '¿Qué suena?'), el('p', { 'class': 'gr' }, 'Buscando la tele…')]);
+    if (!j) { // entrar con el nombre
+      var i = el('input', { maxlength: 16, autocomplete: 'given-name', placeholder: 'Tu nombre', 'aria-label': 'Tu nombre', value: nombre });
+      return pon('entrar', [el('h1', null, '¿Cómo te llamas?'), i, el('button', { 'class': 'pri', onclick: function () { var n = i.value.trim(); if (!n) return i.focus(); nombre = n; localStorage.setItem('qs-nombre', n); manda({ tipo: 'entrar', nombre: n }); } }, 'Entrar'), el('p', { 'class': 'pe' }, 'Sale en la tele y en el marcador.')]);
+    }
+    var jefe = E.anfitrion === id && !E.ipad; // con iPad, todo se elige allí
+    if (f === 'sala' && jefe) {
+      if (!elegidas) elegidas = E.elegidas && E.elegidas.length ? E.elegidas.slice() : [E.familias[0] && E.familias[0].id];
+      return pon('elige' + elegidas.join() + total + E.mensaje, [arriba(), el('h1', { style: 'font-size:40px' }, 'Elige las canciones'),
+        el('div', { 'class': 'fams' }, E.familias.map(function (x) { var on = elegidas.indexOf(x.id) >= 0; return el('button', { 'aria-pressed': on, onclick: function () { if (on) elegidas = elegidas.filter(function (y) { return y !== x.id; }); else elegidas.push(x.id); pinta(); } }, (on ? '✓ ' : '') + x.nombre); })),
+        el('div', { 'class': 'num' }, 'Canciones:', el('button', { 'aria-label': 'Menos canciones', onclick: function () { total = Math.max(5, total - 1); pinta(); } }, '–'), el('b', null, total), el('button', { 'aria-label': 'Más canciones', onclick: function () { total = Math.min(20, total + 1); pinta(); } }, '+')),
+        E.mensaje ? el('p', { 'class': 'gr', style: 'color:#C4532A' }, E.mensaje) : null,
+        el('div', { 'class': 'abajo' }, el('button', { 'class': 'pri', disabled: elegidas.length ? null : '', onclick: function () { manda({ tipo: 'empezar', familias: elegidas, total: total }); } }, '¡A jugar!'))]);
+    }
+    if (f === 'sala') { var a = E.jugadores.filter(function (x) { return x.id === E.anfitrion; })[0]; return pon('sala' + (a && a.nombre) + E.ipad, [arriba(), el('h1', null, '¡Dentro!'), el('p', { 'class': 'gr' }, E.ipad ? 'Las canciones se eligen en el iPad del centro. Cuando empiece, aquí saldrá tu botón.' : (a ? a.nombre : 'Alguien') + ' está eligiendo las canciones. Mira la tele.')]); }
+    if (f === 'preparando') return pon('prep', [arriba(), el('h1', null, 'Preparando…'), el('p', { 'class': 'gr' }, 'La tele está trayendo las canciones.')]);
+    if (f === 'empate') return pon('empate', [arriba(), el('h1', null, '¡Empate!'), el('p', { 'class': 'gr' }, E.desempate.indexOf(id) >= 0 ? 'Juegas el desempate: prepárate.' : 'Mira el desempate en la tele.')]);
+    if (f === 'sonando' || f === 'fallo') {
+      var fuera = E.bloqueados.indexOf(id) >= 0, noJuega = E.desempate && E.desempate.indexOf(id) < 0, n = E.n;
+      if (fuera || noJuega) return pon('fuera' + n + f, [arriba(), el('button', { 'class': 'gordo gris', disabled: '' }, noJuega ? 'Es el desempate' : 'Esta ya no. Espera a la siguiente')]);
+      return pon('boton' + n + f + (jefe ? seguroT : ''), [arriba(), el('p', { 'class': 'gr', style: 'text-align:center' }, (E.desempate ? 'Desempate' : 'Canción ' + (n + 1) + ' de ' + E.total)),
+        el('button', { 'class': 'gordo', disabled: f === 'fallo' ? '' : null, onpointerdown: function (ev) { ev.preventDefault(); if (pulsado === n) return; pulsado = n; vibra(60); manda({ tipo: 'pulsar', n: n }); setTimeout(function () { if (pulsado === n) pulsado = -1; }, 1500); } }, '¡La sé!'),
+        el('p', { 'class': 'pe', style: 'text-align:center' }, 'Cuanto antes la aciertes, más puntos'), jefe ? doble('t', 'Terminar la partida', '¿Seguro? Toca otra vez para terminar', 'terminar') : null]);
+    }
+    if (f === 'respondiendo') {
+      if (E.turno.id !== id) return pon('otro' + E.turno.seq + !!E.turno.oye, [arriba(), el('button', { 'class': 'gordo gris', disabled: '' }, (E.ipad || E.voz) && !E.turno.oye && !E.turno.manual ? '🤫 ¡Silencio!' : E.turno.nombre + ' responde…'), (E.ipad || E.voz) && !E.turno.manual ? el('p', { 'class': 'gr', style: 'text-align:center' }, E.voz ? E.turno.nombre + ' contesta con el mando de la tele.' : 'Que el iPad oiga bien a ' + E.turno.nombre + '.') : null]);
+      if ((E.ipad || E.voz) && !E.turno.manual) { // habla al iPad (o al mando de la tele)... o escríbelo aquí, por si el micro falla
+        var est = E.turno.oye ? '🎤 ¡Habla ahora! O escríbelo aquí (lo que sepas):' : E.voz ? '📺 Coge el mando de la tele, pulsa OK y dilo. O escríbelo aquí:' : '🤫 Espera… o escríbelo aquí (lo que sepas):';
+        if (dibujado === 'habla' + E.turno.seq) { var g = V.querySelector('.estado'); if (g) g.textContent = est; return; }
+        var avisa = function () { manda({ tipo: 'escribo' }); }, enviado = false;
+        var tit = el('input', { maxlength: 80, placeholder: 'Título', 'aria-label': 'Título', autocomplete: 'off', autocapitalize: 'sentences', onfocus: avisa }),
+          can = el('input', { maxlength: 80, placeholder: 'Cantante o grupo', 'aria-label': 'Cantante o grupo', autocomplete: 'off', autocapitalize: 'words', onfocus: avisa });
+        var envia = function () { var t = tit.value.trim(), c = can.value.trim(); if ((!t && !c) || enviado) return; enviado = true; manda({ tipo: 'escrito', titulo: t, cantante: c }); tit.blur(); can.blur(); };
+        tit.onkeydown = function (ev) { if (ev.key === 'Enter') can.focus(); }; can.onkeydown = function (ev) { if (ev.key === 'Enter') envia(); };
+        var caja = el('div', { style: 'display:flex;flex-direction:column;gap:10px' }, tit, can);
+        dibujado = 'habla' + E.turno.seq; V.innerHTML = '';
+        [arriba(), el('h1', null, '¡Te toca!'), el('p', { 'class': 'gr estado' }, est), caja, el('button', { 'class': 'pri', onclick: envia }, 'Enviar'),
+          el('p', { 'class': 'pe' }, 'Título o cantante: de 4 a 1 punto, según lo pronto que pulsaste. Los dos: 1 más.')].forEach(function (h) { V.appendChild(h); });
+        return;
+      }
+      var t = false, ar = false; // sin iPad: cada uno apunta lo que ha dicho, y la tele lo cuenta
+      return pon('yo' + E.turno.seq, [arriba(), el('h1', null, '¡Di cuál es!'), el('p', { 'class': 'gr' }, E.turno.manual ? 'El iPad no ha podido escucharte. Dilo en voz alta y apunta lo que has acertado:' : 'No hay iPad escuchando. Dilo en voz alta y apunta lo que has acertado:'),
+        el('div', { 'class': 'fila' }, el('button', { 'aria-pressed': false, onclick: function (e) { t = !t; e.currentTarget.className = t ? 'ama' : ''; } }, 'El título'), el('button', { onclick: function (e) { ar = !ar; e.currentTarget.className = ar ? 'ama' : ''; } }, 'El cantante')),
+        el('div', { 'class': 'abajo' }, el('button', { 'class': 'pri', onclick: function () { manda({ tipo: 'yo', titulo: t, artista: ar }); } }, 'Listo'), el('button', { onclick: function () { manda({ tipo: 'yo', titulo: false, artista: false }); } }, 'Me he equivocado'))]);
+    }
+    if (f === 'resultado') { var r = E.res, mio = r.id === id; if (mio && r.tipo === 'acierto') vibra([40, 60, 40]);
+      return pon('res' + E.n + (jefe ? seguroT : ''), [arriba(), el('h1', null, r.tipo === 'acierto' ? (mio ? '¡Bien!' : '¡Bien, ' + r.nombre + '!') : '¡Era esta!'), el('p', { style: 'font-size:28px' }, '«' + r.cancion.titulo + '»'), el('p', { 'class': 'gr' }, r.cancion.artista), r.tipo === 'acierto' ? el('p', { 'class': 'gr' }, '+' + r.puntos + (r.puntos === 1 ? ' punto' : ' puntos') + ' para ' + (mio ? 'ti' : r.nombre) + (r.segundos ? ' (en ' + r.segundos + ' s)' : '')) : null,
+        jefe && r.tipo === 'acierto' ? el('button', { 'class': 'pri', style: 'margin-top:14px', onclick: function () { manda({ tipo: 'saltar' }); } }, 'Siguiente canción ›') : null, jefe ? doble('t', 'Terminar la partida', '¿Seguro? Toca otra vez para terminar', 'terminar') : null]); }
+    if (f === 'final' || f === 'desfile') { var g = E.jugadores.slice().sort(function (x, y) { return y.puntos - x.puntos; });
+      return pon('final' + f + JSON.stringify(g) + jefe + seguroC, [el('h1', null, '¡Se acabó!'), el('div', { 'class': 'lista' }, g.map(function (x, i) { return el('div', { 'class': x.puntos === g[0].puntos ? 'yo' : '' }, x.nombre, el('b', null, x.puntos)); })),
+        jefe ? el('div', { 'class': 'abajo' }, el('button', { 'class': 'pri', onclick: function () { elegidas = null; manda({ tipo: 'otra' }); } }, 'Otra partida'), doble('c', 'Cerrar el juego en la tele', '¿Seguro? Toca otra vez para cerrar', 'cerrar')) : el('p', { 'class': 'gr' }, E.ipad ? 'Otra partida, desde el iPad del centro.' : 'Quien eligió las canciones puede empezar otra.')]); }
+    if (f === 'cerrado') return pon('cerrado', [el('h1', null, '¡Hasta la próxima!'), el('p', { 'class': 'gr' }, 'El juego se ha cerrado en la tele.')]);
+    pon('?' + f, [arriba()]);
+  }
+  function sigue() {
+    fetch('/estado?v=' + v).then(function (r) { return r.json(); }).then(function (d) { v = d.v; E = d.e && d.e.fase ? d.e : null; pinta(); sigue(); }, function () { E = null; pinta(); setTimeout(sigue, 1500); });
+  }
+  setInterval(function () { if (nombre) manda({ tipo: 'hola', nombre: nombre }); }, 8000);
+  // Que la pantalla no se apague mientras se juega: el «bloqueo de pantalla» del navegador solo existe en páginas seguras,
+  // así que además se reproduce en bucle un vídeo negro de 2 segundos, mudo e invisible (lo mismo que hace NoSleep.js).
+  var video = document.createElement('video'); video.setAttribute('playsinline', ''); video.setAttribute('muted', ''); video.muted = true; video.loop = true;
+  video.setAttribute('aria-hidden', 'true'); video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.01;left:0;bottom:0;pointer-events:none';
+  video.src = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAaEbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAqF0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAABAAAABAAAAAAIZbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABxG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAYRzdGJsAAAAwHN0c2QAAAAAAAAAAQAAALBhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAANmF2Y0MBZAAK/+EAGWdkAAqscgRewEQAAAMABAAAAwAQPEiWEYABAAZo6EOyyLD9+PgAAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAAC9QAAAvUAAAAGHN0dHMAAAAAAAAAAQAAAAQAACAAAAAAFHN0c3MAAAAAAAAAAQAAAAEAAAAoY3R0cwAAAAAAAAADAAAAAQAAQAAAAAABAACAAAAAAAIAACAAAAAAKHN0c2MAAAAAAAAAAgAAAAEAAAACAAAAAQAAAAIAAAABAAAAAQAAACRzdHN6AAAAAAAAAAAAAAAEAAAC0QAAAAwAAAAMAAAADAAAABxzdGNvAAAAAAAAAAMAAAa0AAAJpgAACd4AAAMNdHJhawAAAFx0a2hkAAAAAwAAAAAAAAAAAAAAAgAAAAAAAAfQAAAAAAAAAAAAAAABAQAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAJGVkdHMAAAAcZWxzdAAAAAAAAAABAAAH0AAABAAAAQAAAAAChW1kaWEAAAAgbWRoZAAAAAAAAAAAAAAAAAAAViIAALBEVcQAAAAAAC1oZGxyAAAAAAAAAABzb3VuAAAAAAAAAAAAAAAAU291bmRIYW5kbGVyAAAAAjBtaW5mAAAAEHNtaGQAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAfRzdGJsAAAAfnN0c2QAAAAAAAAAAQAAAG5tcDRhAAAAAAAAAAEAAAAAAAAAAAABABAAAAAAViIAAAAAADZlc2RzAAAAAAOAgIAlAAIABICAgBdAFQAAAAAAH0AAAAMCBYCAgAUTiFblAAaAgIABAgAAABRidHJ0AAAAAAAAH0AAAAMCAAAAIHN0dHMAAAAAAAAAAgAAACwAAAQAAAAAAQAAAEQAAAA0c3RzYwAAAAAAAAADAAAAAQAAAAEAAAABAAAAAgAAAAsAAAABAAAAAwAAACEAAAABAAAAyHN0c3oAAAAAAAAAAAAAAC0AAAAVAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAcc3RjbwAAAAAAAAADAAAJkQAACbIAAAnqAAAAGnNncGQBAAAAcm9sbAAAAAIAAAAB//8AAAAcc2JncAAAAAByb2xsAAAAAQAAAC0AAAABAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDAAAAAIZnJlZQAAA8JtZGF0AAACvAYF//+43EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTEgcmVmPTE2IGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDM6MHgxMzMgbWU9dW1oIHN1Ym1lPTEwIHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4ZWRfcmVmPTEgbWVfcmFuZ2U9MjQgY2hyb21hX21lPTEgdHJlbGxpcz0yIDh4OGRjdD0xIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS0yIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgc3RpdGNoYWJsZT0xIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz04IGJfcHlyYW1pZD0yIGJfYWRhcHQ9MiBiX2JpYXM9MCBkaXJlY3Q9MyB3ZWlnaHRiPTEgb3Blbl9nb3A9MCB3ZWlnaHRwPTIga2V5aW50PTI1MCBrZXlpbnRfbWluPTIgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD02MCByYz1jcmYgbWJ0cmVlPTEgY3JmPTUxLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAANZYiBAAj/Egtb/4SKfwAAAAhBmghtiO/KgN4CAExhdmM2MC4zMS4xMDIAAjBADgAAAAhBnhAnEZ/rgQEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAACAGeGE1I7+yAARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAH'; document.body.appendChild(video);
+  function despierto() { try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(function () {}); } catch (_) {} var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+  ['touchend', 'click', 'pointerdown'].forEach(function (t) { document.addEventListener(t, despierto, { passive: true }); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) despierto(); });
+  pinta(); sigue();
+})();
+</script></body></html>

@@ -1,0 +1,88 @@
+# pregunta | buena | mala | mala | mala | curiosidad (opcional)
+¿En qué año llegó Colón a América? | 1492 | 1592 | 1392 | 1512 | Llegó a la isla de Guanahani, en las Bahamas, el 12 de octubre.
+¿Cómo se llamaban las tres carabelas de Colón? | Pinta, Niña y Santa María | Pinta, Niña y Victoria | Santa María, Trinidad y Pinta | Niña, Victoria y Concepción | En realidad, la Santa María era una nao, no una carabela.
+¿Quiénes eran los Reyes Católicos? | Isabel y Fernando | Juana y Felipe | Carlos y Isabel | Fernando y Juana
+¿Qué emperador romano era de Hispania? | Trajano | Nerón | Calígula | Augusto | Nació en Itálica, cerca de la actual Sevilla.
+¿En qué año empezó la Guerra Civil española? | 1936 | 1931 | 1939 | 1923
+¿En qué año se aprobó la Constitución española actual? | 1978 | 1975 | 1982 | 1986 | Se votó en referéndum el 6 de diciembre.
+¿Quién fue el primer hombre en pisar la Luna? | Neil Armstrong | Buzz Aldrin | Yuri Gagarin | Michael Collins | Fue el 20 de julio de 1969.
+¿Quién fue el primer ser humano en viajar al espacio? | Yuri Gagarin | Neil Armstrong | John Glenn | Valentina Tereshkova | Fue en 1961 a bordo de la Vostok 1.
+¿En qué año cayó el muro de Berlín? | 1989 | 1991 | 1985 | 1979
+¿Qué civilización construyó Machu Picchu? | Incas | Mayas | Aztecas | Olmecas
+¿Qué famoso barco se hundió en 1912 tras chocar con un iceberg? | Titanic | Lusitania | Britannic | Queen Mary
+¿Quién pintó el techo de la Capilla Sixtina? | Miguel Ángel | Leonardo da Vinci | Rafael | Botticelli
+¿Quién fue el primer presidente de Estados Unidos? | George Washington | Abraham Lincoln | Thomas Jefferson | John Adams
+¿En qué año empezó la Segunda Guerra Mundial? | 1939 | 1914 | 1941 | 1945
+¿En qué año terminó la Primera Guerra Mundial? | 1918 | 1914 | 1920 | 1945
+¿Quién fue el libertador de Venezuela? | Simón Bolívar | José de San Martín | Francisco de Miranda | Antonio José de Sucre | Nació en Caracas en 1783.
+¿En qué año se independizó Venezuela de España? | 1811 | 1810 | 1821 | 1830 | El 5 de julio de 1811 se firmó el Acta de Independencia.
+¿Qué pueblo construyó las pirámides de Guiza? | Egipcios | Romanos | Persas | Griegos
+¿Qué ciudad quedó sepultada por la erupción del Vesubio en el año 79? | Pompeya | Roma | Nápoles | Cartago
+¿Quién fue el primer emperador de Roma? | Augusto | Julio César | Nerón | Constantino | Julio César nunca fue emperador.
+¿En qué año entró España en la Comunidad Económica Europea? | 1986 | 1978 | 1992 | 2002
+¿Qué dos grandes acontecimientos tuvo España en 1992? | Juegos de Barcelona y Expo de Sevilla | Mundial y Expo de Zaragoza | Juegos de Madrid y Expo de Valencia | Eurocopa y Juegos de Sevilla
+¿Qué moneda usaba España antes del euro? | Peseta | Real | Escudo | Duro | El euro llegó en monedas y billetes en 2002.
+¿Quién dio la primera vuelta al mundo tras la muerte de Magallanes? | Juan Sebastián Elcano | Cristóbal Colón | Américo Vespucio | Vasco da Gama | Volvió a España en 1522 con 18 hombres.
+¿Qué científico formuló la teoría de la relatividad? | Albert Einstein | Isaac Newton | Galileo Galilei | Nikola Tesla
+¿Quién inventó la imprenta moderna? | Gutenberg | Da Vinci | Edison | Graham Bell | Hacia 1450, en Maguncia (Alemania).
+¿Qué reina británica reinó durante más tiempo? | Isabel II | Victoria | Isabel I | Ana | Reinó 70 años, de 1952 a 2022.
+¿De dónde eran originarios los vikingos? | Escandinavia | Grecia | Egipto | Mongolia
+¿Quién fue Cleopatra? | Reina de Egipto | Emperatriz romana | Reina de Persia | Diosa griega
+¿Qué guerra enfrentó a Estados Unidos y la Unión Soviética sin batallas directas? | Guerra Fría | Guerra de Corea | Guerra de los Cien Años | Guerra de Secesión
+¿Qué rey reinó en España de 1975 a 2014? | Juan Carlos I | Felipe VI | Alfonso XIII | Fernando VII
+¿Qué rey francés era conocido como el Rey Sol? | Luis XIV | Luis XVI | Napoleón | Carlos X | Mandó construir el palacio de Versalles.
+¿Qué rey se conoce como el mejor alcalde de Madrid? | Carlos III | Felipe II | Fernando VII | Alfonso XII | Mandó construir la Puerta de Alcalá y el Museo del Prado.
+¿De qué imperio se decía que en él nunca se ponía el sol? | El español | El británico | El romano | El otomano | Se decía en tiempos de Felipe II.
+¿Quién escribió el diario más famoso escondida en Ámsterdam durante la Segunda Guerra Mundial? | Ana Frank | Marie Curie | Virginia Woolf | Simone de Beauvoir
+¿Qué líder sudafricano pasó 27 años en prisión? | Nelson Mandela | Desmond Tutu | Martin Luther King | Mahatma Gandhi
+¿Quién pronunció el famoso discurso «Tengo un sueño»? | Martin Luther King | Nelson Mandela | John F. Kennedy | Barack Obama | Fue en Washington en 1963.
+¿Qué día se celebra la Hispanidad en España? | 12 de octubre | 6 de diciembre | 2 de mayo | 1 de noviembre
+¿Qué ocurrió en Madrid el 2 de mayo de 1808? | Levantamiento contra los franceses | La coronación de un rey | Un gran incendio | La inauguración del Retiro | Goya lo pintó en «La carga de los mamelucos».
+¿Qué civilización inventó la escritura cuneiforme? | Sumerios | Egipcios | Chinos | Mayas
+¿Qué ciudad fue la capital del califato de al-Ándalus? | Córdoba | Granada | Sevilla | Toledo
+¿Qué reino fue el último musulmán de la península? | Granada | Córdoba | Toledo | Valencia | Cayó en 1492, el mismo año del viaje de Colón.
+¿Qué emperador era a la vez Carlos I de España? | Carlos V | Carlomagno | Felipe II | Maximiliano | Era nieto de los Reyes Católicos.
+¿En qué siglo vivió Cervantes? | XVI y XVII | XV | XVIII | XIX
+¿Qué famoso barco llevó a los peregrinos ingleses a América en 1620? | Mayflower | Santa María | Endeavour | Beagle
+¿En qué año llegó el hombre a la Luna? | 1969 | 1959 | 1975 | 1961
+¿Qué muralla se construyó para proteger a China de invasiones? | La Gran Muralla | El Muro de Adriano | La Línea Maginot | El Muro de Berlín
+¿Qué guerreros japoneses seguían el código del bushido? | Samuráis | Ninjas | Shogunes | Sumos
+¿Cómo se llamaba el ejército de figuras de barro de un emperador chino? | Guerreros de Terracota | Ejército de Arcilla | Soldados de Jade | Guardia Imperial
+¿Qué revolución empezó con la toma de la Bastilla? | Francesa | Rusa | Industrial | Americana | Fue el 14 de julio de 1789.
+¿Qué emperador francés fue derrotado en Waterloo? | Napoleón | Luis XVI | Carlomagno | Luis XIV
+¿Qué hermano de Napoleón fue rey de España? | José Bonaparte | Luis Bonaparte | Jerónimo Bonaparte | Luciano Bonaparte | Los madrileños le llamaban «Pepe Botella».
+¿Qué científica ganó dos premios Nobel? | Marie Curie | Rosalind Franklin | Ada Lovelace | Jane Goodall | Uno de Física y otro de Química.
+¿Qué país regaló la Estatua de la Libertad a Estados Unidos? | Francia | Reino Unido | España | Italia
+¿Qué pueblo tenía como capital Tenochtitlan? | Aztecas | Incas | Mayas | Toltecas | Sobre ella se levantó la actual Ciudad de México.
+¿Qué conquistador llegó al imperio azteca? | Hernán Cortés | Francisco Pizarro | Pedro de Valdivia | Núñez de Balboa
+¿Qué conquistador llegó al imperio inca? | Francisco Pizarro | Hernán Cortés | Hernando de Soto | Diego de Almagro
+¿Quién descubrió el océano Pacífico para los europeos? | Vasco Núñez de Balboa | Magallanes | Colón | Elcano | Lo llamó «mar del Sur» en 1513.
+¿Qué pintor español pintó el Guernica? | Picasso | Dalí | Miró | Velázquez | Lo pintó en 1937; está en el Museo Reina Sofía.
+¿En qué año fue el primer viaje del AVE Madrid-Sevilla? | 1992 | 1982 | 2000 | 1975
+¿Qué presidente estadounidense abolió la esclavitud? | Abraham Lincoln | George Washington | Theodore Roosevelt | Franklin D. Roosevelt
+¿Qué sucedió el 11 de septiembre de 2001 en Nueva York? | Atentado contra las Torres Gemelas | Un gran apagón | Un terremoto | La inauguración de un rascacielos
+¿Qué filósofo griego fue maestro de Alejandro Magno? | Aristóteles | Sócrates | Platón | Pitágoras
+¿Qué ciudad griega era famosa por sus guerreros? | Esparta | Atenas | Corinto | Tebas
+¿Dónde nacieron los Juegos Olímpicos en la Antigüedad? | Olimpia, en Grecia | Roma | Atenas | Esparta
+¿Qué inventor patentó la bombilla con más éxito? | Thomas Edison | Nikola Tesla | Graham Bell | Benjamin Franklin
+¿Quién inventó el teléfono, según la patente de 1876? | Graham Bell | Edison | Marconi | Morse | Hoy se reconoce también el trabajo previo del italiano Antonio Meucci.
+¿Qué hermanos hicieron volar el primer avión con motor? | Wright | Lumière | Montgolfier | Marx | Fue en 1903 y el vuelo duró 12 segundos.
+¿Qué hermanos inventaron el cine? | Lumière | Wright | Grimm | Marx | La primera proyección pública fue en París en 1895.
+¿Qué famosa expedición llegó primero al Polo Sur? | La de Amundsen | La de Scott | La de Shackleton | La de Peary | Llegó en diciembre de 1911.
+¿Qué pandemia causó la gran crisis sanitaria de 2020? | Covid-19 | Gripe española | Peste negra | Ébola
+¿Qué gran epidemia arrasó Europa en el siglo XIV? | Peste negra | Viruela | Cólera | Gripe española
+¿Qué rey mandó construir El Escorial? | Felipe II | Carlos I | Felipe IV | Carlos III
+¿En qué ciudad se firmó la Declaración de Independencia de Estados Unidos? | Filadelfia | Washington | Nueva York | Boston | Fue el 4 de julio de 1776.
+¿Qué famoso navegante portugués llegó a la India por mar? | Vasco da Gama | Magallanes | Enrique el Navegante | Bartolomé Díaz
+¿Qué dinastía reina hoy en España? | Borbón | Habsburgo | Trastámara | Saboya
+¿Cómo se llamaba el periodo de 1939 a 1975 en España? | Franquismo | Segunda República | Restauración | Transición
+¿Qué periodo histórico vino tras la muerte de Franco? | La Transición | La Restauración | La Reconquista | La Ilustración
+¿Qué pueblo resistió a Roma en Numancia? | Celtíberos | Vascones | Tartesios | Fenicios
+¿Qué pueblo fundó Cádiz, una de las ciudades más antiguas de Europa? | Fenicios | Romanos | Griegos | Cartagineses
+¿Quién fue el último zar de Rusia? | Nicolás II | Pedro el Grande | Iván el Terrible | Alejandro III
+¿Qué general cartaginés cruzó los Alpes con elefantes? | Aníbal | Asdrúbal | Amílcar | Escipión
+¿Qué país fue el primero en dar el voto a las mujeres? | Nueva Zelanda | Reino Unido | Estados Unidos | Francia | Fue en 1893.
+¿En qué año votaron por primera vez las mujeres en España? | 1933 | 1977 | 1910 | 1955 | Clara Campoamor defendió ese derecho en las Cortes.
+¿Qué científico propuso la teoría de la evolución? | Charles Darwin | Gregor Mendel | Louis Pasteur | Isaac Newton
+¿Qué descubrió Alexander Fleming en 1928? | La penicilina | La vacuna de la viruela | La insulina | Los rayos X
+¿Qué famosa pintura robaron del Louvre en 1911? | La Gioconda | La Venus de Milo | La libertad guiando al pueblo | La balsa de la Medusa | Apareció dos años después en Florencia.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="nombre">¿Qué suena?</string>
+  <string name="descripcion">Suena un trocito de canción. Pulsa en el móvil y di cuál es.</string>
+</resources>

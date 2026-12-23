@@ -96,4 +96,6 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
   }
   mira();
 })();
+  // Si la tele cambia de dirección (p. ej. pasa de la wifi al cable al encenderse), el QR se rehace solo
+  setInterval(function () { fetch('/este.js').then(function (r) { return r.text(); }).then(function (t) { var m = /URL_MOVIL='([^']*)'/.exec(t); if (m && m[1] !== URL_MOVIL) { URL_MOVIL = m[1]; if (vista === 'espera') espera(); } }).catch(function () {}); }, 5000);
 </script></body></html>

@@ -160,7 +160,10 @@ public class Servidor {
     private static void cabeza(OutputStream o, String e, String t, long n, String mas) throws IOException { o.write(("HTTP/1.1 " + e + "\r\nContent-Type: " + t + "\r\nContent-Length: " + n + "\r\nX-Content-Type-Options: nosniff\r\nConnection: close\r\n" + mas + "\r\n").getBytes(StandardCharsets.UTF_8)); }
     private static String linea(InputStream in) throws IOException { ByteArrayOutputStream b = new ByteArrayOutputStream(); for (int c; (c = in.read()) != '\n'; ) { if (c < 0) throw new EOFException(); if (c != '\r') b.write(c); if (b.size() > 32768) throw new IOException("linea larga"); } return b.toString("UTF-8"); }
     public static String ip() {
-        try { for (NetworkInterface n : Collections.list(NetworkInterface.getNetworkInterfaces())) if (n.isUp() && !n.isLoopback()) for (InetAddress a : Collections.list(n.getInetAddresses())) if (a instanceof Inet4Address && a.isSiteLocalAddress()) return a.getHostAddress(); } catch (SocketException ignorada) { }
+        // Primero el cable: al encenderse, la tele a veces tiene un momento la wifi con otra dirección.
+        String otra = null;
+        try { for (NetworkInterface n : Collections.list(NetworkInterface.getNetworkInterfaces())) if (n.isUp() && !n.isLoopback()) for (InetAddress a : Collections.list(n.getInetAddresses())) if (a instanceof Inet4Address && a.isSiteLocalAddress()) { if (n.getName().startsWith("eth")) return a.getHostAddress(); if (otra == null) otra = a.getHostAddress(); } } catch (SocketException ignorada) { }
+        if (otra != null) return otra;
         return "127.0.0.1";
     }
 }

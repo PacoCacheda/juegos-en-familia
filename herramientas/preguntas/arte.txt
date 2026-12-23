@@ -1,0 +1,89 @@
+# pregunta | buena | mala | mala | mala | curiosidad (opcional)
+¿Quién escribió «Don Quijote de la Mancha»? | Miguel de Cervantes | Lope de Vega | Quevedo | Calderón de la Barca
+¿Cómo se llamaba el caballo de Don Quijote? | Rocinante | Babieca | Clavileño | Rucio | Rucio era el asno de Sancho Panza.
+¿Cómo se llamaba el escudero de Don Quijote? | Sancho Panza | Dulcinea | Sansón Carrasco | Lazarillo
+¿Quién pintó «Las Meninas»? | Velázquez | Goya | El Greco | Murillo | Velázquez se pintó a sí mismo dentro del cuadro.
+¿Quién pintó «La Gioconda»? | Leonardo da Vinci | Miguel Ángel | Rafael | Botticelli
+¿En qué museo está «La Gioconda»? | Louvre | Prado | Museos Vaticanos | Uffizi
+¿En qué ciudad está el Museo del Prado? | Madrid | Barcelona | Sevilla | Toledo
+¿Quién pintó «La noche estrellada»? | Van Gogh | Monet | Picasso | Dalí
+¿Qué pintor se cortó parte de una oreja? | Van Gogh | Dalí | Picasso | Gauguin
+¿Qué pintor surrealista español tenía un famoso bigote? | Salvador Dalí | Joan Miró | Picasso | Sorolla
+¿Qué pintor valenciano es famoso por pintar la luz del mar? | Joaquín Sorolla | Goya | Zurbarán | Ribera
+¿Quién escribió «Cien años de soledad»? | Gabriel García Márquez | Mario Vargas Llosa | Julio Cortázar | Isabel Allende | Transcurre en el pueblo imaginario de Macondo.
+¿Quién escribió «Romeo y Julieta»? | Shakespeare | Cervantes | Molière | Dante
+¿Quién escribió «La casa de Bernarda Alba»? | Federico García Lorca | Antonio Machado | Valle-Inclán | Miguel Hernández
+¿Quién escribió «Platero y yo»? | Juan Ramón Jiménez | Antonio Machado | Gustavo Adolfo Bécquer | Rafael Alberti | Platero era un burrito.
+¿Quién escribió «El principito»? | Antoine de Saint-Exupéry | Julio Verne | Victor Hugo | Alejandro Dumas | Su autor era piloto de aviones.
+¿Quién escribió «Veinte mil leguas de viaje submarino»? | Julio Verne | H. G. Wells | Robert L. Stevenson | Jack London
+¿Cómo se llama el capitán del Nautilus? | Nemo | Garfio | Ahab | Smollett
+¿Quién escribió la saga de Harry Potter? | J. K. Rowling | Tolkien | C. S. Lewis | Roald Dahl
+¿Quién escribió «El señor de los anillos»? | J. R. R. Tolkien | C. S. Lewis | J. K. Rowling | George R. R. Martin
+¿Quién escribió «Charlie y la fábrica de chocolate»? | Roald Dahl | Lewis Carroll | J. M. Barrie | Michael Ende
+¿Quién escribió «La historia interminable»? | Michael Ende | Roald Dahl | Cornelia Funke | Astrid Lindgren
+¿Quién escribió «Alicia en el país de las maravillas»? | Lewis Carroll | Charles Dickens | Oscar Wilde | Jane Austen
+¿Quién escribió «Pinocho»? | Carlo Collodi | Hans Christian Andersen | Hermanos Grimm | Charles Perrault
+¿Quién escribió «La sirenita» original? | Hans Christian Andersen | Hermanos Grimm | Charles Perrault | Esopo
+¿Qué hermanos recopilaron cuentos como «Hansel y Gretel»? | Grimm | Lumière | Marx | Machado
+¿Quién escribió «Campos de Castilla»? | Antonio Machado | Lorca | Unamuno | Bécquer
+¿Qué poeta escribió «Volverán las oscuras golondrinas»? | Gustavo Adolfo Bécquer | Rosalía de Castro | José Zorrilla | Espronceda
+¿Quién escribió «Don Juan Tenorio»? | José Zorrilla | Tirso de Molina | Lope de Vega | Espronceda | Se representa tradicionalmente en noviembre.
+¿Quién escribió «La vida es sueño»? | Calderón de la Barca | Lope de Vega | Tirso de Molina | Cervantes
+¿Qué escritor venezolano escribió «Doña Bárbara»? | Rómulo Gallegos | Andrés Bello | Arturo Uslar Pietri | Teresa de la Parra | También fue presidente de Venezuela en 1948.
+¿Qué escritor peruano ganó el Nobel de Literatura en 2010? | Mario Vargas Llosa | César Vallejo | Ciro Alegría | Alfredo Bryce
+¿Qué escritora chilena ganó el primer Nobel de Literatura de Latinoamérica? | Gabriela Mistral | Isabel Allende | Pablo Neruda | Marcela Serrano | Lo recibió en 1945.
+¿Qué poeta chileno escribió «Veinte poemas de amor y una canción desesperada»? | Pablo Neruda | Vicente Huidobro | Nicanor Parra | Gabriela Mistral
+¿Quién pintó «La maja desnuda»? | Goya | Velázquez | Murillo | El Greco
+¿Quién pintó «El jardín de las delicias»? | El Bosco | Brueghel | Durero | Rubens | Está en el Museo del Prado.
+¿Qué pintor nació en Creta y pasó gran parte de su vida en Toledo? | El Greco | Tiziano | Ribera | Zurbarán
+¿Quién esculpió «El David»? | Miguel Ángel | Donatello | Bernini | Rodin
+¿Quién esculpió «El pensador»? | Rodin | Miguel Ángel | Bernini | Canova
+¿Qué arquitecto diseñó el Park Güell? | Antoni Gaudí | Domènech i Montaner | Calatrava | Rafael Moneo
+¿Qué arquitecto valenciano diseñó la Ciudad de las Artes y las Ciencias? | Santiago Calatrava | Rafael Moneo | Gaudí | Norman Foster
+¿Qué pintor es famoso por sus nenúfares? | Monet | Renoir | Degas | Cézanne
+¿Qué movimiento artístico creó Picasso junto a Braque? | Cubismo | Surrealismo | Impresionismo | Expresionismo
+¿Qué pintora mexicana, casada con Diego Rivera, es famosa por sus autorretratos? | Frida Kahlo | Leonora Carrington | Remedios Varo | María Izquierdo
+¿Quién escribió «Los miserables»? | Victor Hugo | Alejandro Dumas | Émile Zola | Balzac
+¿Quién escribió «Los tres mosqueteros»? | Alejandro Dumas | Victor Hugo | Julio Verne | Molière
+¿Cuántos eran en realidad los mosqueteros protagonistas, con D'Artagnan? | Cuatro | Tres | Cinco | Dos
+¿Quién escribió «Cuento de Navidad», con el avaro Scrooge? | Charles Dickens | Oscar Wilde | Mark Twain | Lewis Carroll
+¿Quién escribió «Las aventuras de Tom Sawyer»? | Mark Twain | Jack London | Herman Melville | Edgar Allan Poe
+¿Quién escribió «Moby Dick»? | Herman Melville | Jack London | Julio Verne | Robert L. Stevenson
+¿Quién escribió «La isla del tesoro»? | Robert L. Stevenson | Daniel Defoe | Julio Verne | Jonathan Swift
+¿Quién escribió «Robinson Crusoe»? | Daniel Defoe | Jonathan Swift | Stevenson | Dickens
+¿Qué detective creó Arthur Conan Doyle? | Sherlock Holmes | Hércules Poirot | Miss Marple | Maigret
+¿Qué detective belga creó Agatha Christie? | Hércules Poirot | Sherlock Holmes | Maigret | Philip Marlowe
+¿Qué novela empieza «En un lugar de la Mancha…»? | Don Quijote | La Celestina | El Lazarillo | La Regenta
+¿Quién compuso «Las cuatro estaciones»? | Vivaldi | Bach | Mozart | Beethoven
+¿Qué compositor siguió componiendo aunque se quedó sordo? | Beethoven | Mozart | Chopin | Haydn
+¿Qué compositor escribió «La flauta mágica» siendo muy joven? | Mozart | Verdi | Wagner | Schubert
+¿Qué compositor español escribió el «Concierto de Aranjuez»? | Joaquín Rodrigo | Manuel de Falla | Isaac Albéniz | Enrique Granados
+¿Cómo se llama el género musical y teatral típico español con partes habladas y cantadas? | Zarzuela | Ópera | Opereta | Sainete
+¿Qué instrumento tocaba Paco de Lucía? | Guitarra | Piano | Violín | Cajón
+¿Cuántas teclas tiene un piano normal? | 88 | 76 | 64 | 100
+¿Qué escritor creó al personaje de Manolito Gafotas? | Elvira Lindo | Laura Gallego | Gloria Fuertes | Ana María Matute
+¿Qué poeta escribía versos para niños y tenía un programa en la tele? | Gloria Fuertes | Gabriela Mistral | Carmen Martín Gaite | Rosalía de Castro
+¿Qué pintor pintó «Los girasoles»? | Van Gogh | Gauguin | Monet | Matisse
+¿Qué pintor noruego pintó «El grito»? | Edvard Munch | Gustav Klimt | Egon Schiele | Kandinsky
+¿Qué pintor austriaco pintó «El beso» con mucho dorado? | Gustav Klimt | Egon Schiele | Munch | Chagall
+¿Qué obra de teatro tiene la frase «Ser o no ser»? | Hamlet | Macbeth | Otelo | El rey Lear
+¿Qué famoso libro de cuentos narra Sherezade? | Las mil y una noches | El Decamerón | Los cuentos de Canterbury | El conde Lucanor
+¿Cómo se llama la lámpara mágica famosa de «Las mil y una noches»? | La de Aladino | La de Simbad | La de Alí Babá | La de Sherezade
+¿Quién escribió «La Celestina»? | Fernando de Rojas | Juan Ruiz | Jorge Manrique | Garcilaso
+¿Qué poema épico cuenta las hazañas de Rodrigo Díaz de Vivar? | Cantar de mio Cid | La Ilíada | La Odisea | La Eneida
+¿Quién escribió «La Odisea»? | Homero | Virgilio | Sófocles | Platón
+¿Cómo se llama el héroe de «La Odisea»? | Ulises | Aquiles | Héctor | Hércules
+¿Qué escritor argentino escribió «El Aleph»? | Jorge Luis Borges | Julio Cortázar | Ernesto Sabato | Adolfo Bioy Casares
+¿Qué escritor creó al detective Pepe Carvalho? | Manuel Vázquez Montalbán | Eduardo Mendoza | Arturo Pérez-Reverte | Juan Marsé
+¿Qué escritor creó al capitán Alatriste? | Arturo Pérez-Reverte | Javier Marías | Carlos Ruiz Zafón | Eduardo Mendoza
+¿Qué novela de Carlos Ruiz Zafón transcurre en el Cementerio de los Libros Olvidados? | La sombra del viento | El tiempo entre costuras | La catedral del mar | El infinito en un junco
+¿Quién pintó el cuadro «Guernica»? | Picasso | Dalí | Miró | Goya
+¿Qué color se obtiene mezclando azul y amarillo? | Verde | Morado | Naranja | Marrón
+¿Qué color se obtiene mezclando rojo y blanco? | Rosa | Naranja | Morado | Granate
+¿Cuáles son los tres colores primarios en pintura tradicional? | Rojo, amarillo y azul | Rojo, verde y azul | Negro, blanco y gris | Naranja, verde y morado
+¿Qué artista estadounidense pintó latas de sopa Campbell? | Andy Warhol | Roy Lichtenstein | Keith Haring | Jackson Pollock
+¿Quién escribió «Rimas y leyendas»? | Bécquer | Espronceda | Zorrilla | Larra
+¿Qué famoso cómic belga tiene un reportero con un perro llamado Milú? | Tintín | Astérix | Spirou | Lucky Luke
+¿Qué personajes de cómic son galos y beben poción mágica? | Astérix y Obélix | Mortadelo y Filemón | Zipi y Zape | Tintín y Haddock
+¿Quién creó a Mortadelo y Filemón? | Francisco Ibáñez | Escobar | Quino | Goscinny
+¿Qué dibujante argentino creó a Mafalda? | Quino | Francisco Ibáñez | Forges | Mingote
