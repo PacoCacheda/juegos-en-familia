@@ -4,7 +4,7 @@ body{background:var(--palido);color:var(--tinta);touch-action:manipulation;-webk
 h1{font-size:52px}.gr{font-size:20px;line-height:1.4}.pe{font-size:16px;opacity:.75}
 button,input{font:inherit;color:inherit;border:0;border-radius:20px;background:#fff;min-height:60px;padding:8px 20px;font-size:21px;width:100%}
 button{cursor:pointer}input{border:3px solid var(--tinta);user-select:text;-webkit-user-select:text}
-.pri{background:var(--naranja);color:#fff}.ama{background:var(--amarillo)}button:disabled{opacity:.45}button:active{filter:brightness(.94)}
+.pri{background:var(--naranja);color:#fff}.sec{background:transparent;border:3px solid var(--tinta)}.ama{background:var(--amarillo)}button:disabled{opacity:.45}button:active{filter:brightness(.94)}
 .fams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fams button{min-height:64px;font-size:19px;border:4px solid transparent}.fams [aria-pressed=true]{background:#FFE9B5;border-color:var(--naranja)}
 .num{display:flex;align-items:center;gap:12px;font-size:21px}.num button{width:60px;flex:none;padding:0;font-size:30px}.num b{min-width:44px;text-align:center;font-size:30px}
 .gordo{margin:auto;width:min(78vw,330px);aspect-ratio:1;border-radius:50%;font:400 64px Titulo,cursive;background:var(--naranja);color:#fff;box-shadow:0 12px 0 #C4532A;transition:transform .05s}
@@ -30,6 +30,23 @@ button{cursor:pointer}input{border:3px solid var(--tinta);user-select:text;-webk
   // Enlace discreto a la canción en Apple Music (de ahí vienen los trozos)
   function enApple(idc) { var i = el('img', { src: '/apple-music.svg', alt: 'Escuchar en Apple Music', style: 'height:34px;display:block' }); i.onerror = function () { i.replaceWith(document.createTextNode('Escúchala en Apple Music ›')); };
     return el('a', { href: 'https://music.apple.com/es/song/' + idc, target: '_blank', rel: 'noopener', style: 'display:inline-block;margin:6px 0 2px;font-size:15px;color:inherit' }, i); }
+  // ---------- QR de la wifi de invitados: lo pone quien maneja la partida; la tele lo enseña en la sala ----------
+  var vWifi = false, redW = '';
+  function botonWifi() { return el('button', { 'class': 'sec', onclick: function () { fetch('/wifi').then(function (r) { return r.json(); }).then(function (r) { redW = r.red || ''; vWifi = true; dibujado = ''; pinta(); }, function () {}); } }, '📶 QR de la wifi'); }
+  function formWifi() {
+    var sin = { autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', autocomplete: 'off' },
+      r = el('input', Object.assign({ maxlength: 32, placeholder: 'Nombre de la wifi', 'aria-label': 'Nombre de la wifi', value: redW }, sin)),
+      k = el('input', Object.assign({ type: 'password', maxlength: 63, placeholder: 'Contraseña', 'aria-label': 'Contraseña de la wifi' }, sin)),
+      av = el('p', { 'class': 'pe', style: 'color:#C4532A;min-height:20px' });
+    function sal() { vWifi = false; dibujado = ''; pinta(); }
+    function guarda(t) { fetch('/wifi', { method: 'POST', body: t }).then(function (x) { if (!x.ok) throw 0; sal(); }).catch(function () { av.textContent = 'No se ha podido guardar. Revisa el nombre y la contraseña.'; }); }
+    return pon('wifi', [el('h1', { style: 'font-size:36px' }, 'QR de la wifi'),
+      el('p', { 'class': 'gr' }, 'La tele enseñará un código para entrar en la wifi antes de jugar. Quien lo escanee podrá ver la contraseña: usa la wifi de invitados, no la de casa.'),
+      r, k, el('label', { 'class': 'pe', style: 'display:flex;gap:10px;align-items:center' }, el('input', { type: 'checkbox', style: 'width:24px;min-height:24px', onchange: function () { k.type = this.checked ? 'text' : 'password'; } }), 'Ver la contraseña'), av,
+      el('button', { 'class': 'pri', onclick: function () { var n = r.value.trim(); if (!n) { av.textContent = 'Falta el nombre de la wifi.'; return r.focus(); } if (k.value.length < 8) { av.textContent = 'La contraseña tiene al menos 8 letras o números.'; return k.focus(); } guarda(n + '\n' + k.value); } }, 'Ponerlo en la tele'),
+      redW ? el('button', { 'class': 'sec', onclick: function () { guarda(''); } }, 'Quitarlo de la tele') : null,
+      el('button', { 'class': 'sec', onclick: sal }, 'Volver')]);
+  }
   function pinta() {
     var j = yo(), f = E ? E.fase : '';
     if (!E) return pon('nada', [el('h1', null, '¿Qué suena?'), el('p', { 'class': 'gr' }, 'Buscando la tele…')]);
@@ -38,13 +55,14 @@ button{cursor:pointer}input{border:3px solid var(--tinta);user-select:text;-webk
       return pon('entrar', [el('h1', null, '¿Cómo te llamas?'), i, el('button', { 'class': 'pri', onclick: function () { var n = i.value.trim(); if (!n) return i.focus(); nombre = n; localStorage.setItem('qs-nombre', n); manda({ tipo: 'entrar', nombre: n }); } }, 'Entrar'), el('p', { 'class': 'pe' }, 'Sale en la tele y en el marcador.')]);
     }
     var jefe = E.anfitrion === id && !E.ipad; // con iPad, todo se elige allí
+    if (f === 'sala' && jefe && vWifi) return formWifi();
     if (f === 'sala' && jefe) {
       if (!elegidas) elegidas = E.elegidas && E.elegidas.length ? E.elegidas.slice() : [E.familias[0] && E.familias[0].id];
       return pon('elige' + elegidas.join() + total + E.mensaje, [arriba(), el('h1', { style: 'font-size:40px' }, 'Elige las canciones'),
         el('div', { 'class': 'fams' }, E.familias.map(function (x) { var on = elegidas.indexOf(x.id) >= 0; return el('button', { 'aria-pressed': on, onclick: function () { if (on) elegidas = elegidas.filter(function (y) { return y !== x.id; }); else elegidas.push(x.id); pinta(); } }, (on ? '✓ ' : '') + x.nombre); })),
         el('div', { 'class': 'num' }, 'Canciones:', el('button', { 'aria-label': 'Menos canciones', onclick: function () { total = Math.max(5, total - 1); pinta(); } }, '–'), el('b', null, total), el('button', { 'aria-label': 'Más canciones', onclick: function () { total = Math.min(20, total + 1); pinta(); } }, '+')),
         E.mensaje ? el('p', { 'class': 'gr', style: 'color:#C4532A' }, E.mensaje) : null,
-        el('div', { 'class': 'abajo' }, el('button', { 'class': 'pri', disabled: elegidas.length ? null : '', onclick: function () { manda({ tipo: 'empezar', familias: elegidas, total: total }); } }, '¡A jugar!'))]);
+        el('div', { 'class': 'abajo' }, el('button', { 'class': 'pri', disabled: elegidas.length ? null : '', onclick: function () { manda({ tipo: 'empezar', familias: elegidas, total: total }); } }, '¡A jugar!'), botonWifi())]);
     }
     if (f === 'sala') { var a = E.jugadores.filter(function (x) { return x.id === E.anfitrion; })[0]; return pon('sala' + (a && a.nombre) + E.ipad, [arriba(), el('h1', null, '¡Dentro!'), el('p', { 'class': 'gr' }, E.ipad ? 'Las canciones se eligen en el iPad del centro. Cuando empiece, aquí saldrá tu botón.' : (a ? a.nombre : 'Alguien') + ' está eligiendo las canciones. Mira la tele.')]); }
     if (f === 'preparando') return pon('prep', [arriba(), el('h1', null, 'Preparando…'), el('p', { 'class': 'gr' }, 'La tele está trayendo las canciones.')]);

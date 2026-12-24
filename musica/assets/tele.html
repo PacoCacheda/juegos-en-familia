@@ -211,18 +211,27 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
   // Distintivo oficial de Apple Music junto a los trozos y carátulas que vienen de Apple (sus condiciones lo piden): discreto, en la esquina
   function conApple() { return ['sonando', 'respondiendo', 'fallo', 'resultado', 'empate', 'final', 'desfile'].indexOf(J.fase) >= 0; }
   function apple() { var i = el('img', { src: '/apple-music.svg', alt: 'Escuchar en Apple Music', style: 'position:absolute;right:56px;bottom:' + (J.fase === 'final' || J.fase === 'desfile' ? 8 : 32) + 'px;height:36px' }); i.onerror = function () { i.remove(); }; return i; }
+  // QR de la wifi de invitados (lo pone desde su móvil quien maneja la partida): en la sala salen dos pasos
+  var WIFI = null;
+  function miraWifi() { fetch('/wifi').then(function (r) { return r.json(); }).then(function (w) { w = w && w.red ? w : null; if (JSON.stringify(w) !== JSON.stringify(WIFI)) { WIFI = w; if (J.fase === 'sala') pinta(); } }, function () {}); }
+  function qrWifi(t) { var e = function (s) { return s.replace(/([\\;,:"])/g, '\\$1'); }; return qr(t, 'WIFI:T:' + (WIFI.clave ? 'WPA;S:' + e(WIFI.red) + ';P:' + e(WIFI.clave) : 'nopass;S:' + e(WIFI.red)) + ';;'); }
+  function pasoQR(n, t, s, q) { return el('div', { style: 'width:190px;text-align:center' }, el('p', { 'class': 'am', style: 'font-size:25px;line-height:1.15;margin-bottom:12px;min-height:58px' }, n + '. ' + t), q, el('p', { 'class': 'su', style: 'font-size:20px;margin-top:10px;overflow-wrap:anywhere' }, s)); }
+  function codigos() {
+    if (!WIFI) return el('div', { style: 'position:absolute;right:80px;top:86px;text-align:center' }, qr(300, URL_MOVIL), el('p', { style: 'font-size:26px;margin-top:14px' }, 'Apunta con el móvil'));
+    return el('div', { style: 'position:absolute;right:64px;top:64px;display:flex;gap:28px' }, pasoQR(1, 'Entra en la wifi', WIFI.red, qrWifi(190)), pasoQR(2, 'Entra en el juego', 'Apunta con el móvil', qr(190, URL_MOVIL)));
+  }
   function pinta() {
     var f = J.fase, c = J.lista[J.n];
     if (f === 'sala') {
       var a = quien(J.anfitrion);
-      return pon('sala' + JSON.stringify([J.jugadores.map(function (j) { return j.nombre; }), J.anfitrion, J.ipad, J.voz, J.mensaje]), [
+      return pon('sala' + JSON.stringify([J.jugadores.map(function (j) { return j.nombre; }), J.anfitrion, J.ipad, J.voz, J.mensaje, WIFI]), [
         el('div', { style: 'position:absolute;left:72px;top:56px;width:700px' }, el('h1', { 'class': 'am', style: 'font-size:104px' }, '¿Qué suena?'), raya(380),
           el('p', { style: 'font-size:30px;margin:20px 0 18px' }, J.jugadores.length ? (J.ipad ? 'Las canciones se eligen en el iPad del centro.' : a ? a.nombre + ' elige las canciones en su móvil.' : '') : 'Escanead el código con el móvil y escribid vuestro nombre.'),
           el('div', null, J.jugadores.map(function (j) { return el('span', { 'class': 'chip' }, j.nombre); })),
           J.mensaje ? el('p', { 'class': 'na', style: 'font-size:26px;margin-top:14px' }, J.mensaje) : null),
         el('div', { style: 'position:absolute;left:72px;bottom:96px;width:720px;background:var(--pino2);border-radius:22px;padding:20px 26px' }, el('p', { 'class': 'am', style: 'font-size:26px;margin-bottom:10px' }, 'Cómo se juega'),
           [['🎵', 'Suena un trocito de canción. Si la sabes, pulsa «¡La sé!» en tu móvil.'], mm() ? [icoMando(32), 'Coge el mando, pulsa OK y di el título o el cantante: de 4 puntos (al primer segundo) a 1 (al final). Si dices los dos, 1 más.'] : ['🎤', 'Cuando ponga «¡Habla ahora!», di el título o el cantante: de 4 puntos (al primer segundo) a 1 (al final). Si dices los dos, 1 más.'], ['✋', 'Si fallas, ya no puedes pulsar en esa canción.']].map(function (x) { return el('p', { style: 'font-size:23px;line-height:1.35;display:flex;gap:12px;margin-top:4px' }, el('span', null, x[0]), el('span', null, x[1])); })),
-        el('div', { style: 'position:absolute;right:80px;top:86px;text-align:center' }, qr(300, URL_MOVIL), el('p', { style: 'font-size:26px;margin-top:14px' }, 'Apunta con el móvil')),
+        codigos(),
         mm() ? el('div', { style: 'position:absolute;right:80px;bottom:40px;display:flex;align-items:center;gap:18px' }, el('p', { style: 'font-size:21px;text-align:right;line-height:1.35;width:300px' }, icoMando(30), '  Se contesta con el mando de la tele.', el('br'), el('span', { 'class': 'su' }, '¿Preferís el iPad? Escanead este con él.')), qr(110, URL_IPAD_HTTP)) : el('div', { style: 'position:absolute;right:80px;bottom:44px;display:flex;align-items:center;gap:18px' }, J.ipad ? el('p', { style: 'font-size:24px' }, '🎤 iPad del centro: escuchando ✓') : [el('p', { 'class': 'su', style: 'font-size:22px;text-align:right;line-height:1.3' }, 'iPad del centro:', el('br'), 'escanea este con el iPad'), qr(120, URL_IPAD_HTTP)])]);
     }
     if (f === 'preparando') return pon('prep' + J.prep.listas, [el('div', { style: 'position:absolute;left:72px;top:200px' }, el('h1', { style: 'font-size:84px' }, 'Preparando las canciones…'), el('div', { 'class': 'barra', style: 'width:600px;height:20px;margin:40px 0 18px' }, el('i', { style: 'width:' + (100 * J.prep.listas / Math.max(1, J.prep.total)) + '%' })), el('p', { 'class': 'su', style: 'font-size:28px' }, J.prep.listas + ' de ' + J.prep.total + '. La primera vez se traen de internet; después ya se quedan en la tele.'))]);
@@ -278,6 +287,7 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
   }
 
   // Si la tele cambia de dirección (al encenderse a veces empieza por la wifi), se rehacen los códigos
+  miraWifi(); setInterval(miraWifi, 5000);
   setInterval(function () { fetch('/este.js').then(function (r) { return r.text(); }).then(function (t) { var m = /URL_MOVIL='([^']*)'/.exec(t), i = /URL_IPAD='([^']*)'/.exec(t), h = /URL_IPAD_HTTP='([^']*)'/.exec(t); if (m && m[1] !== URL_MOVIL) { URL_MOVIL = m[1]; URL_IPAD = i ? i[1] : URL_IPAD; URL_IPAD_HTTP = h ? h[1] : URL_IPAD_HTTP; dibujado = ''; pinta(); } }).catch(function () {}); }, 5000);
   fetch('/canciones.json').then(function (r) { return r.json(); }).then(function (d) { C = d; Reglas.catalogo(d.canciones); publica(); escucha(); });
 })();

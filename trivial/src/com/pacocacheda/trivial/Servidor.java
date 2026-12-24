@@ -61,6 +61,12 @@ public class Servidor {
         if (ruta.equals("/estado") && tele) { synchronized (this) { estado = cuerpo; version++; notifyAll(); } json(out, "{\"ok\":true}"); }
         else if (ruta.equals("/accion") && cuerpo.startsWith("{") && cuerpo.length() < 4000) { long n; synchronized (this) { acciones.add(cuerpo); n = base + acciones.size(); if (acciones.size() > 500) { acciones.subList(0, 250).clear(); base += 250; } notifyAll(); } json(out, "{\"ok\":true,\"n\":" + n + "}"); }
         else if (ruta.equals("/familia") && cuerpo.startsWith("[") && cuerpo.length() < 150000) { synchronized (this) { guardar(cuerpo.getBytes(StandardCharsets.UTF_8), new File(cache, "familia.json")); } json(out, "{\"ok\":true}"); }
+        else if (ruta.equals("/wifi") && cuerpo.length() < 400) { // la wifi de invitados para el QR de la sala; vacío = quitarla
+            String[] d = cuerpo.split("\n", 2); String r = d[0].trim(), k = d.length > 1 ? d[1] : ""; File w = new File(cache, "wifi");
+            if (cuerpo.isEmpty()) w.delete();
+            else if (r.isEmpty() || r.getBytes(StandardCharsets.UTF_8).length > 32 || !k.isEmpty() && !k.matches("[^\\p{Cntrl}]{8,63}")) { responder(out, "400 Bad Request", "text/plain", "no".getBytes()); return; }
+            else synchronized (this) { guardar((r + "\n" + k).getBytes(StandardCharsets.UTF_8), w); }
+            json(out, "{\"ok\":true}"); }
         else responder(out, "404 Not Found", "text/plain", "no".getBytes());
     }
 
@@ -77,6 +83,10 @@ public class Servidor {
         if (ruta.equals("/familia")) { File f = new File(cache, "familia.json"); byte[] b; synchronized (this) { if (f.isFile()) try (InputStream i = new FileInputStream(f)) { b = todo(i); } else b = "[]".getBytes(); } json(out, new String(b, StandardCharsets.UTF_8)); return; }
         if (ruta.equals("/certificado")) { byte[] b; try (InputStream r = recursos.abrir("ca.crt")) { b = todo(r); } catch (IOException e) { responder(out, "404 Not Found", "text/plain", "no".getBytes()); return; }
             cabeza(out, "200 OK", "application/x-x509-ca-cert", b.length, "Content-Disposition: attachment; filename=\"Que suena.crt\"\r\n"); out.write(b); out.flush(); return; }
+        if (ruta.equals("/wifi")) { // el nombre lo ve cualquiera; la clave, solo la propia tele (para pintar el QR)
+            String[] d = "".split("x"); File w = new File(cache, "wifi"); if (w.isFile()) try (InputStream i = new FileInputStream(w)) { d = new String(todo(i), StandardCharsets.UTF_8).split("\n", 2); }
+            String r = d.length > 0 ? d[0] : "", k = d.length > 1 ? d[1] : "";
+            json(out, "{\"red\":" + cita(r) + (tele ? ",\"clave\":" + cita(k) : "") + "}"); return; }
         if (ruta.equals("/hola")) { responder(out, "200 OK", "text/plain", "hola".getBytes(), "Access-Control-Allow-Origin: *\r\n"); return; }
         if (ruta.equals("/este.js")) { String ip = ip(); responder(out, "200 OK", "text/javascript; charset=utf-8", ("var URL_MOVIL='http://" + ip + ":" + http + "/',URL_IPAD='" + (https > 0 ? "https://" + ip + ":" + https + "/ipad" : "") + "',URL_IPAD_HTTP='http://" + ip + ":" + http + "/ipad';ARRANQUE='" + ARRANQUE + "';").getBytes(StandardCharsets.UTF_8)); return; }
         String f = ruta.equals("/") ? "movil.html" : ruta.equals("/tele") ? "tele.html" : ruta.equals("/ipad") ? "ipad.html" : ruta.substring(1);
@@ -100,6 +110,7 @@ public class Servidor {
 
     private static long num(String s) { try { return s == null ? -1 : Long.parseLong(s); } catch (NumberFormatException e) { return -1; } }
     private static byte[] todo(InputStream r) throws IOException { ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] q = new byte[16384]; for (int n; (n = r.read(q)) > 0; ) b.write(q, 0, n); return b.toByteArray(); }
+    private static String cita(String t) { StringBuilder b = new StringBuilder("\""); for (char c : t.toCharArray()) { if (c == '"' || c == '\\') b.append('\\').append(c); else if (c < 32) b.append(String.format("\\u%04x", (int) c)); else b.append(c); } return b.append('"').toString(); }
     private static void json(OutputStream o, String t) throws IOException { responder(o, "200 OK", "application/json; charset=utf-8", t.getBytes(StandardCharsets.UTF_8)); }
     private static void responder(OutputStream o, String e, String t, byte[] b) throws IOException { responder(o, e, t, b, ""); }
     private static void responder(OutputStream o, String e, String t, byte[] b, String mas) throws IOException { cabeza(o, e, t, b.length, "Cache-Control: no-store\r\n" + mas); o.write(b); o.flush(); }

@@ -80,6 +80,9 @@ Casi todo se queda en la red de casa: fotos, nombres, puntos, dibujos y pregunta
 - **Se mira la tele, no el móvil.** En Garabatos y Borrones hay un solo mando que se pasa. En ¿Qué suena? y ¿Quién sabe más? cada uno
   tiene su móvil, pero solo para pulsar: la canción, la pregunta y los marcadores están en la tele.
 - **La tele no sabe la palabra.** En Garabatos no la recibe mientras está en juego, así que no puede enseñarla por error.
+- **Una wifi para los invitados.** Quien maneja la partida puede apuntar desde su móvil una wifi de invitados, y la sala
+  enseña dos códigos: uno para entrar en esa wifi y otro para entrar en el juego. La clave se queda en la tele: los móviles
+  solo ven el nombre. Debajo de los códigos no sale la dirección de la tele, solo qué hacer.
 - **Que se corte la wifi no estropea la noche.** La partida sigue donde estaba y las fotos esperan en el móvil.
 - **La wifi no quita puntos.** En ¿Quién sabe más? los botones del móvil están encendidos desde que sale la pregunta, así que no
   hay que esperar a que la tele avise. Se puede contestar mientras la tele lee (cuenta como el segundo 0), y la tele mide el

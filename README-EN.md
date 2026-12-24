@@ -73,6 +73,9 @@ things go out:
   the TV. So ¿Qué suena? listens through the TV remote (which only opens its mic when a button is pressed, hence the OK) or an
   iPad that trusts a home-made certificate. Typing always works too.
 - **The TV doesn't know the word.** In Garabatos it never receives it while it is in play, so it can't give it away.
+- **A Wi-Fi for guests.** Whoever runs the game can enter a guest Wi-Fi from their phone, and the lobby shows two codes: one
+  to join that Wi-Fi and one to join the game. The password stays on the TV: phones only see the network name. The TV's address
+  isn't shown under the codes, just what to do.
 - **A Wi-Fi drop doesn't spoil the night.** The game carries on where it was, and photos wait on the phone.
 - **Measured on the real device.** The median time from stroke to TV response is 47 ms on a Mi Box 3 and 33 ms on a Sony with
   Android 12. These are one-off readings, not a benchmark.

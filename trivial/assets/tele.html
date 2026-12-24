@@ -128,16 +128,25 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
   function opciones(marcar) { return el('div', { 'class': 'g4' }, J.op.map(function (t, i) { return el('div', { 'class': 'r c' + i + (marcar ? (i === J.buena ? ' buena' : ' apag') : ' entra'), style: marcar ? null : 'animation-delay:' + (i * .08) + 's' }, el('span', { 'class': 'f' }, FOR[i]), el('span', null, t + (marcar && i === J.buena ? ' ✓' : ''))); })); }
   function tam(t) { var l = String(t).length; return l < 50 ? 64 : l < 90 ? 54 : l < 140 ? 44 : 38; }
   function confeti() { var c = el('div', { style: 'position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2' }), col = ['#FFC94A', '#FF7A45', '#6BC670', '#5BB8F0', '#C58BF2', '#ffffff']; for (var i = 0; i < 110; i++) { var w = 10 + Math.random() * 12; c.appendChild(el('i', { style: 'position:absolute;top:-40px;left:' + (Math.random() * 100) + '%;width:' + w + 'px;height:' + (w * .45) + 'px;background:' + col[i % col.length] + ';border-radius:2px;animation:cae ' + (3 + Math.random() * 3.5) + 's linear ' + (Math.random() * 2.5) + 's infinite;--g:' + (Math.random() * 720 - 360) + 'deg;--x:' + (Math.random() * 160 - 80) + 'px' })); } return c; }
+  // QR de la wifi de invitados (lo pone desde su móvil quien maneja la partida): en la sala salen dos pasos
+  var WIFI = null;
+  function miraWifi() { fetch('/wifi').then(function (r) { return r.json(); }).then(function (w) { w = w && w.red ? w : null; if (JSON.stringify(w) !== JSON.stringify(WIFI)) { WIFI = w; if (J.fase === 'sala') pinta(); } }, function () {}); }
+  function qrWifi(t) { var e = function (s) { return s.replace(/([\\;,:"])/g, '\\$1'); }; return qr(t, 'WIFI:T:' + (WIFI.clave ? 'WPA;S:' + e(WIFI.red) + ';P:' + e(WIFI.clave) : 'nopass;S:' + e(WIFI.red)) + ';;'); }
+  function pasoQR(n, t, s, q) { return el('div', { style: 'width:190px;text-align:center' }, el('p', { 'class': 'am', style: 'font-size:25px;line-height:1.15;margin-bottom:12px;min-height:58px' }, n + '. ' + t), q, el('p', { 'class': 'su', style: 'font-size:20px;margin-top:10px;overflow-wrap:anywhere' }, s)); }
+  function codigos() {
+    if (!WIFI) return el('div', { style: 'position:absolute;right:80px;top:86px;text-align:center' }, qr(300, URL_MOVIL), el('p', { style: 'font-size:26px;margin-top:14px' }, 'Apunta con el móvil'));
+    return el('div', { style: 'position:absolute;right:64px;top:64px;display:flex;gap:28px' }, pasoQR(1, 'Entra en la wifi', WIFI.red, qrWifi(190)), pasoQR(2, 'Entra en el juego', 'Apunta con el móvil', qr(190, URL_MOVIL)));
+  }
   function pinta() {
     var f = J.fase, p = J.lista[J.n];
     if (f === 'sala') { var a = quien(J.anfitrion);
-      return pon('sala' + JSON.stringify([J.jugadores.map(function (j) { return j.nombre; }), J.anfitrion, J.ipad, J.mensaje, URL_MOVIL]), [
+      return pon('sala' + JSON.stringify([J.jugadores.map(function (j) { return j.nombre; }), J.anfitrion, J.ipad, J.mensaje, URL_MOVIL, WIFI]), [
         el('div', { style: 'position:absolute;left:72px;top:56px;width:720px' }, el('h1', { 'class': 'am', style: 'font-size:100px' }, '¿Quién sabe más?'), raya(380),
           el('p', { style: 'font-size:30px;margin:20px 0 18px' }, J.jugadores.length ? (a ? a.nombre + ' elige las preguntas en su móvil.' : '') : 'Escanead el código con el móvil y escribid vuestro nombre.'),
           el('div', null, J.jugadores.map(function (j) { return el('span', { 'class': 'chip' }, j.nombre); })), J.mensaje ? el('p', { 'class': 'na', style: 'font-size:26px;margin-top:14px' }, J.mensaje) : null),
         el('div', { style: 'position:absolute;left:72px;bottom:96px;width:720px;background:var(--pino2);border-radius:22px;padding:20px 26px' }, el('p', { 'class': 'am', style: 'font-size:26px;margin-bottom:10px' }, 'Cómo se juega'),
           [['❓', 'Sale la pregunta y la tele la lee en voz alta.'], ['🎨', 'Contesta en tu móvil con el color de la respuesta: tienes 10 segundos.'], ['⚡', 'Cuanto antes aciertes, más puntos: de 4 a 1. La última pregunta vale el doble.']].map(function (x) { return el('p', { style: 'font-size:23px;line-height:1.35;display:flex;gap:12px;margin-top:4px' }, el('span', null, x[0]), el('span', null, x[1])); })),
-        el('div', { style: 'position:absolute;right:80px;top:86px;text-align:center' }, qr(300, URL_MOVIL), el('p', { style: 'font-size:26px;margin-top:14px' }, 'Apunta con el móvil')),
+        codigos(),
         el('p', { 'class': 'su', style: 'position:absolute;right:80px;top:444px;width:300px;text-align:center;font-size:21px;line-height:1.35' }, 'El primero que entra elige las preguntas y maneja la partida.')]); }
     if (f === 'doble') return pon('doble' + J.n, [el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center' }, el('p', { style: 'font-size:40px' }, 'Última pregunta'), el('h1', { 'class': 'am entra', style: 'font-size:170px' }, '¡Vale el doble!'), el('p', { style: 'font-size:36px;margin-top:10px' }, 'Hasta 8 puntos'))]);
     if (f === 'empate') return pon('empate' + J.n, [el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center' }, el('h1', { 'class': 'am', style: 'font-size:150px' }, '¡Empate!'), el('p', { style: 'font-size:38px;margin-top:20px' }, 'Una pregunta más, solo para ', nombres(J.desempate), '.'))]);
@@ -157,6 +166,7 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
         g.length > 3 ? el('div', { style: 'position:absolute;right:50px;top:170px' }, marcador(10)) : null]); }
   }
   function cargaFamilia() { return fetch('/familia').then(function (r) { return r.json(); }).then(function (l) { FAM = Array.isArray(l) ? l.filter(function (p) { return p && p.p && p.ok && p.mal && p.mal.length >= 3; }) : []; if (J.fase === 'sala') publica(); }, function () {}); }
+  miraWifi(); setInterval(miraWifi, 5000);
   setInterval(function () { fetch('/este.js').then(function (r) { return r.text(); }).then(function (t) { var m = /URL_MOVIL='([^']*)'/.exec(t), i = /URL_IPAD='([^']*)'/.exec(t), h = /URL_IPAD_HTTP='([^']*)'/.exec(t); if (m && m[1] !== URL_MOVIL) { URL_MOVIL = m[1]; URL_IPAD = i ? i[1] : URL_IPAD; URL_IPAD_HTTP = h ? h[1] : URL_IPAD_HTTP; dibujado = ''; pinta(); } }).catch(function () {}); }, 5000);
   fetch('/preguntas.json').then(function (r) { return r.json(); }).then(function (d) { C = d; return cargaFamilia(); }).then(function () { publica(); escucha(); });
 })();

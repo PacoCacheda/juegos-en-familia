@@ -58,12 +58,29 @@ input{border:3px solid var(--tinta);user-select:text;-webkit-user-select:text}.p
       E.mensaje ? el('p', { 'class': 'gr', style: 'color:#C4532A' }, E.mensaje) : null,
       el('button', { 'class': 'pri', disabled: elegidas.length ? null : '', onclick: function () { manda({ tipo: 'empezar', categorias: elegidas, total: total }); } }, '¡A jugar! (' + E.jugadores.length + (E.jugadores.length === 1 ? ' jugador)' : ' jugadores)')),
       el('p', { 'class': 'pe', style: 'text-align:center' }, 'Espera a que entren todos antes de empezar.'),
-      el('button', { 'class': 'sec', onclick: function () { editor = true; cargaFam().then(redibuja); } }, '✏️ Preguntas de la familia'), cerrar()]);
+      el('button', { 'class': 'sec', onclick: function () { editor = true; cargaFam().then(redibuja); } }, '✏️ Preguntas de la familia'), botonWifi(), cerrar()]);
   }
   // Los botones valen desde que sale la pregunta (aunque la tele esté leyendo); el tiempo lo cuenta la tele
   function botones() { return el('div', { 'class': 'g4' }, [0, 1, 2, 3].map(function (k) { return el('button', { 'class': 'c' + k, 'aria-label': 'Respuesta ' + NOM[k], onpointerdown: function (ev) {
     ev.preventDefault(); if (!E || ['pregunta', 'opciones', 'respuestas'].indexOf(E.fase) < 0 || mia[E.n] != null || !juego()) return;
     mia[E.n] = k; vibra(40); manda({ tipo: 'responde', n: E.n, op: k }); pinta(); } }, FOR[k]); })); }
+  // ---------- QR de la wifi de invitados: lo pone quien maneja la partida; la tele lo enseña en la sala ----------
+  var vWifi = false, redW = '';
+  function botonWifi() { return el('button', { 'class': 'sec', onclick: function () { fetch('/wifi').then(function (r) { return r.json(); }).then(function (r) { redW = r.red || ''; vWifi = true; dibujado = ''; pinta(); }, function () {}); } }, '📶 QR de la wifi'); }
+  function formWifi() {
+    var sin = { autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', autocomplete: 'off' },
+      r = el('input', Object.assign({ maxlength: 32, placeholder: 'Nombre de la wifi', 'aria-label': 'Nombre de la wifi', value: redW }, sin)),
+      k = el('input', Object.assign({ type: 'password', maxlength: 63, placeholder: 'Contraseña', 'aria-label': 'Contraseña de la wifi' }, sin)),
+      av = el('p', { 'class': 'pe', style: 'color:#C4532A;min-height:20px' });
+    function sal() { vWifi = false; dibujado = ''; pinta(); }
+    function guarda(t) { fetch('/wifi', { method: 'POST', body: t }).then(function (x) { if (!x.ok) throw 0; sal(); }).catch(function () { av.textContent = 'No se ha podido guardar. Revisa el nombre y la contraseña.'; }); }
+    return pon('wifi', [el('h1', { style: 'font-size:36px' }, 'QR de la wifi'),
+      el('p', { 'class': 'gr' }, 'La tele enseñará un código para entrar en la wifi antes de jugar. Quien lo escanee podrá ver la contraseña: usa la wifi de invitados, no la de casa.'),
+      r, k, el('label', { 'class': 'pe', style: 'display:flex;gap:10px;align-items:center' }, el('input', { type: 'checkbox', style: 'width:24px;min-height:24px', onchange: function () { k.type = this.checked ? 'text' : 'password'; } }), 'Ver la contraseña'), av,
+      el('button', { 'class': 'pri', onclick: function () { var n = r.value.trim(); if (!n) { av.textContent = 'Falta el nombre de la wifi.'; return r.focus(); } if (k.value.length < 8) { av.textContent = 'La contraseña tiene al menos 8 letras o números.'; return k.focus(); } guarda(n + '\n' + k.value); } }, 'Ponerlo en la tele'),
+      redW ? el('button', { 'class': 'sec', onclick: function () { guarda(''); } }, 'Quitarlo de la tele') : null,
+      el('button', { 'class': 'sec', onclick: sal }, 'Volver')]);
+  }
   function pinta() {
     var j = yo(), f = E ? E.fase : '';
     if (!E) return pon('nada', [el('h1', null, '¿Quién sabe más?'), el('p', { 'class': 'gr' }, 'Buscando la tele…')]);
@@ -71,7 +88,7 @@ input{border:3px solid var(--tinta);user-select:text;-webkit-user-select:text}.p
     if (!j) { var i = el('input', { maxlength: 16, autocomplete: 'given-name', placeholder: 'Tu nombre', 'aria-label': 'Tu nombre', value: nombre });
       return pon('entrar', [el('h1', null, '¿Cómo te llamas?'), i, el('button', { 'class': 'pri', onclick: function () { var n = i.value.trim(); if (!n) return i.focus(); nombre = n; localStorage.setItem('qsm-nombre', n); manda({ tipo: 'entrar', nombre: n }); } }, 'Entrar'), el('p', { 'class': 'pe' }, 'Sale en la tele y en el marcador.')]); }
     var jefe = E.anfitrion === id;
-    if (f === 'sala' && jefe) return editor ? familia() : sala();
+    if (f === 'sala' && jefe) return vWifi ? formWifi() : editor ? familia() : sala();
     if (f === 'sala') return pon('sala' + ((E.jugadores.filter(function (x) { return x.id === E.anfitrion; })[0] || {}).nombre), [arriba(), el('h1', null, '¡Dentro!'), el('p', { 'class': 'gr' }, ((E.jugadores.filter(function (x) { return x.id === E.anfitrion; })[0] || {}).nombre || 'El primero que entró') + ' elige las preguntas en su móvil. Cuando empiece, aquí saldrán tus botones de colores.')]);
     if (f === 'doble') return pon('doble', [arriba(), el('div', { 'class': 'centro' }, el('h1', null, '¡Vale el doble!'), el('p', { 'class': 'gr' }, 'Última pregunta: hasta 8 puntos.'))]);
     if (f === 'empate') return pon('empate', [arriba(), el('div', { 'class': 'centro' }, el('h1', null, '¡Empate!'), el('p', { 'class': 'gr' }, juego() ? 'Juegas el desempate: ¡atento!' : 'Mira el desempate en la tele.'))]);
