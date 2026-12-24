@@ -18,6 +18,7 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
 (function () {
   'use strict';
   var M = document.getElementById('m'), C = null, FAM = [], J = { fase: 'sala', jugadores: [], anfitrion: null, total: 15, n: 0, lista: [], ipad: false, elegidas: [], desempate: null };
+  window.__J = J; // para las pruebas automáticas
   var COL = ['#E8623A', '#3D8BD9', '#E8B020', '#3FA35C'], FOR = ['▲', '◆', '●', '■'];
   var desde = 0, ultimoIpad = 0, audioCtx, dibujado = '', inicio = 0, reloj = null, resp = {}, jugadas = [], desempates = 0, paso = null;
   qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
@@ -54,9 +55,10 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
     if (a.tipo === 'entrar' && a.id && a.nombre) { var j = quien(a.id), n = String(a.nombre).trim().slice(0, 16); if (j) j.nombre = n; else J.jugadores.push({ id: a.id, nombre: n, puntos: 0 }); if (!J.anfitrion || !quien(J.anfitrion)) J.anfitrion = a.id; cambia = true; }
     var mando = a.id === J.anfitrion; // manda el primer móvil que entró
     if (a.tipo === 'empezar' && mando && J.jugadores.length && ['sala', 'final'].indexOf(J.fase) >= 0) return empieza(a.categorias || [], a.total || 15);
-    if (a.tipo === 'responde' && J.fase === 'respuestas' && a.n === J.n && quien(a.id) && !resp[a.id] && juegan().some(function (j) { return j.id === a.id; }) && a.op >= 0 && a.op < 4) {
-      var srv = Date.now() - inicio, ms = typeof a.ms === 'number' && a.ms >= 0 && a.ms <= srv ? a.ms : srv; if (ms > Reglas.TIEMPO) return; // vale el tiempo del móvil (sin el retraso de la wifi)
-      resp[a.id] = { op: a.op, ms: ms }; suena(SON.tic);
+    if (a.tipo === 'responde' && ['pregunta', 'opciones', 'respuestas'].indexOf(J.fase) >= 0 && a.n === J.n && quien(a.id) && !resp[a.id] && juegan().some(function (j) { return j.id === a.id; }) && a.op >= 0 && a.op < 4) {
+      // El tiempo lo cuenta la tele desde que acaba de leer; si se contesta mientras lee, cuenta como el segundo 0
+      var ms = J.fase === 'respuestas' ? Date.now() - inicio : 0; if (ms > Reglas.TIEMPO + 2000) return;
+      resp[a.id] = { op: a.op, ms: Math.min(ms, Reglas.TIEMPO) }; suena(SON.tic); if (J.fase !== 'respuestas') return publica();
       if (juegan().every(function (j) { return resp[j.id]; })) { clearTimeout(reloj); reloj = setTimeout(descubre, 400); }
       return publica();
     }
@@ -95,7 +97,7 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
   };
   // Al acabar de leer la pregunta salen las cuatro respuestas y ya se puede contestar
   function muestra() { if (J.fase !== 'pregunta') return; J.fase = 'opciones'; abre(); }
-  function abre() { if (J.fase !== 'opciones') return; try { window.Tele && window.Tele.calla(); } catch (_) {} J.fase = 'respuestas'; inicio = Date.now(); publica(); clearTimeout(reloj); reloj = setTimeout(descubre, Reglas.TIEMPO + 2000); } // margen para los móviles que van con retraso
+  function abre() { if (J.fase !== 'opciones') return; try { window.Tele && window.Tele.calla(); } catch (_) {} J.fase = 'respuestas'; inicio = Date.now(); publica(); clearTimeout(reloj); reloj = setTimeout(descubre, juegan().every(function (j) { return resp[j.id]; }) ? 2500 : Reglas.TIEMPO + 2000); } // margen para los móviles que van con retraso
   function descubre() {
     if (J.fase !== 'respuestas') return; var p = J.lista[J.n], ac = [];
     juegan().forEach(function (j) { var r = resp[j.id]; if (r && r.op === J.buena) { var pt = Reglas.puntos(r.ms, J.doble); j.puntos += pt; ac.push({ id: j.id, nombre: j.nombre, puntos: pt, seg: Math.max(1, Math.round(r.ms / 1000)) }); } });

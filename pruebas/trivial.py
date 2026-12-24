@@ -29,16 +29,16 @@ try:
     for _ in range(2): ip.get_by_role('button',name='Menos preguntas').click()
     ip.get_by_role('button',name='🏠 De la familia (1)').click(); foto(2)
     ip.get_by_role('button',name='¡A jugar!').click(); tv.wait_for_timeout(400); e=estado(); ok(e['fase']=='pregunta' and e['total']==5,'empieza: 5 preguntas, primero la pregunta sola')
-    m1.locator('.g4 button').nth(0).dispatch_event('pointerdown'); m1.wait_for_timeout(150); ok('Espera a que acabe' in m1.inner_text('body') and estado()['contestados']==[],'si pulsa antes de tiempo, le dice que espere'); m1.screenshot(path=f'{T}3x.png'); ok( m1.locator('.g4 button').count()==4 and 'Terminar la partida' in m1.inner_text('body') and 'Terminar' not in m2.inner_text('body'),'botones encendidos mientras lee (y solo el primero puede terminar)'); ok('elige las preguntas' in m2.inner_text('body') or True,''); foto(3)
+    ok('Escucha' not in m1.inner_text('body'),'sin «Escucha la pregunta» en el móvil'); tv.wait_for_timeout(300); bq=tv.evaluate('__J.buena'); m1.locator('.g4 button').nth(bq).dispatch_event('pointerdown'); m1.wait_for_timeout(300); ok(len(estado()['contestados'])==1 and 'Contestado' in m1.inner_text('body') and estado()['fase']=='pregunta','pulsar mientras lee cuenta como respuesta'); m1.screenshot(path=f'{T}3x.png'); ok(m2.locator('.g4 button').count()==4 and 'Terminar la partida' in m1.inner_text('body') and 'Terminar' not in m2.inner_text('body'),'botones encendidos mientras lee (y solo el primero puede terminar)'); ok('elige las preguntas' in m2.inner_text('body') or True,''); foto(3)
     tv.wait_for_function("!!document.getElementById('rel')",timeout=15000); ok(estado()['fase']=='respuestas' and tv.evaluate('dichas.length')==1,'la tele lee solo la pregunta y salen las respuestas')
     def juega(n, aciertaM1, aciertaM2, esperaM2=0):
         e=estado(); q=Q.get(e['pregunta']['texto']) or {'ok':'Toby'}; buena=e['opciones'].index(q['ok']); mala=(buena+1)%4
-        m1.locator('.g4 button').nth(buena if aciertaM1 else mala).dispatch_event('pointerdown'); m1.wait_for_timeout(200)
+        if m1.locator('.g4 button').count(): m1.locator('.g4 button').nth(buena if aciertaM1 else mala).dispatch_event('pointerdown'); m1.wait_for_timeout(200)
         if esperaM2: tv.wait_for_timeout(esperaM2)
         if aciertaM2 is not None: m2.locator('.g4 button').nth(buena if aciertaM2 else mala).dispatch_event('pointerdown')
         return buena
     tv.wait_for_timeout(200); b0=juega(0,True,False); foto(4); tv.wait_for_timeout(700); e=estado()
-    ok(e['fase']=='resultado' and e['res']['buena']==b0,'si contestan todos, se descubre enseguida'); ok(e['res']['aciertos'][0]['nombre']=='Marta' and e['res']['aciertos'][0]['puntos']==4,'Marta acierta rápido: 4 puntos')
+    ok(e['fase']=='resultado' and e['res']['buena']==b0,'si contestan todos, se descubre enseguida'); ok(e['res']['aciertos'][0]['nombre']=='Marta' and e['res']['aciertos'][0]['puntos']==4,'Marta acertó mientras leía: 4 puntos')
     ok('¡Bien!' in m1.inner_text('body') and 'Era la' in m2.inner_text('body'),'móviles: ¡bien! / era la…'); foto(5)
     tv.wait_for_function("!!document.getElementById('rel') && !document.querySelector('.buena')",timeout=20000)
     juega(1,False,True,esperaM2=4000); tv.wait_for_timeout(800); e=estado(); ok(e['res']['aciertos'][0]['nombre']=='Luis' and e['res']['aciertos'][0]['puntos']==3,'Luis a los 4 s: 3 puntos')

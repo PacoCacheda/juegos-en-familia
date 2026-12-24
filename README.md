@@ -81,8 +81,9 @@ Casi todo se queda en la red de casa: fotos, nombres, puntos, dibujos y pregunta
   tiene su móvil, pero solo para pulsar: la canción, la pregunta y los marcadores están en la tele.
 - **La tele no sabe la palabra.** En Garabatos no la recibe mientras está en juego, así que no puede enseñarla por error.
 - **Que se corte la wifi no estropea la noche.** La partida sigue donde estaba y las fotos esperan en el móvil.
-- **La wifi no quita puntos.** En ¿Quién sabe más? cada móvil cuenta su tiempo desde que le salen los botones, y la tele espera
-  un poco a los que van con retraso.
+- **La wifi no quita puntos.** En ¿Quién sabe más? los botones del móvil están encendidos desde que sale la pregunta, así que no
+  hay que esperar a que la tele avise. Se puede contestar mientras la tele lee (cuenta como el segundo 0), y la tele mide el
+  tiempo desde que acaba de leer hasta que le llega cada respuesta.
 - **El micrófono que hay.** Los navegadores solo dan el micrófono a páginas seguras (https), y un móvil cualquiera no se fía de la
   tele. Por eso en ¿Qué suena? escucha el mando de la tele (que solo abre su micro al pulsar un botón: de ahí el OK) o un iPad
   al que se le instala un certificado propio una vez. Y siempre se puede escribir.

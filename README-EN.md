@@ -66,8 +66,9 @@ things go out:
 - **Rules first, then screens, then code.** Each game was agreed in writing and as a storyboard before it was programmed.
 - **Eyes on the TV, not the phone.** Garabatos and Borrones share one controller that gets passed around. In ¿Qué suena? and
   ¿Quién sabe más? everyone has a phone, but only to press: the song, the question and the scores are on the TV.
-- **Wi-Fi lag costs no points.** In ¿Quién sabe más? each phone times itself from when its buttons appear, and the TV waits a
-  little for slow ones.
+- **Wi-Fi lag costs no points.** In ¿Quién sabe más? the phone buttons are live from the moment the question appears, so nobody
+  waits for the TV's signal. You may answer while the TV reads (it counts as second 0), and the TV times each answer from the end
+  of the reading.
 - **Use the microphone you have.** Browsers only give the microphone to secure (https) pages, and a guest's phone won't trust
   the TV. So ¿Qué suena? listens through the TV remote (which only opens its mic when a button is pressed, hence the OK) or an
   iPad that trusts a home-made certificate. Typing always works too.

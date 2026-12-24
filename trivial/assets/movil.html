@@ -60,12 +60,10 @@ input{border:3px solid var(--tinta);user-select:text;-webkit-user-select:text}.p
       el('p', { 'class': 'pe', style: 'text-align:center' }, 'Espera a que entren todos antes de empezar.'),
       el('button', { 'class': 'sec', onclick: function () { editor = true; cargaFam().then(redibuja); } }, '✏️ Preguntas de la familia'), cerrar()]);
   }
-  // El tiempo de cada uno se cuenta en su propio móvil, desde que le salen los botones: así la wifi no quita puntos
-  var TIEMPO = 10000, salen = {};
-  function pronto() { var t = document.getElementById('aviso'); if (!t) return; vibra(15); t.textContent = '¡Espera a que acabe de leer!'; t.classList.remove('meneo'); void t.offsetWidth; t.classList.add('meneo'); }
+  // Los botones valen desde que sale la pregunta (aunque la tele esté leyendo); el tiempo lo cuenta la tele
   function botones() { return el('div', { 'class': 'g4' }, [0, 1, 2, 3].map(function (k) { return el('button', { 'class': 'c' + k, 'aria-label': 'Respuesta ' + NOM[k], onpointerdown: function (ev) {
-    ev.preventDefault(); if (E && (E.fase === 'pregunta' || E.fase === 'opciones')) return pronto(); if (!E || E.fase !== 'respuestas' || mia[E.n] != null || !(E.n in salen)) return; var ms = Date.now() - salen[E.n]; if (ms > TIEMPO) return;
-    mia[E.n] = k; vibra(40); manda({ tipo: 'responde', n: E.n, op: k, ms: ms }); pinta(); } }, FOR[k]); })); }
+    ev.preventDefault(); if (!E || ['pregunta', 'opciones', 'respuestas'].indexOf(E.fase) < 0 || mia[E.n] != null || !juego()) return;
+    mia[E.n] = k; vibra(40); manda({ tipo: 'responde', n: E.n, op: k }); pinta(); } }, FOR[k]); })); }
   function pinta() {
     var j = yo(), f = E ? E.fase : '';
     if (!E) return pon('nada', [el('h1', null, '¿Quién sabe más?'), el('p', { 'class': 'gr' }, 'Buscando la tele…')]);
@@ -77,18 +75,13 @@ input{border:3px solid var(--tinta);user-select:text;-webkit-user-select:text}.p
     if (f === 'sala') return pon('sala' + ((E.jugadores.filter(function (x) { return x.id === E.anfitrion; })[0] || {}).nombre), [arriba(), el('h1', null, '¡Dentro!'), el('p', { 'class': 'gr' }, ((E.jugadores.filter(function (x) { return x.id === E.anfitrion; })[0] || {}).nombre || 'El primero que entró') + ' elige las preguntas en su móvil. Cuando empiece, aquí saldrán tus botones de colores.')]);
     if (f === 'doble') return pon('doble', [arriba(), el('div', { 'class': 'centro' }, el('h1', null, '¡Vale el doble!'), el('p', { 'class': 'gr' }, 'Última pregunta: hasta 8 puntos.'))]);
     if (f === 'empate') return pon('empate', [arriba(), el('div', { 'class': 'centro' }, el('h1', null, '¡Empate!'), el('p', { 'class': 'gr' }, juego() ? 'Juegas el desempate: ¡atento!' : 'Mira el desempate en la tele.'))]);
-    // Los botones están encendidos desde que sale la pregunta; se puede contestar cuando la tele acaba de leer las respuestas
-    if (f === 'pregunta' || f === 'opciones') { if (!juego()) return pon('esp' + E.n, [arriba(), el('div', { 'class': 'centro' }, el('h1', null, 'Desempate'), el('p', { 'class': 'gr' }, 'Esta pregunta es solo para los empatados.'))]);
-      var aviso = f === 'pregunta' ? '🔊 Escucha la pregunta…' : '🔊 Escucha las respuestas…';
-      if (dibujado.indexOf('preg' + E.n + '/') === 0 && dibujado === 'preg' + E.n + '/' + jefe + seguro) { var t0 = document.getElementById('aviso'); if (t0 && !t0.classList.contains('meneo')) t0.textContent = aviso; return; }
-      return pon('preg' + E.n + '/' + jefe + seguro, [arriba(), el('p', { id: 'aviso', 'class': 'gr', style: 'text-align:center;font-weight:700' }, aviso), botones(), jefe ? terminar() : null]); }
-    if (f === 'respuestas') {
+    // Los botones están encendidos desde que sale la pregunta; al salir las respuestas pone «¡Ya! Elige tu color»
+    if (f === 'pregunta' || f === 'opciones' || f === 'respuestas') {
       if (!juego()) return pon('fuera' + E.n, [arriba(), el('div', { 'class': 'centro' }, el('h1', null, 'Desempate'), el('p', { 'class': 'gr' }, 'Esta pregunta es solo para los empatados.'))]);
-      var m = mia[E.n]; if (m != null || E.contestados.indexOf(id) >= 0) return pon('hecho' + E.n, [arriba(), el('div', { 'class': 'centro' }, m != null ? el('div', { 'class': 'forma', style: 'color:' + COL[m] }, FOR[m]) : null, el('h1', null, '¡Contestado!'), el('p', { 'class': 'gr' }, 'Espera a que acabe el tiempo.'))]);
-      if (!(E.n in salen)) { salen[E.n] = Date.now(); setTimeout(pinta, TIEMPO + 60); }
-      if (Date.now() - salen[E.n] > TIEMPO) return pon('tarde' + E.n, [arriba(), el('div', { 'class': 'centro' }, el('h1', null, '¡Tiempo!'), el('p', { 'class': 'gr' }, 'Mira la tele.'))]);
-      if (dibujado.indexOf('preg' + E.n + '/') === 0) { var t = document.getElementById('aviso'); if (t) { t.classList.remove('meneo'); t.textContent = '¡Ya! Elige tu color'; } dibujado = 'botones' + E.n; return; }
-      return pon('botones' + E.n, [arriba(), el('p', { id: 'aviso', 'class': 'gr', style: 'text-align:center;font-weight:700' }, '¡Ya! Elige tu color'), botones()]);
+      var m = mia[E.n]; if (m != null || E.contestados.indexOf(id) >= 0) return pon('hecho' + E.n + jefe + seguro, [arriba(), el('div', { 'class': 'centro' }, m != null ? el('div', { 'class': 'forma', style: 'color:' + COL[m] }, FOR[m]) : null, el('h1', null, '¡Contestado!'), el('p', { 'class': 'gr' }, 'Espera a que acabe el tiempo.')), jefe ? terminar() : null]);
+      var ya = f === 'respuestas' ? '¡Ya! Elige tu color' : '';
+      if (dibujado === 'preg' + E.n + '/' + jefe + seguro) { var t = document.getElementById('aviso'); if (t) t.textContent = ya; return; }
+      return pon('preg' + E.n + '/' + jefe + seguro, [arriba(), el('p', { id: 'aviso', 'class': 'gr', style: 'text-align:center;font-weight:700;min-height:30px' }, ya), botones(), jefe ? terminar() : null]);
     }
     if (f === 'resultado') { var r = E.res, ac = r.aciertos.filter(function (x) { return x.id === id; })[0], b = r.buena;
       if (!juego()) return pon('resj' + E.n, [arriba(), el('div', { 'class': 'centro' }, el('h1', null, 'Era la ' + NOM[b]), el('p', { 'class': 'gr' }, E.opciones[b]))]);
