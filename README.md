@@ -8,6 +8,8 @@
 
 *[English version](README-EN.md)*
 
+**[Mira cómo se juega en kchda.pacocacheda.com](https://kchda.pacocacheda.com/)**
+
 En la Navidad de 2025 jugamos en casa a un juego de dibujar que venía con una suscripción. Al año siguiente ya no la
 teníamos, así que hice los nuestros.
 
@@ -164,4 +166,4 @@ Diseñado por Francisco López Cacheda y construido con asistencia de IA (Claude
 Borrones (y las que se ven en su animación) son de [Noto Emoji](https://github.com/googlefonts/noto-emoji), de Google, con
 licencia Apache 2.0.
 
-<a href="https://pacocacheda.com/kchda.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/kchda-oscuro.svg"><img src="docs/kchda-claro.svg" alt="KCHDA" height="26"></picture></a>
+<a href="https://kchda.pacocacheda.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/kchda-oscuro.svg"><img src="docs/kchda-claro.svg" alt="KCHDA" height="26"></picture></a>

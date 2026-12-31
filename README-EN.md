@@ -5,6 +5,8 @@
 
 *[Versión en español](README.md)*
 
+**[See the games in action at kchda.pacocacheda.com](https://kchda.pacocacheda.com/)** (in Spanish)
+
 At Christmas 2025 we played a drawing game at home that came with a subscription. A year later we no longer had it, so I made
 our own.
 
@@ -101,4 +103,4 @@ Designed by Francisco López Cacheda and built with AI assistance (Claude). MIT 
 keep their own. Borrones' sample pictures (also seen in its animation) are [Noto Emoji](https://github.com/googlefonts/noto-emoji)
 by Google, Apache 2.0.
 
-<a href="https://pacocacheda.com/kchda.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/kchda-oscuro.svg"><img src="docs/kchda-claro.svg" alt="KCHDA" height="26"></picture></a>
+<a href="https://kchda.pacocacheda.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/kchda-oscuro.svg"><img src="docs/kchda-claro.svg" alt="KCHDA" height="26"></picture></a>
