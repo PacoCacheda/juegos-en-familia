@@ -1,6 +1,6 @@
 # Juegos en familia
 
-> Juegos para la tele, hechos en casa, con el móvil o la tableta como mando.
+> Juegos para la tele, hechos en casa, que se manejan con la tableta, el móvil o el mando de la tele.
 > Sin cuentas y sin anuncios. Las fotos, los nombres y los marcadores se quedan en la tele.
 
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-6E5BE8?style=flat-square)](LICENSE)

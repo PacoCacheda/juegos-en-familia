@@ -1,6 +1,6 @@
 # Family Games (Juegos en familia)
 
-> Home-made TV games that use a phone or tablet as the controller.
+> Home-made TV games played with a tablet, a phone or the TV remote.
 > No accounts and no ads. Photos, names and scores stay on the TV.
 
 *[Versión en español](README.md)*
