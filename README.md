@@ -18,7 +18,7 @@ teníamos, así que hice los nuestros.
 | **Garabatos** | Dibujar y adivinar. Palabras por familias y en tres niveles. Los niños juegan con imagen y más tiempo, y los más pequeños pintan sin puntos. |
 | **Borrones** | Una imagen aparece poco a poco y gana quien antes grita qué es. Cada casa pone sus imágenes. |
 | **Fotomatón** | Fotos con el móvil que salen en la tele con marco. Hay una ruleta de retos. Sin puntos. |
-| **¿Qué suena?** | Suena un trocito de canción y gana quien antes la adivina. Se pulsa en el móvil y se contesta hablando al mando de la tele (o a un iPad), o escribiéndolo. |
+| **¿Qué suena?** | Suena un trocito de canción y gana quien antes la adivina. Sin móviles: hay un solo pulsador en el centro, el mando de la tele o un iPad, y se contesta hablándole. |
 | **¿Quién sabe más?** | Preguntas en la tele, que las lee en voz alta, y todos contestan a la vez con botones de colores en el móvil. Cuanto antes, más puntos. |
 | **Juegos en familia** | La pantalla de la tele que los reúne. Si se instala otro juego, aparece solo. |
 
@@ -42,7 +42,7 @@ Cada animación muestra la tele y el mando uno junto al otro. Los nombres, los d
 
 ![El Fotomatón](docs/fotomaton.gif)
 
-**¿Qué suena?**: la canción suena a trocitos (1, 3, 7 y 30 segundos); quien la sabe pulsa en su móvil, coge el mando de la tele, pulsa OK y la dice.
+**¿Qué suena?**: los nombres se apuntan en el iPad y el mando se deja en el centro. La canción suena a trocitos (1, 3, 7 y 30 segundos); quien la sabe coge el mando, pulsa OK y la dice. Si acierta, elige su nombre en la tele con las flechas, y con otro OK pasa a la siguiente.
 
 ![Una partida de ¿Qué suena?](docs/que_suena.gif)
 
@@ -77,10 +77,13 @@ Casi todo se queda en la red de casa: fotos, nombres, puntos, dibujos y pregunta
 
 - **Primero la mecánica, luego la pantalla, luego el código.** Cada juego se acordó por escrito y en un guion de pantallas
   antes de programarlo.
-- **Se mira la tele, no el móvil.** En Garabatos y Borrones hay un solo mando que se pasa. En ¿Qué suena? y ¿Quién sabe más? cada uno
-  tiene su móvil, pero solo para pulsar: la canción, la pregunta y los marcadores están en la tele.
+- **Se mira la tele, no el móvil.** En Garabatos y Borrones hay un solo mando que se pasa. En ¿Qué suena? hay un solo pulsador en
+  el centro (el mando de la tele o el iPad): antes de cada canción la tele pide dejarlo ahí, y gana quien lo coge primero y acierta.
+  En ¿Quién sabe más? cada uno tiene su móvil, pero solo para pulsar: la pregunta y los marcadores están en la tele.
+- **Todas las pantallas de inicio se parecen.** «¿Quién juega?» con la lista de jugadores, los ajustes en tarjetas y abajo
+  «Partida de unos N minutos» y «¡A jugar!», igual en Garabatos, Borrones, ¿Qué suena? y ¿Quién sabe más?.
 - **La tele no sabe la palabra.** En Garabatos no la recibe mientras está en juego, así que no puede enseñarla por error.
-- **Una wifi para los invitados.** Quien maneja la partida puede apuntar desde su móvil una wifi de invitados, y la sala
+- **Una wifi para los invitados.** En ¿Quién sabe más?, quien maneja la partida puede apuntar desde su móvil una wifi de invitados, y la sala
   enseña dos códigos: uno para entrar en esa wifi y otro para entrar en el juego. La clave se queda en la tele: los móviles
   solo ven el nombre. Debajo de los códigos no sale la dirección de la tele, solo qué hacer.
 - **Que se corte la wifi no estropea la noche.** La partida sigue donde estaba y las fotos esperan en el móvil.
@@ -88,8 +91,9 @@ Casi todo se queda en la red de casa: fotos, nombres, puntos, dibujos y pregunta
   hay que esperar a que la tele avise. Se puede contestar mientras la tele lee (cuenta como el segundo 0), y la tele mide el
   tiempo desde que acaba de leer hasta que le llega cada respuesta.
 - **El micrófono que hay.** Los navegadores solo dan el micrófono a páginas seguras (https), y un móvil cualquiera no se fía de la
-  tele. Por eso en ¿Qué suena? escucha el mando de la tele (que solo abre su micro al pulsar un botón: de ahí el OK) o un iPad
-  al que se le instala un certificado propio una vez. Y siempre se puede escribir.
+  tele. Por eso ¿Qué suena? escucha con el mando de la tele (que solo abre su micro al pulsar un botón: de ahí el OK) o con un iPad
+  al que se le instala un certificado propio una vez. En el iPad se pulsa «¡La sé!» y luego «Pulsa y habla». El dictado de Safari
+  a veces no transcribe nada; entonces se dice en voz alta y se marca en el iPad qué se ha acertado. Con el mando va mejor.
 - **Medir en el aparato real.** Entre el trazo y la respuesta de la tele pasan 47 ms de mediana en un Mi Box 3 y 33 ms en
   una Sony con Android 12. Son lecturas puntuales, no una prueba de rendimiento.
 
@@ -103,7 +107,7 @@ Casi todo se queda en la red de casa: fotos, nombres, puntos, dibujos y pregunta
 - ¿Qué suena? usa los trozos de 30 segundos y las carátulas del catálogo público de Apple (sin cuenta). La tele los descarga la
   primera vez y los guarda, así que esa primera partida necesita internet. Las listas están en `herramientas/canciones/`.
   Las condiciones de Apple limitan ese contenido a promocionar su tienda, no a entretener; por eso el juego muestra el distintivo
-  oficial de Apple Music y, en el móvil, enlaza cada canción acertada. Quien lo instale lo usa bajo su responsabilidad.
+  oficial de Apple Music en la tele. Quien lo instale lo usa bajo su responsabilidad.
 - Las preguntas de «Repaso del 2026» de ¿Quién sabe más? caducan: hay que rehacerlas cada año en `herramientas/preguntas/`.
 - El certificado del iPad lo crea `herramientas/certificado.sh` en `privado/`, que no se sube.
 
@@ -130,7 +134,7 @@ java -cp out/pct LocalTrivial out/trivial-datos
 |---|---|---|
 | Garabatos y Borrones | `http://localhost:8080/tele` | `http://localhost:8080/` |
 | Fotomatón | `http://localhost:8081/tele` | `http://localhost:8081/` |
-| ¿Qué suena? | `http://localhost:8082/tele` | `http://localhost:8082/` |
+| ¿Qué suena? | `http://localhost:8082/tele` | `http://localhost:8082/ipad` |
 | ¿Quién sabe más? | `http://localhost:8083/tele` | `http://localhost:8083/` |
 
 ## Compilar las apps

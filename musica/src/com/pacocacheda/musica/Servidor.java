@@ -60,7 +60,7 @@ public class Servidor {
 
     private void envio(String ruta, String cuerpo, boolean tele, OutputStream out) throws IOException {
         if (ruta.equals("/estado") && tele) { synchronized (this) { estado = cuerpo; version++; notifyAll(); } json(out, "{\"ok\":true}"); }
-        else if (ruta.equals("/accion") && cuerpo.startsWith("{") && cuerpo.length() < 4000) { long n; synchronized (this) { acciones.add(cuerpo); n = base + acciones.size(); if (acciones.size() > 500) { acciones.subList(0, 250).clear(); base += 250; } notifyAll(); } json(out, "{\"ok\":true,\"n\":" + n + "}"); }
+        else if (ruta.equals("/accion") && cuerpo.startsWith("{") && cuerpo.length() < 4000) { if (cuerpo.matches("(?s).*\"tipo\":\"(diag|pulsar|escucho|oido)\".*")) registro.linea("ipad " + cuerpo); long n; synchronized (this) { acciones.add(cuerpo); n = base + acciones.size(); if (acciones.size() > 500) { acciones.subList(0, 250).clear(); base += 250; } notifyAll(); } json(out, "{\"ok\":true,\"n\":" + n + "}"); }
         else if (ruta.equals("/preparar") && tele) { for (String id : cuerpo.split(",")) if (ID.matcher(id).matches()) { final String i = id; descargas.execute(new Runnable() { public void run() { try { bajar(i); } catch (IOException e) { registro.linea("no baja " + i + ": " + e); } } }); } json(out, "{\"ok\":true}"); }
         else if (ruta.equals("/wifi") && cuerpo.length() < 400) { // la wifi de invitados para el QR de la sala; vacío = quitarla
             String[] d = cuerpo.split("\n", 2); String r = d[0].trim(), k = d.length > 1 ? d[1] : ""; File w = new File(cache, "wifi");

@@ -12,6 +12,10 @@ input{border:3px solid var(--tinta);user-select:text;-webkit-user-select:text}.p
 .cats{display:flex;flex-wrap:wrap;gap:8px}.cats button{width:auto;min-height:50px;font-size:18px;padding:6px 14px;border:3px solid var(--tinta);background:#fff}.cats button[aria-pressed=true]{background:var(--tinta);color:#fff}.cats button:disabled{opacity:.35}
 .num{display:flex;align-items:center;gap:12px;font-size:21px}.num button{width:60px;padding:0;font-size:30px}.num b{min-width:44px;text-align:center;font-size:30px}.sec{background:transparent;border:3px solid var(--tinta)}label{font-size:17px;font-weight:700;margin-bottom:-10px}.fila{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:8px 10px;font-size:17px}.fila button{width:50px;min-height:46px;padding:0;font-size:20px}
 .forma{font-size:120px;line-height:1}.lista div{display:flex;justify-content:space-between;font-size:22px;padding:8px 12px;border-radius:12px}.lista .yo{background:var(--amarillo)}
+.chips span{display:inline-block;background:#fff;border-radius:12px;padding:6px 12px;font-size:18px;font-weight:800;margin:0 6px 6px 0}
+.aj{background:#fff;border-radius:18px;padding:12px 16px;font-size:17px;display:flex;flex-direction:column;gap:2px}.aj.num{flex-direction:row;align-items:center;justify-content:space-between}.aj.num button{width:52px;min-height:52px;padding:0;background:var(--palido);font-size:26px}.aj.num b{font-size:26px}
+.res{background:none;padding:0;min-height:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;font-size:20px}.res small{font-size:15px;text-decoration:underline}
+.abajo{margin-top:auto;display:flex;flex-direction:column;gap:10px}.enls{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}.enl{width:auto;background:none;min-height:40px;padding:2px 4px;font-size:15px;text-decoration:underline}
 </style></head><body><main id="v"></main><script src="/este.js"></script><script>
 (function () {
   'use strict';
@@ -49,16 +53,26 @@ input{border:3px solid var(--tinta);user-select:text;-webkit-user-select:text}.p
       el('button', { 'class': 'sec', onclick: function () { editor = false; edit = -1; redibuja(); } }, '‹ Volver'),
       el('p', { 'class': 'pe' }, 'Se guardan en la tele. Las respuestas se barajan solas en cada partida.')]);
   }
+  // Pantalla de inicio con el mismo molde que Garabatos: quién juega, ajustes en tarjetas, minutos y «¡A jugar!»
+  var vCats = false;
   function sala() {
     if (!elegidas) elegidas = E.elegidas && E.elegidas.length ? E.elegidas.slice() : E.categorias.filter(function (c) { return c.cuantas && c.id !== 'familia' && c.id !== 'repaso'; }).map(function (c) { return c.id; });
     elegidas = elegidas.filter(function (x) { return E.categorias.some(function (c) { return c.id === x && c.cuantas; }); });
-    return pon('jefe' + JSON.stringify([elegidas, total, E.categorias, E.jugadores.length, E.mensaje, cierra]), [arriba(), el('h1', { style: 'font-size:36px' }, 'Tú eliges las preguntas'),
+    if (vCats) return pon('cats' + JSON.stringify([elegidas, E.categorias]), [el('h1', { style: 'font-size:40px' }, 'Categorías'),
       el('div', { 'class': 'cats' }, E.categorias.map(function (c) { var on = elegidas.indexOf(c.id) >= 0; return el('button', { 'aria-pressed': on, disabled: c.cuantas ? null : '', onclick: function () { elegidas = on ? elegidas.filter(function (y) { return y !== c.id; }) : elegidas.concat(c.id); pinta(); } }, (on ? '✓ ' : '') + c.emoji + ' ' + c.nombre + (c.id === 'familia' ? ' (' + c.cuantas + ')' : '')); })),
-      el('div', { 'class': 'num' }, 'Preguntas:', el('button', { 'aria-label': 'Menos preguntas', onclick: function () { total = Math.max(5, total - 5); pinta(); } }, '–'), el('b', null, total), el('button', { 'aria-label': 'Más preguntas', onclick: function () { total = Math.min(40, total + 5); pinta(); } }, '+')),
+      el('div', { 'class': 'abajo' }, el('button', { 'class': 'pri', onclick: function () { vCats = false; pinta(); } }, 'Listo'))]);
+    var nom = elegidas.map(function (x) { var c = E.categorias.filter(function (y) { return y.id === x; })[0]; return c ? c.nombre : ''; }).filter(Boolean);
+    var resumen = nom.length > 3 ? nom.slice(0, 2).join(', ') + ' y ' + (nom.length - 2) + ' más' : nom.join(', ') || 'Ninguna';
+    var enlace = function (t, f) { return el('button', { 'class': 'enl', onclick: f }, t); };
+    return pon('jefe' + JSON.stringify([elegidas, total, E.categorias, E.jugadores.map(function (j) { return j.nombre; }), E.mensaje, cierra]), [el('h1', { style: 'font-size:40px' }, '¿Quién juega?'),
+      el('div', { 'class': 'chips' }, E.jugadores.map(function (j) { return el('span', null, j.nombre); }), el('span', { 'class': 'pe', style: 'background:none' }, 'Los demás entran con el código de la tele.')),
+      el('div', { 'class': 'aj' }, el('span', null, 'Categorías'), el('button', { 'class': 'res', 'aria-label': 'Elegir categorías', onclick: function () { vCats = true; pinta(); } }, el('b', null, resumen), el('small', null, 'Cambiar'))),
+      el('div', { 'class': 'aj num' }, 'Preguntas', el('button', { 'aria-label': 'Menos preguntas', onclick: function () { total = Math.max(5, total - 5); pinta(); } }, '–'), el('b', null, total), el('button', { 'aria-label': 'Más preguntas', onclick: function () { total = Math.min(40, total + 5); pinta(); } }, '+')),
       E.mensaje ? el('p', { 'class': 'gr', style: 'color:#C4532A' }, E.mensaje) : null,
-      el('button', { 'class': 'pri', disabled: elegidas.length ? null : '', onclick: function () { manda({ tipo: 'empezar', categorias: elegidas, total: total }); } }, '¡A jugar! (' + E.jugadores.length + (E.jugadores.length === 1 ? ' jugador)' : ' jugadores)')),
-      el('p', { 'class': 'pe', style: 'text-align:center' }, 'Espera a que entren todos antes de empezar.'),
-      el('button', { 'class': 'sec', onclick: function () { editor = true; cargaFam().then(redibuja); } }, '✏️ Preguntas de la familia'), botonWifi(), cerrar()]);
+      el('div', { 'class': 'abajo' }, el('p', { 'class': 'pe', style: 'text-align:center' }, 'Partida de unos ' + Math.max(3, Math.round(total * 0.45)) + ' minutos'),
+        el('button', { 'class': 'pri', disabled: elegidas.length ? null : '', onclick: function () { manda({ tipo: 'empezar', categorias: elegidas, total: total }); } }, '¡A jugar!'),
+        el('div', { 'class': 'enls' }, enlace('✏️ Preguntas de la familia', function () { editor = true; cargaFam().then(redibuja); }), enlace('📶 QR de la wifi', function () { fetch('/wifi').then(function (r) { return r.json(); }).then(function (r) { redW = r.red || ''; vWifi = true; dibujado = ''; pinta(); }, function () {}); })),
+        cerrar())]);
   }
   // Los botones valen desde que sale la pregunta (aunque la tele esté leyendo); el tiempo lo cuenta la tele
   function botones() { return el('div', { 'class': 'g4' }, [0, 1, 2, 3].map(function (k) { return el('button', { 'class': 'c' + k, 'aria-label': 'Respuesta ' + NOM[k], onpointerdown: function (ev) {

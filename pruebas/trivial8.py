@@ -25,7 +25,7 @@ try:
             g.goto(U); g.get_by_label('Tu nombre').fill(nombre); g.get_by_role('button', name='Entrar').click(); g.wait_for_timeout(250); ms.append((nombre, g, lento, disp))
         tv.wait_for_timeout(1500); e = estado()
         ok(len(e['jugadores']) == 8, 'entran los 8: ' + ', '.join(j['nombre'] for j in e['jugadores']))
-        ok('Tú eliges' in ms[0][1].inner_text('body') and all('Ana elige' in g.inner_text('body') for _, g, _, _ in ms[1:]), 'Ana (la primera) elige; los demás lo ven')
+        ok('¿Quién juega?' in ms[0][1].inner_text('body') and all('Ana elige' in g.inner_text('body') for _, g, _, _ in ms[1:]), 'Ana (la primera) elige; los demás lo ven')
         tv.screenshot(path='out/f8/sala.png')
         for _ in range(2): ms[0][1].get_by_role('button', name='Menos preguntas').click()
         ms[0][1].get_by_role('button', name='¡A jugar!').click()

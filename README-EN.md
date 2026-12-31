@@ -13,7 +13,7 @@ our own.
 | **Garabatos** | Draw and guess, with word families and three levels. Children get a picture and extra time; the youngest just paint. |
 | **Borrones** | A picture appears little by little, and the first to shout what it is wins. Each home adds its own pictures. |
 | **Fotomatón** | A photo booth: take photos with your phone and they show up framed on the TV. Includes a wheel of challenges. |
-| **¿Qué suena?** | Name that tune: a snippet plays and the first to guess wins. You buzz on your phone and answer by speaking to the TV remote (or an iPad), or by typing. |
+| **¿Qué suena?** | Name that tune: a snippet plays and the first to guess wins. No phones: there is a single buzzer in the middle, the TV remote or an iPad, and you answer by speaking to it. |
 | **¿Quién sabe más?** | A quiz: the TV reads each question aloud and everyone answers at once with coloured buttons on their phone. The faster, the more points. |
 | **Juegos en familia** | The TV screen that brings them together. Newly installed games show up on their own. |
 
@@ -37,7 +37,7 @@ Each animation shows the TV and the controller side by side. Names, drawings and
 
 ![The Fotomatón](docs/fotomaton.gif)
 
-**¿Qué suena?**: the song plays in snippets (1, 3, 7 and 30 seconds); whoever knows it buzzes on their phone, picks up the TV remote, presses OK and says it.
+**¿Qué suena?**: the names are entered on the iPad and the remote goes in the middle. The song plays in snippets (1, 3, 7 and 30 seconds); whoever knows it grabs the remote, presses OK and says it. If they're right, they pick their name on the TV with the arrows, and another OK moves on to the next song.
 
 ![A round of ¿Qué suena?](docs/que_suena.gif)
 
@@ -64,16 +64,20 @@ things go out:
 ## Design decisions
 
 - **Rules first, then screens, then code.** Each game was agreed in writing and as a storyboard before it was programmed.
-- **Eyes on the TV, not the phone.** Garabatos and Borrones share one controller that gets passed around. In ¿Qué suena? and
-  ¿Quién sabe más? everyone has a phone, but only to press: the song, the question and the scores are on the TV.
+- **Eyes on the TV, not the phone.** Garabatos and Borrones share one controller that gets passed around. ¿Qué suena? has a
+  single buzzer in the middle (the TV remote or the iPad): before each song the TV asks for it to be put back, and whoever grabs it
+  first and gets it right scores. In ¿Quién sabe más? everyone has a phone, but only to press: the question and scores are on the TV.
+- **All the start screens look alike.** "Who's playing?" with the player list, the settings on cards, and at the bottom
+  "A game of about N minutes" and "Let's play!", the same in Garabatos, Borrones, ¿Qué suena? and ¿Quién sabe más?.
 - **Wi-Fi lag costs no points.** In ¿Quién sabe más? the phone buttons are live from the moment the question appears, so nobody
   waits for the TV's signal. You may answer while the TV reads (it counts as second 0), and the TV times each answer from the end
   of the reading.
 - **Use the microphone you have.** Browsers only give the microphone to secure (https) pages, and a guest's phone won't trust
   the TV. So ¿Qué suena? listens through the TV remote (which only opens its mic when a button is pressed, hence the OK) or an
-  iPad that trusts a home-made certificate. Typing always works too.
+  iPad that trusts a home-made certificate. On the iPad you tap "¡La sé!" and then "Pulsa y habla". Safari's dictation sometimes
+  transcribes nothing; then you say it out loud and mark on the iPad what was right. The remote works better.
 - **The TV doesn't know the word.** In Garabatos it never receives it while it is in play, so it can't give it away.
-- **A Wi-Fi for guests.** Whoever runs the game can enter a guest Wi-Fi from their phone, and the lobby shows two codes: one
+- **A Wi-Fi for guests.** In ¿Quién sabe más?, whoever runs the game can enter a guest Wi-Fi from their phone, and the lobby shows two codes: one
   to join that Wi-Fi and one to join the game. The password stays on the TV: phones only see the network name. The TV's address
   isn't shown under the codes, just what to do.
 - **A Wi-Fi drop doesn't spoil the night.** The game carries on where it was, and photos wait on the phone.
@@ -88,7 +92,7 @@ things go out:
 - Borrones ships without pictures.
 - ¿Qué suena? uses the 30-second previews and covers from Apple's public catalogue (no account). The TV downloads and keeps
   them, so the first game needs the internet. Apple's terms limit that content to promoting its store, not to entertainment, so the game
-  shows the official Apple Music badge and, on the phone, links each guessed song. Use it at your own risk.
+  shows the official Apple Music badge on the TV. Use it at your own risk.
 - The "Review of 2026" questions in ¿Quién sabe más? go out of date and need redoing each year.
 
 See the [Spanish README](README.md) for how to run and build it.

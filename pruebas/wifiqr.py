@@ -1,9 +1,9 @@
-"""QR de la wifi en la sala de ¿Quién sabe más? y ¿Qué suena?: el que maneja lo pone desde el móvil y la tele enseña los dos pasos."""
+"""QR de la wifi en la sala de ¿Quién sabe más?: el que maneja lo pone desde el móvil y la tele enseña los dos pasos."""
 import os,subprocess,time,shutil,json,urllib.request
 from playwright.sync_api import sync_playwright
 os.makedirs('out/f',exist_ok=True); fallos=[]
 def ok(c,m): print(('ok   ' if c else 'FALLA'),m); fallos.extend([] if c else [m])
-JUEGOS=[('trivial','out/pct','LocalTrivial','out/wq-t',8083),('musica','out/pcm','LocalMusica','out/wq-m',8082)]
+JUEGOS=[('trivial','out/pct','LocalTrivial','out/wq-t',8083)]  # ¿Qué suena? ya no usa móviles (1.23)
 with sync_playwright() as p:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-proxy-server'])
   for nom,cp,cls,dat,pt in JUEGOS:

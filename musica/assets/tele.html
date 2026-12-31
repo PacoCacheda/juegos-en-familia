@@ -16,7 +16,12 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
 </style></head><body><div id="marco"><div id="m"></div></div><script src="/este.js"></script><script src="/qrcode.js"></script><script src="/fiesta.js"></script><script src="/sello.js"></script><script src="/reglas.js"></script><script>
 (function () {
   'use strict';
-  var M = document.getElementById('m'), C = null, J = { fase: 'sala', jugadores: [], anfitrion: null, total: 10, n: 0, lista: [], bloqueados: [], tramo: -1, turno: null, res: null, ipad: false, voz: false, desempate: null, elegidas: [] };
+  var M = document.getElementById('m'), C = null, J = { fase: 'sala', jugadores: [], anfitrion: null, total: 10, n: 0, lista: [], bloqueados: [], tramo: -1, turno: null, res: null, ipad: false, voz: false, desempate: null, elegidas: [], modo: 'pulsador', pulsa: 'ipad', foco: 0 };
+  // Modo «pulsador en el centro»: no hay móviles; un solo pulsador (el iPad o el mando) y los nombres se apuntan a mano
+  var pid = 0, nombresP = []; try { nombresP = JSON.parse(localStorage.getItem('qs-nombres') || '[]').map(function (n) { return { id: 'p' + (++pid), nombre: n, puntos: 0 }; }); } catch (_) {}
+  function pul() { return true; } // desde la 1.23 solo se juega con pulsador: el iPad o el mando (sin móviles)
+  J.jugadores = nombresP;
+  function guardaNombres() { try { localStorage.setItem('qs-nombres', JSON.stringify(J.jugadores.map(function (j) { return j.nombre; }))); } catch (_) {} }
   // Con el mando de la tele (app de Android) no hace falta iPad: quien pulsa coge el mando, pulsa OK y habla
   try { J.voz = !!(window.Tele && window.Tele.oir && window.Tele.oir()); } catch (_) {}
   var desde = 0, seq = 0, vistos = {}, ultimoIpad = 0, audioCtx, sec = null, plazo = 0, jugadas = [], desempates = 0, prepInicio = 0, vista = '', dibujado = '';
@@ -36,7 +41,7 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
 
   // Lo que ven los móviles y el iPad. La canción que suena no va aquí hasta que se descubre.
   function publica() { if (J.voz) setTimeout(arma, 0);
-    var c = J.lista[J.n], e = { fase: J.fase, arr: window.ARRANQUE, jugadores: J.jugadores, anfitrion: J.anfitrion, total: J.total, n: J.n, tramo: J.tramo, bloqueados: J.bloqueados, turno: J.turno, ipad: J.ipad, voz: mm(), desempate: J.desempate, elegidas: J.elegidas, mensaje: J.mensaje || '', prep: J.prep || null,
+    var c = J.lista[J.n], e = { fase: J.fase, arr: window.ARRANQUE, jugadores: J.jugadores, anfitrion: J.anfitrion, total: J.total, n: J.n, tramo: J.tramo, bloqueados: J.bloqueados, turno: J.turno, ipad: J.ipad, voz: mm(), vozDisp: J.voz, modo: J.modo, pulsa: J.pulsa, cuenta: J.cuenta || 0, desempate: J.desempate, elegidas: J.elegidas, mensaje: J.mensaje || '', prep: J.prep || null,
       familias: C ? C.familias.map(function (f) { return { id: f.id, nombre: f.nombre, cuantas: C.canciones.filter(function (x) { return x.familia === f.id; }).length }; }) : [] };
     if (J.res) e.res = J.res;
     if (J.fase === 'final') e.jugadas = jugadas.map(function (x) { return { titulo: x.titulo, artista: x.artista }; });
@@ -53,14 +58,22 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
     if (a.id) vistos[a.id] = Date.now();
     if (a.tipo === 'ipad') { var antes = J.ipad; ultimoIpad = Date.now(); J.ipad = true; if (!antes) publica(); return; }
     if (a.tipo === 'hola') { if (a.id && !quien(a.id) && a.nombre) a.tipo = 'entrar'; else return; }
+    if (a.tipo === 'entrar' || a.tipo === 'hola') return; // ya no hay móviles
     if (a.tipo === 'entrar' && a.id && a.nombre) {
       var j = quien(a.id), n = String(a.nombre).trim().slice(0, 16);
       if (j) j.nombre = n; else J.jugadores.push({ id: a.id, nombre: n, puntos: 0 });
       if (!J.anfitrion || !quien(J.anfitrion)) J.anfitrion = a.id; cambia = true;
     }
-    var mando = a.id === 'ipad' || (!J.ipad && a.id === J.anfitrion); // manda el iPad; sin iPad, el primer móvil
+    var mando = a.id === 'ipad'; // todo se prepara y se maneja desde el iPad
+    if (a.tipo === 'modo' && mando && J.fase === 'sala') { var np = a.pulsa === 'mando' && J.voz ? 'mando' : 'ipad';
+      J.pulsa = np; return publica(); }
+    if (a.tipo === 'nombre' && mando && pul() && J.fase === 'sala' && J.jugadores.length < 12) { var nn = String(a.nombre || '').trim().slice(0, 16); if (nn && !J.jugadores.some(function (j) { return j.nombre.toLowerCase() === nn.toLowerCase(); })) { J.jugadores.push({ id: 'p' + (++pid), nombre: nn, puntos: 0 }); nombresP = J.jugadores; guardaNombres(); } return publica(); }
+    if (a.tipo === 'quitar' && mando && pul() && J.fase === 'sala') { J.jugadores = J.jugadores.filter(function (j) { return j.id !== a.quien; }); nombresP = J.jugadores; guardaNombres(); return publica(); }
+    if (a.tipo === 'elegir' && J.fase === 'quien' && (mando || a.id === 'tele')) return elige(a.quien);
+    if (a.tipo === 'pulsar' && pul() && J.pulsa === 'ipad' && a.id === 'ipad' && J.fase === 'sonando' && a.n === J.n) return pulsa(null);
+    if (a.tipo === 'saltar' && mando && pul() && J.fase === 'sonando') return nadie();
     if (a.tipo === 'empezar' && mando && J.jugadores.length && (J.fase === 'sala' || J.fase === 'final' || J.fase === 'desfile')) return prepara(a.familias || [], a.total || 10);
-    if (a.tipo === 'terminar' && mando && ['preparando', 'sonando', 'respondiendo', 'fallo', 'resultado', 'empate'].indexOf(J.fase) >= 0) { cancion.pause(); sec = null; plazo = 0; if (J.fase === 'resultado' && J.lista[J.n]) jugadas.push(J.lista[J.n]); J.turno = null; J.res = null; J.desempate = null; J.bloqueados = []; J.fase = 'final'; publica(); return; }
+    if (a.tipo === 'terminar' && mando && ['preparando', 'centro', 'sonando', 'respondiendo', 'fallo', 'quien', 'resultado', 'empate'].indexOf(J.fase) >= 0) { cancion.pause(); sec = null; plazo = 0; if (J.fase === 'resultado' && J.lista[J.n]) jugadas.push(J.lista[J.n]); J.turno = null; J.res = null; J.desempate = null; J.bloqueados = []; J.fase = 'final'; publica(); festejo(); return; } // también con «Terminar»: podio, fanfarria y canciones
     if (a.tipo === 'pulsar' && J.fase === 'sonando' && a.n === J.n && quien(a.id) && pueden().some(function (j) { return j.id === a.id; })) return pulsa(a.id);
     if (a.tipo === 'escucho' && J.fase === 'respondiendo' && J.turno && a.turno === J.turno.seq && !J.turno.oye) { J.turno.oye = true; plazo = Date.now() + 15000; J.turno.dura = 15000; suena([[1047, 0, .12]]); return publica(); }
     if (a.tipo === 'escribo' && J.fase === 'respondiendo' && J.turno && a.id === J.turno.id && !J.turno.escribe) { J.turno.escribe = true; plazo = Date.now() + 30000; J.turno.dura = 30000; return publica(); }
@@ -73,6 +86,7 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
       if (a.error && Reglas.vacio(a.textos) && !mm()) { J.turno.manual = true; plazo = Date.now() + 20000; return publica(); } // con el mando, un error cuenta como «no te he entendido» // el iPad no puede escuchar: que lo apunte quien pulsó
       return oido(a.textos || []);
     }
+    if (a.tipo === 'yo' && a.id === 'ipad' && J.fase === 'respondiendo' && J.turno && J.turno.manual) return decide(a.titulo ? 1 : 0, a.artista ? 1 : 0, '');
     if (a.tipo === 'yo' && J.fase === 'respondiendo' && J.turno && a.id === J.turno.id && ((!J.ipad && !mm()) || J.turno.manual)) return decide(a.titulo ? 1 : 0, a.artista ? 1 : 0, '');
     if (a.tipo === 'saltar' && mando && J.fase === 'resultado') return siguiente();
     if (a.tipo === 'cerrar' && mando && (J.fase === 'sala' || J.fase === 'final' || J.fase === 'desfile')) { cancion.pause(); J.fase = 'cerrado'; publica(); return setTimeout(function () { if (window.Tele) window.Tele.cerrar(); }, 800); }
@@ -104,10 +118,17 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
 
   // ---------- cada canción ----------
   function empieza() {
-    var c = J.lista[J.n]; J.bloqueados = []; J.turno = null; J.res = null; J.tramo = -1; J.fase = 'sonando'; apunta(c.id);
-    cancion.src = '/cancion/' + c.id + '.m4a'; cancion.load(); publica();
+    var c = J.lista[J.n]; J.bloqueados = []; J.turno = null; J.res = null; J.tramo = -1; apunta(c.id);
+    cancion.src = '/cancion/' + c.id + '.m4a'; cancion.load();
+    if (pul()) return alCentro(function () { J.fase = 'sonando'; publica(); setTimeout(function () { tramo(0); }, 600); });
+    J.fase = 'sonando'; publica();
     setTimeout(function () { tramo(0); }, 1600);
   }
+  // «Deja el iPad (o el mando) en el centro»: 3 segundos antes de cada canción y antes de seguir tras un fallo
+  var centroN = 0;
+  function alCentro(luego) { var yo = ++centroN; J.fase = 'centro'; J.cuenta = Date.now() + 3000; publica(); suena([[523, 0, .08]]);
+    [1000, 2000].forEach(function (ms) { setTimeout(function () { if (yo === centroN && J.fase === 'centro') { pinta(); suena([[523, 0, .08]]); } }, ms); });
+    setTimeout(function () { if (yo === centroN && J.fase === 'centro') { J.cuenta = 0; luego(); } }, 3000); }
   function tramo(k) { if (J.fase !== 'sonando') return; J.tramo = k; sec = { modo: 'toca', limite: Reglas.TRAMOS[k] }; cancion.currentTime = 0; toca(); publica(); }
   function toca() { var p = cancion.play(); if (p && p.catch) p.catch(function () {}); }
   setInterval(function () {
@@ -124,20 +145,23 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
 
   function pulsa(id) {
     cancion.pause(); if (sec && sec.modo === 'pausa') sec.resto = Math.max(300, sec.hasta - Date.now());
-    var j = quien(id); seq++; var dura = mm() ? 15000 : J.ipad ? 11000 : 20000; J.turno = { seq: seq, id: id, nombre: j.nombre, intento: 1, dura: dura, tramo: Math.max(0, J.tramo) }; plazo = Date.now() + dura + 1500; J.fase = 'respondiendo'; suena(SON.pulsa); publica();
+    var j = id ? quien(id) : null; seq++; var dura = mm() ? 15000 : 20000; /* con el iPad: tiempo para tocar «Pulsa y habla» */ J.turno = { seq: seq, id: id, nombre: j ? j.nombre : '', intento: 1, dura: dura, tramo: Math.max(0, J.tramo) }; plazo = Date.now() + dura + 1500; J.fase = 'respondiendo'; suena(SON.pulsa); publica();
   }
   // Dibujo del mando de la tele (no hay emoji de mando a distancia): alargado, con el aro de flechas y el OK en amarillo
   function icoMando(alto) { var x = document.createElement('span'); x.style.cssText = 'display:inline-block;min-width:24px;text-align:center'; x.innerHTML = '<svg viewBox="0 0 40 100" width="' + Math.round(alto * .4) + '" height="' + alto + '" style="vertical-align:-0.12em" aria-hidden="true"><rect x="3" y="2" width="34" height="96" rx="14" fill="#2B2F33" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="13" r="3.2" fill="#E8623A"/><circle cx="20" cy="40" r="12" fill="#4A5056"/><circle cx="20" cy="40" r="6" fill="#FFC94A"/><circle cx="11" cy="62" r="2.6" fill="#C9CDD1"/><circle cx="29" cy="62" r="2.6" fill="#C9CDD1"/><rect x="9" y="70" width="5" height="16" rx="2.5" fill="#C9CDD1"/><rect x="26" y="70" width="5" height="16" rx="2.5" fill="#C9CDD1"/><circle cx="20" cy="76" r="3" fill="#C9CDD1"/></svg>'; return x; }
   // ---- mando de la tele: se usa si no hay iPad conectado (si lo hay, escucha el iPad) ----
-  function mm() { return J.voz && !J.ipad; }
+  function mm() { return J.voz && J.pulsa === 'mando'; }
   var armadoSeq = 0;
-  function arma() { var q = mm() && J.fase === 'respondiendo' && J.turno && !J.turno.oye && !J.turno.escribe && !J.turno.manual ? J.turno.seq : 0; if (q === armadoSeq) return; armadoSeq = q; try { window.Tele.arma(q); } catch (_) {} }
-  window.mandoEscucha = function (seq) { accion({ tipo: 'escucho', turno: seq }); };
+  function arma() { var q = mm() && J.fase === 'respondiendo' && J.turno && !J.turno.oye && !J.turno.escribe && !J.turno.manual ? J.turno.seq : mm() && pul() && J.fase === 'sonando' ? seq + 1 : 0; if (q === armadoSeq) return; armadoSeq = q; try { window.Tele.arma(q); } catch (_) {} }
+  window.mandoEscucha = function (s) { if (pul() && mm() && J.fase === 'sonando' && s === seq + 1) { pulsa(null); J.turno.oye = true; plazo = Date.now() + 15000; J.turno.dura = 15000; return publica(); } accion({ tipo: 'escucho', turno: s }); };
   window.mandoParcial = function (seq, t) { if (J.turno && J.turno.seq === seq) { J.turno.parcial = String(t).slice(0, 80); var p = document.getElementById('parcial'); if (p) p.textContent = '«' + J.turno.parcial + '»'; } };
   window.mandoOido = function (seq, lista, error) { var l = []; try { l = JSON.parse(lista); } catch (_) {} armadoSeq = 0; accion({ tipo: 'oido', turno: seq, textos: l, error: error || '' }); };
   function oido(textos, escrito) {
     if (J.fase !== 'respondiendo') return;
     if (Reglas.vacio(textos) && !escrito) {
+      // Con el iPad de pulsador: si no ha oído nada, lo decide la gente (en el iPad) en vez de repetir, que casi nunca sirve
+      if (!mm() && J.turno.manual) return decide(0, 0, '');
+      if (!mm()) { J.turno.manual = true; plazo = Date.now() + 25000; J.turno.dura = 25000; suena([[440, 0, .15]]); return publica(); }
       if (J.turno.intento === 1 && (J.ipad || mm())) { seq++; J.turno = { seq: seq, id: J.turno.id, nombre: J.turno.nombre, intento: 2, dura: J.turno.dura, tramo: J.turno.tramo }; plazo = Date.now() + J.turno.dura + 2500; return publica(); }
       return decide(0, 0, '');
     }
@@ -145,6 +169,9 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
   }
   function decide(t, a, dicho) {
     plazo = 0; var j = quien(J.turno.id), c = J.lista[J.n];
+    if (t + a > 0 && pul()) { J.pend = { t: t, a: a, dicho: dicho, tramo: J.turno.tramo }; J.fase = 'quien'; J.foco = 0; suena(SON.bien); return publica(); }
+    if (pul()) { J.res = { tipo: 'fallo', id: null, nombre: '', dicho: dicho }; J.fase = 'fallo'; suena(SON.mal); publica();
+      return setTimeout(function () { if (J.fase !== 'fallo') return; J.turno = null; J.res = null; alCentro(function () { J.fase = 'sonando'; if (sec && sec.modo === 'pausa') sec.hasta = Date.now() + (sec.resto || 1500); else toca(); publica(); }); }, 2500); }
     if (t + a > 0) { var pt = Reglas.puntos(J.turno.tramo, t, a); j.puntos += pt; J.res = { tipo: 'acierto', id: j.id, nombre: j.nombre, puntos: pt, segundos: Reglas.TRAMOS[J.turno.tramo], titulo: !!t, artista: !!a, dicho: dicho, cancion: { id: c.id, titulo: c.titulo, artista: c.artista } }; J.fase = 'resultado'; suena(SON.bien); publica(); return celebra(); }
     J.bloqueados.push(j.id); J.res = { tipo: 'fallo', id: j.id, nombre: j.nombre, dicho: dicho }; J.fase = 'fallo'; suena(SON.mal); publica();
     setTimeout(function () {
@@ -155,6 +182,20 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
       publica();
     }, 3000);
   }
+  function elegibles() { return J.jugadores.filter(function (j) { return !J.desempate || J.desempate.indexOf(j.id) >= 0; }); }
+  function elige(id) { var j = quien(id), p = J.pend, c = J.lista[J.n]; if (!j || !p || !elegibles().some(function (x) { return x.id === id; })) return;
+    var pt = Reglas.puntos(p.tramo, p.t, p.a); j.puntos += pt; J.pend = null;
+    J.res = { tipo: 'acierto', id: j.id, nombre: j.nombre, puntos: pt, segundos: Reglas.TRAMOS[p.tramo], titulo: !!p.t, artista: !!p.a, dicho: p.dicho, cancion: { id: c.id, titulo: c.titulo, artista: c.artista } }; J.fase = 'resultado'; resDesde = Date.now(); publica(); celebra(); }
+  // En el modo mando se elige en la tele con las flechas y OK
+  // Con el mando, tras un acierto, OK pasa a la siguiente canción (así el iPad se puede dejar a un lado)
+  var resDesde = 0;
+  addEventListener('keydown', function (e) { var k = e.key || '', c = e.keyCode;
+    if (J.fase === 'resultado' && mm() && J.res && J.res.tipo === 'acierto' && !e.repeat && Date.now() - resDesde > 1200 && (k === 'Enter' || c === 13 || c === 23)) { e.preventDefault(); return siguiente(); } });
+  addEventListener('keydown', function (e) { if (J.fase !== 'quien') return; var l = elegibles(), k = e.key || '', c = e.keyCode, n = l.length; if (!n) return;
+    if (k === 'ArrowRight' || c === 22) J.foco = (J.foco + 1) % n; else if (k === 'ArrowLeft' || c === 21) J.foco = (J.foco + n - 1) % n;
+    else if (k === 'ArrowDown' || c === 20) J.foco = Math.min(n - 1, J.foco + 4); else if (k === 'ArrowUp' || c === 19) J.foco = Math.max(0, J.foco - 4);
+    else if (k === 'Enter' || c === 13 || c === 23) { e.preventDefault(); return accion({ tipo: 'elegir', id: 'tele', quien: l[Math.min(J.foco, n - 1)].id }); } else return;
+    e.preventDefault(); pinta(); });
   function nadie() { if (J.fase !== 'sonando' && J.fase !== 'fallo') return; cancion.pause(); sec = null; var c = J.lista[J.n]; J.turno = null; J.res = { tipo: 'nadie', cancion: { id: c.id, titulo: c.titulo, artista: c.artista } }; J.fase = 'resultado'; suena(SON.nadie); publica(); setTimeout(siguiente, 5500); }
   // Al acertar, la canción suena entera (sus 30 s) con fiesta en la tele; desde el iPad se puede pasar a la siguiente
   var fiesta = 0;
@@ -222,6 +263,30 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
   }
   function pinta() {
     var f = J.fase, c = J.lista[J.n];
+    if (f === 'sala' && pul()) { var conMando = J.pulsa === 'mando';
+      return pon('salap' + JSON.stringify([J.jugadores.map(function (j) { return j.nombre; }), J.pulsa, J.ipad, J.mensaje]), [
+        el('div', { style: 'position:absolute;left:72px;top:56px;width:700px' }, el('h1', { 'class': 'am', style: 'font-size:104px' }, '¿Qué suena?'), raya(380),
+          el('p', { style: 'font-size:30px;margin:20px 0 18px;display:flex;align-items:center;gap:12px' }, conMando ? icoMando(34) : '🔴', 'Pulsador en el centro: ' + (conMando ? 'el mando de la tele' : 'el iPad')),
+          el('div', null, J.jugadores.length ? J.jugadores.map(function (j) { return el('span', { 'class': 'chip' }, j.nombre); }) : el('p', { 'class': 'su', style: 'font-size:26px' }, 'Apuntad los nombres en el iPad.')),
+          J.mensaje ? el('p', { 'class': 'na', style: 'font-size:26px;margin-top:14px' }, J.mensaje) : null),
+        el('div', { style: 'position:absolute;left:72px;bottom:96px;width:720px;background:var(--pino2);border-radius:22px;padding:20px 26px' }, el('p', { 'class': 'am', style: 'font-size:26px;margin-bottom:10px' }, 'Cómo se juega'),
+          [['🎯', 'Antes de cada canción, ' + (conMando ? 'el mando' : 'el iPad') + ' se deja en el centro.'], ['🎵', conMando ? 'Si la sabes, coge el mando, pulsa OK y di el título y el cantante.' : 'Si la sabes, pulsa «¡La sé!» en el iPad y di el título y el cantante.'], ['🏆', conMando ? 'Si aciertas, elige tu nombre en la tele con las flechas y OK.' : 'Si aciertas, toca tu nombre en el iPad.'], ['🔁', 'Si fallas, la canción sigue y se puede volver a intentar.']].map(function (x) { return el('p', { style: 'font-size:23px;line-height:1.35;display:flex;gap:12px;margin-top:4px' }, el('span', null, x[0]), el('span', null, x[1])); })),
+        J.ipad ? el('div', { style: 'position:absolute;right:80px;top:120px;width:330px;text-align:center' }, el('p', { style: 'font-size:90px' }, '✓'), el('p', { style: 'font-size:30px;line-height:1.3' }, 'iPad conectado.'), el('p', { 'class': 'su', style: 'font-size:24px;margin-top:8px;line-height:1.3' }, 'La partida se prepara en el iPad.'))
+          : el('div', { style: 'position:absolute;right:80px;top:86px;text-align:center' }, qr(300, URL_IPAD_HTTP), el('p', { style: 'font-size:26px;margin-top:14px' }, 'Escanea con el iPad'))]);
+    }
+    if (f === 'centro') { var qd = Math.max(1, Math.ceil(((J.cuenta || 0) - Date.now()) / 1000));
+      return pon('centro' + J.n + qd + (J.res ? 'r' : ''), [el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center' },
+        el('p', { 'class': 'su', style: 'font-size:30px' }, J.desempate ? 'Desempate' : 'Canción ' + (J.n + 1) + ' de ' + J.lista.length),
+        el('p', { style: 'font-size:80px;margin-top:10px' }, '🎯'),
+        el('h1', { 'class': 'am', style: 'font-size:104px' }, J.pulsa === 'mando' ? 'Deja el mando en el centro' : 'Deja el iPad en el centro'),
+        el('p', { style: 'font-size:34px;margin-top:12px' }, 'y las manos lejos… la música empieza en'),
+        el('h1', { 'class': 'am', style: 'font-size:150px;margin-top:4px' }, String(qd)))]); }
+    if (f === 'quien') { var l = elegibles(), pe = J.pend || {}, conM = J.pulsa === 'mando';
+      return pon('quien' + J.n + J.foco, [el('div', { style: 'position:absolute;left:72px;top:56px;right:72px' },
+        el('h1', { 'class': 'am', style: 'font-size:96px' }, '¡Acertado! ¿Quién ha sido?'),
+        el('p', { style: 'font-size:30px;margin:14px 0 6px' }, (pe.t ? '✓ Título' : '') + (pe.t && pe.a ? '   ·   ' : '') + (pe.a ? '✓ Cantante' : '') + (pe.dicho ? '   —   «' + pe.dicho + '»' : '')),
+        el('p', { 'class': 'su', style: 'font-size:28px;margin-bottom:26px' }, conM ? 'Elige tu nombre con las flechas del mando y pulsa OK' : 'Toca tu nombre en el iPad'),
+        el('div', { style: 'display:grid;grid-template-columns:repeat(4,1fr);gap:18px' }, l.map(function (j, i) { var on = conM && i === J.foco; return el('div', { style: 'border-radius:20px;padding:22px 10px;text-align:center;font-size:34px;' + (on ? 'background:var(--amarillo);color:var(--tinta);box-shadow:0 0 0 6px #fff' : 'background:var(--pino2)') }, j.nombre); })))]); }
     if (f === 'sala') {
       var a = quien(J.anfitrion);
       return pon('sala' + JSON.stringify([J.jugadores.map(function (j) { return j.nombre; }), J.anfitrion, J.ipad, J.voz, J.mensaje, WIFI]), [
@@ -238,7 +303,7 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
     if (f === 'empate') return pon('empate', [el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center' }, el('h1', { 'class': 'am', style: 'font-size:120px' }, '¡Empate!'), el('p', { style: 'font-size:38px;margin-top:20px' }, 'Una canción más, solo para ', nombres(J.desempate), '.'))]);
     if (f === 'sonando') {
       var nuevo = pon('sonando' + J.n + J.bloqueados.join(), [
-        el('div', { style: 'position:absolute;left:72px;top:56px' }, el('p', { 'class': 'su', style: 'font-size:28px' }, J.desempate ? 'Desempate' : 'Canción ' + (J.n + 1) + ' de ' + J.lista.length), el('h1', { style: 'font-size:84px' }, '¿Qué suena?')),
+        el('div', { style: 'position:absolute;left:72px;top:56px' }, el('p', { 'class': 'su', style: 'font-size:28px' }, J.desempate ? 'Desempate' : 'Canción ' + (J.n + 1) + ' de ' + J.lista.length), el('h1', { style: 'font-size:84px' }, '¿Qué suena?'), pul() ? el('p', { style: 'font-size:30px;margin-top:8px;display:flex;align-items:center;gap:12px' }, J.pulsa === 'mando' ? [icoMando(34), '¿La sabes? ', el('b', { 'class': 'am' }, 'Coge el mando y pulsa OK')] : ['¿La sabes? ', el('b', { 'class': 'am' }, '¡Corre al iPad!')]) : null),
         el('div', { id: 'eq', 'class': 'eq', style: 'position:absolute;left:80px;top:250px' }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function () { return el('i'); })),
         el('div', { id: 'tr', 'class': 'tramos', style: 'position:absolute;left:80px;top:510px' }),
         el('div', { style: 'position:absolute;right:80px;top:120px' }, marcador(), J.bloqueados.length ? el('p', { 'class': 'su', style: 'font-size:20px;margin-top:12px;width:330px' }, 'Los tachados ya han fallado esta.') : null)]);
@@ -247,31 +312,38 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
       return nuevo;
     }
     if (f === 'respondiendo' && mm() && !J.turno.manual && !J.turno.escribe) return pon('respm' + J.turno.seq + !!J.turno.oye, [el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center' },
-        el('p', { style: 'font-size:40px' }, 'Ha pulsado ', el('b', { 'class': 'am' }, J.turno.nombre)),
+        el('p', { style: 'font-size:40px' }, J.turno.nombre ? ['Ha pulsado ', el('b', { 'class': 'am' }, J.turno.nombre)] : '¡Alguien la sabe!'),
         el('h1', { 'class': J.turno.oye ? 'am' : 'na', style: 'font-size:150px;margin:14px 0 6px' }, J.turno.oye ? (J.turno.intento > 1 ? '🎤 ¡Repítelo!' : '🎤 ¡Habla ahora!') : '🤫 ¡Silencio!'),
         el('p', { id: 'parcial', 'class': 'su', style: 'font-size:34px;min-height:44px' }, J.turno.oye && J.turno.parcial ? '«' + J.turno.parcial + '»' : ''),
-        el('p', { style: 'font-size:34px;margin:6px 0 26px;display:flex;align-items:center;gap:14px' }, J.turno.oye ? 'Di el título o el cantante cerca del mando' : [icoMando(48), (J.turno.intento > 1 ? 'No te he entendido. ' : '') + J.turno.nombre + ': coge el mando, pulsa OK y dilo']),
+        el('p', { style: 'font-size:34px;margin:6px 0 26px;display:flex;align-items:center;gap:14px' }, J.turno.oye ? (pul() ? 'Di el título y el cantante cerca del mando' : 'Di el título o el cantante cerca del mando') : [icoMando(48), (J.turno.intento > 1 ? 'No te he entendido. ' : '') + (J.turno.nombre ? J.turno.nombre + ': coge' : 'Coge') + ' el mando, pulsa OK y dilo']),
         el('div', { 'class': 'barra' }, el('i', { style: 'width:100%' })))]);
     if (f === 'respondiendo') { var oy = J.ipad && !J.turno.manual;
+      if (pul() && J.turno.manual) return pon('respman' + J.turno.seq, [el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center' },
+        el('h1', { 'class': 'am', style: 'font-size:110px' }, 'No lo he oído'), el('p', { style: 'font-size:38px;margin-top:14px' }, '¡Dilo en voz alta!'), el('p', { 'class': 'su', style: 'font-size:32px;margin-top:10px' }, 'Y marcad en el iPad qué ha acertado.'))]);
+      if (pul()) return pon('respp' + J.turno.seq + !!J.turno.oye, [el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center' },
+        el('p', { style: 'font-size:40px' }, '¡Alguien la sabe!'),
+        el('h1', { 'class': J.turno.oye ? 'am' : 'na', style: 'font-size:150px;margin:14px 0 6px' }, J.turno.oye ? (J.turno.intento > 1 ? '🎤 ¡Repítelo!' : '🎤 ¡Habla ahora!') : '🤫 ¡Silencio!'),
+        el('p', { style: 'font-size:34px;margin:6px 0 26px' }, J.turno.oye ? 'Di el título y el cantante cerca del iPad' : (J.turno.intento > 1 ? 'No te he entendido. ' : '') + 'Pulsa «🎤 Pulsa y habla» en el iPad'),
+        el('div', { 'class': 'barra' }, el('i', { style: 'width:100%' })))]);
       return pon('resp' + J.turno.seq + !!J.turno.manual + !!J.turno.oye + !!J.turno.escribe, [el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center' },
         el('p', { style: 'font-size:40px' }, 'Ha pulsado ', el('b', { 'class': 'am' }, J.turno.nombre)),
         el('h1', { 'class': !oy || J.turno.escribe ? 'am' : J.turno.oye ? 'am' : 'na', style: 'font-size:150px;margin:14px 0 6px' }, J.turno.escribe ? '✍️ Escribiendo…' : !oy ? '¡Di cuál es!' : J.turno.oye ? (J.turno.intento > 1 ? '🎤 ¡Repítelo!' : '🎤 ¡Habla ahora!') : '🤫 ¡Silencio!'),
         el('p', { style: 'font-size:34px;margin:6px 0 26px' }, J.turno.escribe ? J.turno.nombre + ' lo está escribiendo en su móvil' : !oy ? 'Dilo en voz alta y apúntalo en tu móvil' : J.turno.oye ? 'Di el título o el cantante (o escríbelo en tu móvil)' : 'El iPad se prepara para escuchar a ' + J.turno.nombre + '…'),
         el('div', { 'class': 'barra' }, el('i', { style: 'width:100%' })))]); }
-    if (f === 'fallo') return pon('fallo' + J.res.id + J.n, [el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center' },
+    if (f === 'fallo') return pon('fallo' + J.res.id + J.n + seq, [el('div', { style: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center' },
       el('h1', { 'class': 'na', style: 'font-size:150px' }, '¡No era esa!'), J.res.dicho ? el('p', { 'class': 'su', style: 'font-size:30px;margin-top:10px' }, 'Ha dicho: «' + J.res.dicho + '»') : el('p', { 'class': 'su', style: 'font-size:30px;margin-top:10px' }, 'No te he entendido.'),
-      el('p', { style: 'font-size:34px;margin-top:22px' }, J.res.nombre + ' ya no puede pulsar en esta canción.'), el('p', { 'class': 'su', style: 'font-size:28px;margin-top:10px' }, 'La canción sigue…'))]);
+      el('p', { style: 'font-size:34px;margin-top:22px' }, pul() ? '¡Seguimos! Se puede volver a intentar.' : J.res.nombre + ' ya no puede pulsar en esta canción.'), el('p', { 'class': 'su', style: 'font-size:28px;margin-top:10px' }, 'La canción sigue…'))]);
     if (f === 'resultado') { var r = J.res, img = el('img', { 'class': 'cara' + (r.tipo === 'acierto' ? ' late' : ''), src: '/caratula/' + r.cancion.id + '.jpg', alt: '' }); img.onerror = function () { img.removeAttribute('src'); };
       return pon('res' + J.n, [r.tipo === 'acierto' ? confeti() : null, r.tipo === 'acierto' ? el('div', { 'class': 'eq on', style: 'position:absolute;left:0;right:230px;bottom:0;height:150px;justify-content:center;opacity:.35;gap:18px' }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21].map(function () { return el('i'); })) : null,el('div', { style: 'position:absolute;left:80px;right:80px;top:0;bottom:0;display:flex;align-items:center;gap:60px' }, img, el('div', null,
         el('h1', { 'class': r.tipo === 'acierto' ? 'am' : '', style: 'font-size:96px' }, r.tipo === 'acierto' ? '¡Bien, ' + r.nombre + '!' : '¡Era esta!'),
         el('p', { style: 'font-size:46px;margin-top:16px' }, '«' + r.cancion.titulo + '»'), el('p', { 'class': 'su', style: 'font-size:34px;margin-top:6px' }, r.cancion.artista),
-        r.tipo === 'acierto' ? el('p', { style: 'font-size:32px;margin-top:26px' }, el('b', { 'class': 'am' }, '+' + r.puntos), (r.titulo && r.artista ? ' · título y cantante' : r.titulo ? ' · por el título' : ' · por el cantante') + ' en ' + r.segundos + (r.segundos === 1 ? ' segundo' : ' segundos')) : el('p', { 'class': 'su', style: 'font-size:28px;margin-top:26px' }, 'Nadie la ha acertado.')))]); }
+        r.tipo === 'acierto' ? el('p', { style: 'font-size:32px;margin-top:26px' }, el('b', { 'class': 'am' }, '+' + r.puntos), (r.titulo && r.artista ? ' · título y cantante' : r.titulo ? ' · por el título' : ' · por el cantante') + ' en ' + r.segundos + (r.segundos === 1 ? ' segundo' : ' segundos')) : el('p', { 'class': 'su', style: 'font-size:28px;margin-top:26px' }, 'Nadie la ha acertado.'), r.tipo === 'acierto' && mm() ? el('p', { 'class': 'su', style: 'font-size:26px;margin-top:22px;display:flex;align-items:center;gap:10px' }, icoMando(32), 'Pulsa OK para la siguiente canción') : null))]); }
     if (f === 'final' || f === 'desfile') { var g = J.jugadores.slice().sort(function (a, b) { return b.puntos - a.puntos; }), top = g.length ? g[0].puntos : 0, ganan = g.filter(function (j) { return j.puntos === top; }), hay = jugadas.length > 0;
       var nuevo = pon('final' + JSON.stringify(g) + jugadas.length, [top > 0 ? Fiesta.confeti() : null,
         el('h1', { 'class': 'am', style: 'position:absolute;left:80px;top:' + (hay ? 30 : 60) + 'px;font-size:' + (ganan.length > 1 ? 54 : 66) + 'px;white-space:nowrap' }, top <= 0 ? '¡Se acabó!' : ganan.length > 1 ? '¡Empate! ' + nombres(ganan.map(function (j) { return j.id; })) : '¡Ha ganado ' + ganan[0].nombre + '!'),
         top > 0 ? el('div', { style: 'position:absolute;left:60px;width:' + (g.length > 3 ? 760 : 1160) + 'px;top:' + (hay ? 128 : 190) + 'px' }, Fiesta.podio(g, { escala: hay ? .62 : 1 })) : null,
         el('div', { style: 'position:absolute;right:80px;top:' + (hay ? 30 : 60) + 'px;text-align:right;width:420px' }, el('p', { id: 'ahora', 'class': 'su', style: 'font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis' }, hay ? '🎵 Ahora, las canciones de la partida…' : ''),
-          el('p', { 'class': 'su', style: 'font-size:18px;margin-top:6px;opacity:.75' }, 'Desde el ' + (J.ipad ? 'iPad' : 'móvil de ' + ((quien(J.anfitrion) || {}).nombre || 'quien empezó')) + ': otra partida o cerrar.')),
+          el('p', { 'class': 'su', style: 'font-size:18px;margin-top:6px;opacity:.75' }, 'Desde el iPad: otra partida o cerrar.')),
         g.length > 3 ? el('div', { style: 'position:absolute;right:80px;top:' + (hay ? 100 : 140) + 'px;transform:scale(' + (hay ? .8 : 1) + ');transform-origin:top right' }, marcador()) : null, hay ? el('div', { id: 'tira' }) : null]);
       if (nuevo) tira(); return; }
   }
@@ -287,7 +359,7 @@ html,body{height:100%;overflow:hidden;background:var(--pino);color:#fff}#marco{p
   }
 
   // Si la tele cambia de dirección (al encenderse a veces empieza por la wifi), se rehacen los códigos
-  miraWifi(); setInterval(miraWifi, 5000);
+
   setInterval(function () { fetch('/este.js').then(function (r) { return r.text(); }).then(function (t) { var m = /URL_MOVIL='([^']*)'/.exec(t), i = /URL_IPAD='([^']*)'/.exec(t), h = /URL_IPAD_HTTP='([^']*)'/.exec(t); if (m && m[1] !== URL_MOVIL) { URL_MOVIL = m[1]; URL_IPAD = i ? i[1] : URL_IPAD; URL_IPAD_HTTP = h ? h[1] : URL_IPAD_HTTP; dibujado = ''; pinta(); } }).catch(function () {}); }, 5000);
   fetch('/canciones.json').then(function (r) { return r.json(); }).then(function (d) { C = d; Reglas.catalogo(d.canciones); publica(); escucha(); });
 })();
