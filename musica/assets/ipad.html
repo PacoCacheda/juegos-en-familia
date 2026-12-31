@@ -77,7 +77,7 @@ h1{font-size:clamp(40px,7vh,64px)}#v{gap:clamp(10px,2.4vh,22px);padding-top:max(
   }
 
   function pantalla() {
-    if (!listo) return pon([el('div', { 'class': 'mic dor' }, '🎤'), el('h1', null, 'iPad del centro'), el('p', { 'class': 'gr' }, 'Déjalo en el centro del salón y enchufado. Desde aquí se eligen las canciones y se empieza; cuando alguien pulse en su móvil, diré su nombre y escucharé su respuesta.'),
+    if (!listo) return pon([el('div', { 'class': 'mic dor' }, '🎤'), el('h1', null, 'iPad del centro'), el('p', { 'class': 'gr' }, 'Desde aquí se apuntan los jugadores, se eligen las canciones y se empieza. Si el iPad hace de pulsador, déjalo en el centro del salón y enchufado.'),
       el('button', { onclick: empezar }, 'Empezar a escuchar'), el('p', { 'class': 'pe' }, 'Te pedirá permiso para el micrófono. Quita el bloqueo automático de la pantalla para que no se apague.')]);
     var f = E ? E.fase : '';
     if (!E) return pon([el('div', { 'class': 'mic dor' }, '🎤'), el('p', { 'class': 'gr' }, 'Buscando la tele…')]);
